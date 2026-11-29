@@ -13,6 +13,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   over flat chunks does as well as one over the section tree.
 - README (English and Chinese) has a section on using MarkIndex on an Obsidian vault: the two commands, where the
   index file goes, and what happens to wikilinks, embeds, properties and non-Markdown files.
+- `context7.json` tells Context7 to index the README only (no test fixtures, eval write-ups or design notes) and
+  sets the title, description and usage rules shown to coding agents there.
 
 ## [0.2.0] - 2026-11-23
 

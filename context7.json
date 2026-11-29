@@ -1,0 +1,14 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "MarkIndex",
+  "description": "TypeScript library, CLI and MCP server that indexes a folder of Markdown files into section trees with a BM25 keyword index in SQLite, and gives AI agents read-only tools to browse, search and read them by line range. No embeddings or vector store.",
+  "excludeFolders": ["tests", "eval", "docs/superpowers", "docs/assets"],
+  "excludeFiles": ["CHANGELOG.md", "THIRD_PARTY_NOTICES.md", "README.zh-CN.md"],
+  "rules": [
+    "Requires Node.js 22.12 or later.",
+    "Build the index with `markindex index <root>` before starting `markindex mcp <root>`, or start the server with `--reindex-on-start`.",
+    "All tools are read-only. Copy doc_path and node_id values from earlier tool results instead of constructing them.",
+    "If a node_id is reported unknown, the document was re-indexed: call get_document_structure again and use the new ids.",
+    "search_documents is a keyword search (BM25), not a semantic one: when it finds nothing, reword the query or browse folders with browse_documents."
+  ]
+}
