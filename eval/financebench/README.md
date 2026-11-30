@@ -85,41 +85,68 @@ ranking on 40 of 40 questions checked). Nothing else differs from the BM25 flat 
 
 | System, Sonnet 5.5, all run on 2026-11-30 | Accuracy | Right filing | Evidence page | Turns | Cost |
 |---|---:|---:|---:|---:|---:|
+| Single shot, dense, top-10 pages | 54.7% (82) | 55.3% | 31.3% | 1 | $11.91 |
+| Single shot, dense, top-20 pages | 66.7% (100) | 72.0% | 45.3% | 1 | $21.56 |
 | Agent over flat page chunks, BM25 search | 95.3% (143) | 93.3% | 82.0% | 3.95 | $9.47 |
 | Agent over flat page chunks, dense search | 96.7% (145) | 94.0% | 82.0% | 3.86 | $8.78 |
 | Agent, MarkIndex, five tools | 94.0% (141) | 94.0% | 82.7% | 4.95 | $11.21 |
+
+The agent rows are the first of three runs (see below). Against single-shot dense top-20 of the same day the MarkIndex
+agent is right on 42 questions the baseline misses and wrong on 1 (p = 1e-11), at 52% of its cost.
 
 No pair differs: MarkIndex against dense search 0 against 4 discordant questions (exact McNemar p = 0.125), BM25
 against dense 0 against 2, MarkIndex against flat BM25 0 against 2 (p = 0.5 each). The dense retriever that finds an
 evidence page in its top 10 for only 34% of the questions as a single shot is no better than keyword search once
 the model drives the search, and its index took five hours of GPU time to build.
 
-**How much do Haiku runs vary?** All settings identical within a row:
+**How much do runs vary?** All settings identical within a row; runs of one day are grouped:
 
-| Agent, Haiku 5.5 | Correct of 150, per run | Mean |
-|---|---|---:|
-| MarkIndex, five tools | 136, 128, 126, 134 | 87.3% |
-| Flat page chunks, BM25 search | 132, 130, 135, 129 | 87.7% |
-| Flat page chunks, dense search | 133, 132 | 88.3% |
+| Agent | Model | Correct of 150, per run |
+|---|---|---|
+| MarkIndex, five tools | Sonnet 5.5 | 132 (2026-11-12); 141, 143, 141 (2026-11-30) |
+| Flat page chunks, BM25 search | Sonnet 5.5 | 134 (2026-11-12); 143, 142, 143 (2026-11-30) |
+| MarkIndex, five tools | Haiku 5.5 | 136 (2026-11-12); 128, 126, 134 (2026-11-24) |
+| Flat page chunks, BM25 search | Haiku 5.5 | 132 (2026-11-12); 130, 135, 129 (2026-11-30) |
+| Flat page chunks, dense search | Haiku 5.5 | 133, 132 (2026-11-30) |
 
-The first number of the first two rows is the run of 2026-11-12; the MarkIndex repeats are of 2026-11-24, the others
-of 2026-11-30. The three systems overlap.
+Sonnet varies by two questions at most within a day; Haiku by up to eight, with two of three same-day pairs
+different at p < 0.05. The systems overlap for both models, and over the nine pairs of same-day Sonnet runs of
+MarkIndex and the flat agent neither side has more than two questions the other misses.
 
-**Does the date matter?** Yes, for Sonnet. The same commands as on 2026-11-12, with the same model identifier
+**Does the date matter?** For the agents, yes. The same commands as on 2026-11-12, with the same model identifier
 (`claude-sonnet-5-5`), prompt, index and tools:
 
 | System, Sonnet 5.5 | 2026-11-12 | 2026-11-30 | Only the later run right | Only the earlier | p |
 |---|---:|---:|---:|---:|---:|
 | Agent, MarkIndex, five tools | 132 | 141 | 9 | 0 | 0.004 |
 | Agent over flat page chunks, BM25 search | 134 | 143 | 9 | 0 | 0.004 |
+| Single shot, dense, top-20 pages | 101 | 100 | 3 | 4 | 1.0 |
+| Single shot, dense, top-10 pages | 80 | 82 | 4 | 2 | 0.69 |
 
-The cost of a run rose by a third. Between the two dates the agent runtime was updated twice (Claude Code 2.1.319
-on 2026-11-12, 2.1.325 for the repeats of 2026-11-24, 2.1.332 on 2026-11-30); whether the runtime or the hosted model
-changed is not known, and Haiku shows no such shift. The shift is larger than any difference between the systems, so
-**only runs of the same day are compared**. The single-shot rows were not rerun; the first run of the dense-search
-agent looked 13 questions better than MarkIndex until the keyword agents were rerun on the same day.
+The agents also cite an evidence page on 22 and 16 more questions and cost a third more per run. This is not
+run-to-run variation (two questions at most on one day) and not the model's answering as such (the single-shot rows
+did not move). Between the two dates the agent runtime was updated twice (Claude Code 2.1.319 on 2026-11-12, 2.1.325
+for the Haiku repeats of 2026-11-24, 2.1.332 on 2026-11-30); which change matters was not isolated. The shift is larger
+than any difference between the systems, so **agents are compared within one day only**. Before the keyword agents
+were rerun, the dense-search agent looked 13 questions better than MarkIndex.
 
-Files: `results/agent-{markindex,flat,flat-dense}-sonnet-20261130.json`, `results/agent-flat-haiku-repeat{1,2,3}.json`,
+**Is this specific to one model family?** No. `run.ts --agent codex` runs the same prompt, tools and judge through
+OpenAI's Codex CLI (0.153.4, `gpt-5.6-terra`, reasoning effort medium, on 2026-11-30), with the CLI's shell and
+other built-in tools switched off, so the agent reaches the documents only through the server under test:
+
+| System, GPT-5.6-terra in the Codex CLI | Accuracy | Right filing | Evidence page | Tool calls |
+|---|---:|---:|---:|---:|
+| Agent over flat page chunks, BM25 search | 88.0% (132) | 87.3% | 70.0% | 3.45 |
+| Agent, MarkIndex, five tools | 86.7% (130) | 91.3% | 74.0% | 7.03 |
+
+The two do not differ (1 against 3 discordant questions, p = 0.63). No session called a tool other than the
+server's. The user's global `AGENTS.md` was moved away for the runs; the CLI's list of installed skills (names and
+descriptions) could not be removed from the context and was the same for both systems. The CLI does not report
+cost with a ChatGPT login.
+
+Files: `results/agent-{markindex,flat,flat-dense}-sonnet-20261130.json` and, for runs 2 and 3,
+`results/agent-{markindex,flat}-sonnet-20261130-run{2,3}.json`; `results/single-dense-top{10,20}-sonnet-20261130.json`;
+`results/agent-{markindex,flat}-gpt-20261130.json`; `results/agent-flat-haiku-repeat{1,2,3}.json`,
 `results/agent-flat-dense-haiku-run{1,2}.json`. Some questions of these runs failed on a dropped connection or an
 answer the harness could not parse; the same command was run again until every question had a verdict, as for the
 earlier runs.
@@ -392,6 +419,13 @@ npx tsx eval/financebench/run.ts --root eval/financebench/md --flat-chunks eval/
 npx tsx eval/financebench/run.ts --root eval/financebench/md --db eval/financebench/runs/lib.db --only-tools search_documents,get_node_content --all --out eval/financebench/runs/agent-search-read.json
 python3 eval/financebench/compare.py eval/financebench/runs/full150.json eval/financebench/runs/single-dense-top20.json eval/financebench/runs/agent-flat.json
 python3 eval/financebench/publish.py eval/financebench/runs/agent-flat.json eval/financebench/results/agent-flat-sonnet.json   # shareable copy
+```
+
+With another agent runtime (`--agent codex`; needs the Codex CLI and a login, `--model` is required):
+
+```bash
+npx tsx eval/financebench/run.ts --root eval/financebench/md --db eval/financebench/runs/lib.db --agent codex \
+  --model gpt-5.6-terra --effort medium --all --out eval/financebench/runs/agent-markindex-gpt.json
 ```
 
 The agent with dense search needs the embeddings of the dense baseline and one extra process:
