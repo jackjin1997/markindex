@@ -22,6 +22,7 @@
  * `--toc` serves the five MarkIndex tools plus `locate_sections` from toc_server.ts (a decision model picks the
  * filing and ranks its section titles; ../lib/jev.ts says which key it reads from the environment). Its answers are
  * cached in `--toc-cache`, and one line per call goes to `<out>.toc.jsonl`.
+ * `--hints <file>` (agent_hints.ts) adds a list of suggested pages to the prompt: the file maps question ids to pages.
  */
 import { spawn } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -29,6 +30,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
+import { hintText, type HintPage } from '../lib/hints.js'
 import { mcpConfigFor, parseClaudeOutput, type ClaudeOutput } from '../lib/claude-code.js'
 import { FLAT_TOOLS } from './flat_server.js'
 import { TOC_TOOL } from './toc_server.js'
@@ -66,6 +68,10 @@ export interface Result {
   doc_hit: boolean
   turns: number
   cost_usd: number
+  /** The agent's session alone, without the judge. */
+  agent_cost_usd?: number
+  /** All input (incl. cache) and output tokens of the agent's session. */
+  agent_tokens?: number
   judge_raw: string
   error?: string
 }
@@ -73,7 +79,7 @@ export interface Result {
 const FILINGS_INTRO =
   'You are a financial analyst answering a question from a library of public-company filings (10-K, 10-Q, 8-K, earnings releases). The library is organized in one folder per company; every document starts with front matter (company, doc_type, period) and every page with an "<!-- page N -->" line.'
 
-export const AGENT_PROMPT = (question: string, server = 'markindex', intro = FILINGS_INTRO) => `${intro}
+export const AGENT_PROMPT = (question: string, server = 'markindex', intro = FILINGS_INTRO, hints?: string) => `${intro}
 
 Use ONLY the ${server} MCP tools to find the right document and the passages that answer the question, read them, and compute the answer when a calculation is needed. Base the answer only on what you read.
 
@@ -81,7 +87,7 @@ When done, reply with ONLY a JSON object (no prose, no code fence):
 {"answer":"<concise final answer, with the numbers and a one-sentence justification>","evidence":[{"doc_path":"...","start_line":N,"end_line":N}]}
 Cite at most 5 tight line ranges you actually read, most important first.
 
-Question: ${question}`
+Question: ${question}${hints ? `\n\n${hints}` : ''}`
 
 /** Verbatim criteria of Mafin2.5's check_answer_equivalence (eval.py). */
 export const JUDGE_PROMPT = (query: string, answer: string, gold: string) => `
@@ -208,6 +214,7 @@ async function main() {
       toc: { type: 'boolean' },
       'toc-cache': { type: 'string' },
       'toc-sections': { type: 'string' },
+      hints: { type: 'string' },
       base: { type: 'string', default: HERE },
     },
   })
@@ -245,6 +252,9 @@ async function main() {
     const step = all.length / n
     questions = Array.from({ length: n }, (_, i) => all[Math.floor(i * step)]!)
   } else if (!v.all) throw new Error('pass --all, --sample <n> or --ids')
+
+  const hints = v.hints ? (JSON.parse(readFileSync(resolve(v.hints), 'utf8')) as { pages: Record<string, HintPage[]> }).pages : undefined
+  for (const q of questions) if (hints && !hints[q.financebench_id]?.length) throw new Error(`--hints: no pages for ${q.financebench_id}`)
 
   // gold: doc path + line ranges of every evidence page
   const gold = new Map<string, { doc_path: string; start: number; end: number }[]>()
@@ -303,6 +313,7 @@ async function main() {
       judge_model: v['judge-model'],
       server: v.toc ? `markindex + locate_sections (toc_server.ts${v['toc-sections'] ? `, sections ${v['toc-sections']}` : ''})` : serverName,
       tools,
+      ...(v.hints ? { hints: v.hints } : {}),
       created_at: new Date().toISOString(),
       summary: summarize(results),
       results,
@@ -312,7 +323,7 @@ async function main() {
 
   const one = async (q: FbQuestion): Promise<Result> => {
     const agentArgs = [
-      '-p', AGENT_PROMPT(q.question, serverName, cfg.agent_intro),
+      '-p', AGENT_PROMPT(q.question, serverName, cfg.agent_intro, hints && hintText(hints[q.financebench_id]!)),
       '--tools', '',
       '--setting-sources', '',
       '--mcp-config', mcpConfig,
@@ -331,6 +342,8 @@ async function main() {
       gold_answer: q.answer,
       turns: o.ok ? o.turns : 0,
       cost_usd: o.ok ? o.costUsd : 0,
+      agent_cost_usd: o.ok ? o.costUsd : 0,
+      agent_tokens: o.ok ? o.tokens : 0,
     }
     const parsed = o.ok && !o.isError ? parseAgentAnswer(o.result) : null
     if (!parsed) {

@@ -49,7 +49,7 @@ between them (listed under "Where it fails"). Read differences of a few points b
 
 What does the same library give other retrieval setups? All rows below use the 150 questions, all 367 filings in one
 library, `claude-sonnet-5-5` unless noted, and one judge (Mafin2.5's prompt run by `claude-sonnet-5-5`). Runs of
-2026-11-12.
+2026-11-12, one per row except the last one (three runs of 2026-11-24, means; accuracy 84.0 to 89.3%).
 
 | Setup | Model | Accuracy | Right filing cited | Evidence page cited | Mean turns | Cost |
 |---|---|---:|---:|---:|---:|---:|
@@ -61,6 +61,18 @@ library, `claude-sonnet-5-5` unless noted, and one judge (Mafin2.5's prompt run 
 | **Agent, MarkIndex, five tools** (the run above) | Sonnet 5.5 | 88.0% | 88.7% | 68.0% | 5.4 | $8.45 |
 | Agent over flat page chunks | Haiku 5.5 | 88.0% | 88.0% | 74.0% | 5.4 | $1.61 |
 | Agent, MarkIndex, five tools | Haiku 5.5 | 90.7% | 91.3% | 78.7% | 6.4 | $1.69 |
+| The same, repeated three times | Haiku 5.5 | **86.2%** | 89.3% | 75.8% | 6.2 | $1.73 |
+
+**One run is not enough to compare agents.** Three runs of the Haiku row on one day, with identical settings,
+answered 128, 126 and 134 questions (4 to 7% of the verdicts differ between two runs). Two of the three pairs differ
+by an exact McNemar p < 0.05 (0 against 6, p = 0.03; 1 against 9, p = 0.02), so on this benchmark a single-run
+p-value below 0.05 between two agents is little evidence of a difference; gaps below about eight questions are
+within what the same setup does. The run of 2026-11-12 (136) is above all three. The judge is not the reason (it
+accepts 136 of those answers again when they are re-judged on 2026-11-24, three verdicts changing each way; of the
+first repeat's answers it changed two), nor is the search code (600 `search_documents` calls returned the same
+results with the code of 2026-11-12 and of 2026-11-24). Whether luck, the Claude Code version or the model behind the alias made the first
+run higher is not known. The Sonnet rows were run once each and their variation has not been measured. Files:
+`results/agent-markindex-haiku-repeat{1,2,3}.json`.
 
 What this shows, with exact McNemar tests on paired outcomes ([`compare.py`](compare.py)):
 
@@ -73,9 +85,10 @@ What this shows, with exact McNemar tests on paired outcomes ([`compare.py`](com
   `get_document_structure` the agent scores the same 88.0% (3 questions each way) in 1.2 fewer turns.
 - **The section tree does not beat flat chunks here.** An agent with a plain BM25 search over page chunks and a
   read-page tool ([`flat_server.ts`](flat_server.ts)) reaches 89.3% with Sonnet (4 against 6 discordant questions,
-  p = 0.75). With Haiku MarkIndex is ahead, 90.7% against 88.0%, but 5 against 1 discordant questions is not
-  significant (p = 0.22).
-- **A small model is enough.** Haiku 5.5 with MarkIndex costs $1.69 for the 150 questions including the judge.
+  p = 0.75). With Haiku the first MarkIndex run is ahead, 90.7% against 88.0% (5 against 1 discordant questions,
+  p = 0.22), and its three repeats average 86.2%: no difference either way.
+- **A small model is enough.** Haiku 5.5 with MarkIndex costs about $1.70 for the 150 questions including the judge
+  and answers 84.0 to 90.7% over four runs.
 - **Indexing cost.** MarkIndex indexes the 367 filings from scratch in 233 s on one CPU process (Apple M4) with no
   model call. Embedding the 205,542 chunks of the dense baseline took about five hours on the same machine's GPU.
   The flat BM25 baseline is as cheap to index as MarkIndex.
@@ -124,7 +137,7 @@ What this retrieval is worth for answering, with the same answer model and judge
 | Single shot, dense, top-20 pages | Sonnet 5.5 | 67.3% | $21.35 |
 | **Single shot, titles + decision model, top-10 pages** | Sonnet 5.5 | **72.0%** | $10.93 |
 | Agent, MarkIndex, five tools | Sonnet 5.5 | 88.0% | $8.45 |
-| Agent, MarkIndex, five tools | Haiku 5.5 | 90.7% | $1.69 |
+| Agent, MarkIndex, five tools (one run; three repeats average 86.2%) | Haiku 5.5 | 90.7% | $1.69 |
 | Agent, MarkIndex, five tools + `locate_sections` | Haiku 5.5 | 86.7% | $1.62 + $1.21 |
 | Agent, MarkIndex, five tools + `locate_sections`, joint title scoring | Haiku 5.5 | 86.0% | $1.57 + $0.37 |
 
@@ -134,16 +147,16 @@ What this retrieval is worth for answering, with the same answer model and judge
 - **It does not reach the agent** (3 questions against 27), and one prompt of ten whole pages costs more than an
   agent that reads selectively.
 - **Given to the agent as a tool it does not help.** [`toc_server.ts`](toc_server.ts) adds `locate_sections(question)`
-  to the five tools. Every question used it, the mean number of turns fell from 6.4 to 5.6, and accuracy did not
-  rise (1 question against 7, p = 0.07). The agent already finds the pages (it cites an evidence page on 78.7%
-  of the questions without the tool, 77.3% with it); what is left are reading and calculation errors.
+  to the five tools. Every question used it, the mean number of turns fell from 6.4 to 5.6, and accuracy shows no
+  change: 130 questions, against 128, 126 and 134 in the three repeats without the tool. The agent already finds the
+  pages (it cites an evidence page on 74 to 79% of the questions without the tool, 77.3% with it); what is left are
+  reading and calculation errors.
 - **A faster and better tool does not change that.** With joint title scoring (see the controls below;
   `run.ts --toc --toc-sections joint`) a call takes 2.5 seconds instead of 11 and the right page comes first far
-  more often, yet the agent answers 129 of 150 questions, against 136 without the tool (0 questions against 7,
-  p = 0.016). It cites an evidence page as often (80.0% against 78.7%) and takes 1.3 fewer turns. One of the
-  seven is an answer the harness could not parse, and five of them are also lost with the slower tool: answers
-  that use another definition or period than the reference. Each setting was run once, so the run-to-run
-  variation of the agent is not known.
+  more often, and the agent answers 129 questions, again within the spread of the runs without it. It cites an
+  evidence page on 80.0% and takes about one turn fewer. An earlier version of this section compared both tools with
+  the single run of 2026-11-12 (136 questions) and read 0 against 7 and 1 against 7 questions as a loss; that run is
+  the highest of four, and against each repeat no difference is significant.
 
 10-K filings are a best case for this: they share one outline, and the questions name the company and the year.
 The model's scores vary by 0.01-0.03 between identical calls, which moves the recall figures by one to two points.
@@ -188,6 +201,35 @@ Runs of 2026-11-22, all 150 questions.
 Per-question files: [`results/toc-routing-jev-joint.json`](results/toc-routing-jev-joint.json),
 [`results/page-rerank-dense-top100-jev.json`](results/page-rerank-dense-top100-jev.json),
 [`results/page-rerank-bm25-top50-jev.json`](results/page-rerank-bm25-top50-jev.json).
+
+**A second stage over the first ten pages, judged together** ([`page_rerank_joint.ts`](page_rerank_joint.ts), run of
+2026-11-24). The dense top-100 pages are reranked one by one as above; the first ten then go into one request, sent
+in filing and page order. The criteria were fixed before the run and met, for retrieval:
+
+| First stage, then | Evidence page first | in the first 3 | in the first 5 |
+|---|---:|---:|---:|
+| nothing | 32.0% | 59.3% | 67.3% |
+| the same pages again, one request each, cut to the same length | 32.0% | 60.0% | 67.3% |
+| **the ten pages in one request** | **44.0%** | **66.0%** | **70.0%** |
+
+- At the first place the joint order wins 25 questions against 7 from both others (exact McNemar p = 0.002; 8 of the
+  25, and none of the 7, are questions where the first stage had tied its two best pages). Beyond the first place it
+  is not significant (p = 0.06 at three, 0.39 at five, against the isolated control). 20 pages give 46.0% at the first
+  place. The joint request also carries page numbers and a slightly different wording, so not all of the difference is
+  the shared context. All 150 questions were scored and no request failed.
+- **It does not help the agent** ([`agent_hints.ts`](agent_hints.ts), criteria fixed before the run). The
+  first five pages of each order were put at the end of the Haiku agent's prompt (no decision model is called; the
+  ranking uses the question as asked and a dense pool the product does not have). On the 32 questions where
+  exactly one order has an evidence page first, three runs each, the better order needed 1.9% fewer tokens
+  (95% interval -13% to +10%, sign-flip p = 0.76; the criterion was 10%). Over all questions the joint list needed as
+  many tokens as no list (-0.3%, p = 0.96) at 0.5 fewer turns and 17% more session cost. Accuracy did not fall
+  (131 against 128 questions without a list). By the fixed rule the item is closed.
+- An observation, not a tested claim: the agent cited an evidence page on 123 questions with the joint list, 115 with
+  the first-stage list and 111 without one.
+
+Per-question files: [`results/page-rerank-joint-jev.json`](results/page-rerank-joint-jev.json),
+[`results/agent-hints-report.json`](results/agent-hints-report.json), `results/agent-hints-{stage1,joint}-haiku-r{1,2,3}.json`
+(`r2` and `r3` hold the 32 questions only) and `results/agent-markindex-haiku-repeat1.json` (the arm without a list).
 
 ### Context: other results on the same 150 questions
 
@@ -323,4 +365,17 @@ npx tsx eval/financebench/toc_eval.ts --db eval/financebench/runs/lib.db --mode 
 .venv/bin/python -I baseline_retrieve.py search --method dense --top-k 100   # runs/baseline/retrieval-dense-top100.json
 npx tsx eval/financebench/page_rerank.ts --db eval/financebench/runs/lib.db --pool eval/financebench/runs/baseline/retrieval-dense-top100.json \
   --cache eval/financebench/runs/jev-page-cache.jsonl --out eval/financebench/runs/rerank-dense-top100.json
+```
+
+The second stage and its agent control (`agent_hints.ts` needs no key: it reads the cache). `report` expects
+`agent-hints-{none,stage1,joint}-r1.json` and, for the two orders, `-r2` and `-r3` on the ids in `hints-flips.txt`:
+
+```bash
+npx tsx eval/financebench/page_rerank_joint.ts --db eval/financebench/runs/lib.db --pool eval/financebench/runs/baseline/retrieval-dense-top100.json \
+  --cache eval/financebench/runs/jev-page-cache.jsonl --out eval/financebench/runs/rerank-joint.json
+npx tsx eval/financebench/agent_hints.ts make --db eval/financebench/runs/lib.db --pool eval/financebench/runs/baseline/retrieval-dense-top100.json \
+  --cache eval/financebench/runs/jev-page-cache.jsonl --joint eval/financebench/runs/rerank-joint.json --dir eval/financebench/runs
+npx tsx eval/financebench/run.ts --root eval/financebench/md --db eval/financebench/runs/lib.db --model haiku --all \
+  --hints eval/financebench/runs/hints-joint.json --out eval/financebench/runs/agent-hints-joint-r1.json
+npx tsx eval/financebench/agent_hints.ts report --joint eval/financebench/runs/rerank-joint.json --dir eval/financebench/runs
 ```
