@@ -123,11 +123,13 @@ MarkIndex and the flat agent neither side has more than two questions the other 
 | Single shot, dense, top-20 pages | 101 | 100 | 3 | 4 | 1.0 |
 | Single shot, dense, top-10 pages | 80 | 82 | 4 | 2 | 0.69 |
 
-The agents also cite an evidence page on 22 and 16 more questions and cost a third more per run. This is not
-run-to-run variation (two questions at most on one day) and not the model's answering as such (the single-shot rows
-did not move). Between the two dates the agent runtime was updated twice (Claude Code 2.1.319 on 2026-11-12, 2.1.325
-for the Haiku repeats of 2026-11-24, 2.1.332 on 2026-11-30); which change matters was not isolated. The shift is larger
-than any difference between the systems, so **agents are compared within one day only**. Before the keyword agents
+The agents also cite an evidence page on 22 and 16 more questions and cost a third more per run. For Sonnet this is
+not run-to-run variation (two questions at most on one day) and not the model's answering as such (the single-shot
+rows did not move). Between the two dates the agent runtime was updated twice (Claude Code 2.1.319 on 2026-11-12,
+2.1.325 for the Haiku repeats of 2026-11-24, 2.1.332 on 2026-11-30); which change matters was not isolated, and a
+change on the model's side that shows only in tool use cannot be excluded. Haiku did not gain: its MarkIndex agent
+answered 136 questions on 2026-11-12 and 128, 126, 134 on 2026-11-24, a move no larger than its spread on one day.
+Either way a comparison across dates would be decided by the date, so **agents are compared within one day only**. Before the keyword agents
 were rerun, the dense-search agent looked 13 questions better than MarkIndex.
 
 **Is this specific to one model family?** No. `run.ts --agent codex` runs the same prompt, tools and judge through
