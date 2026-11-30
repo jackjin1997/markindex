@@ -74,6 +74,56 @@ results with the code of 2026-11-12 and of 2026-11-24). Whether luck, the Claude
 run higher is not known. The Sonnet rows were run once each and their variation has not been measured. Files:
 `results/agent-markindex-haiku-repeat{1,2,3}.json`.
 
+### Controls of 2026-11-30: dense search in the loop, more repeats, and the date of the run
+
+Three questions the tables above leave open, each answered with runs of one day.
+
+**Does the retriever inside the loop matter?** [`flat_server.ts --dense`](flat_server.ts) (`run.ts --flat-dense`)
+gives the flat-chunk agent a search tool that ranks the same chunks with the dense retriever of the single-shot
+baseline ([`dense_sidecar.py`](dense_sidecar.py) holds the embeddings; its first hit agrees with the stored dense
+ranking on 40 of 40 questions checked). Nothing else differs from the BM25 flat agent.
+
+| System, Sonnet 5.5, all run on 2026-11-30 | Accuracy | Right filing | Evidence page | Turns | Cost |
+|---|---:|---:|---:|---:|---:|
+| Agent over flat page chunks, BM25 search | 95.3% (143) | 93.3% | 82.0% | 3.95 | $9.47 |
+| Agent over flat page chunks, dense search | 96.7% (145) | 94.0% | 82.0% | 3.86 | $8.78 |
+| Agent, MarkIndex, five tools | 94.0% (141) | 94.0% | 82.7% | 4.95 | $11.21 |
+
+No pair differs: MarkIndex against dense search 0 against 4 discordant questions (exact McNemar p = 0.125), BM25
+against dense 0 against 2, MarkIndex against flat BM25 0 against 2 (p = 0.5 each). The dense retriever that finds an
+evidence page in its top 10 for only 34% of the questions as a single shot is no better than keyword search once
+the model drives the search, and its index took five hours of GPU time to build.
+
+**How much do Haiku runs vary?** All settings identical within a row:
+
+| Agent, Haiku 5.5 | Correct of 150, per run | Mean |
+|---|---|---:|
+| MarkIndex, five tools | 136, 128, 126, 134 | 87.3% |
+| Flat page chunks, BM25 search | 132, 130, 135, 129 | 87.7% |
+| Flat page chunks, dense search | 133, 132 | 88.3% |
+
+The first number of the first two rows is the run of 2026-11-12; the MarkIndex repeats are of 2026-11-24, the others
+of 2026-11-30. The three systems overlap.
+
+**Does the date matter?** Yes, for Sonnet. The same commands as on 2026-11-12, with the same model identifier
+(`claude-sonnet-5-5`), prompt, index and tools:
+
+| System, Sonnet 5.5 | 2026-11-12 | 2026-11-30 | Only the later run right | Only the earlier | p |
+|---|---:|---:|---:|---:|---:|
+| Agent, MarkIndex, five tools | 132 | 141 | 9 | 0 | 0.004 |
+| Agent over flat page chunks, BM25 search | 134 | 143 | 9 | 0 | 0.004 |
+
+The cost of a run rose by a third. Between the two dates the agent runtime was updated twice (Claude Code 2.1.319
+on 2026-11-12, 2.1.325 for the repeats of 2026-11-24, 2.1.332 on 2026-11-30); whether the runtime or the hosted model
+changed is not known, and Haiku shows no such shift. The shift is larger than any difference between the systems, so
+**only runs of the same day are compared**. The single-shot rows were not rerun; the first run of the dense-search
+agent looked 13 questions better than MarkIndex until the keyword agents were rerun on the same day.
+
+Files: `results/agent-{markindex,flat,flat-dense}-sonnet-20261130.json`, `results/agent-flat-haiku-repeat{1,2,3}.json`,
+`results/agent-flat-dense-haiku-run{1,2}.json`. Some questions of these runs failed on a dropped connection or an
+answer the harness could not parse; the same command was run again until every question had a verdict, as for the
+earlier runs.
+
 What this shows, with exact McNemar tests on paired outcomes ([`compare.py`](compare.py)):
 
 - **The agent loop is what beats single-shot retrieval.** The MarkIndex agent is 20.7 points above the strongest
@@ -342,6 +392,15 @@ npx tsx eval/financebench/run.ts --root eval/financebench/md --flat-chunks eval/
 npx tsx eval/financebench/run.ts --root eval/financebench/md --db eval/financebench/runs/lib.db --only-tools search_documents,get_node_content --all --out eval/financebench/runs/agent-search-read.json
 python3 eval/financebench/compare.py eval/financebench/runs/full150.json eval/financebench/runs/single-dense-top20.json eval/financebench/runs/agent-flat.json
 python3 eval/financebench/publish.py eval/financebench/runs/agent-flat.json eval/financebench/results/agent-flat-sonnet.json   # shareable copy
+```
+
+The agent with dense search needs the embeddings of the dense baseline and one extra process:
+
+```bash
+.venv/bin/python -I baseline_retrieve.py embed                      # once; runs/baseline/emb-bge-base-en-v1.5.npy
+.venv/bin/python -I dense_sidecar.py --port 8911 &                  # from eval/financebench; any free port
+npx tsx eval/financebench/run.ts --root eval/financebench/md --flat-chunks eval/financebench/runs/baseline/chunks.db \
+  --flat-dense http://127.0.0.1:8911 --all --out eval/financebench/runs/agent-flat-dense.json
 ```
 
 `baseline.ts --dry-run` builds every prompt and prints their sizes without calling a model. Add `--model haiku` to

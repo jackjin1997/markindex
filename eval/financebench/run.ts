@@ -211,6 +211,7 @@ async function main() {
       cli: { type: 'string' },
       'only-tools': { type: 'string' },
       'flat-chunks': { type: 'string' },
+      'flat-dense': { type: 'string' },
       toc: { type: 'boolean' },
       'toc-cache': { type: 'string' },
       'toc-sections': { type: 'string' },
@@ -229,6 +230,7 @@ async function main() {
   const flat = v['flat-chunks'] ? resolve(v['flat-chunks']) : undefined
   if (flat && (v['only-tools'] || v.db)) throw new Error('--flat-chunks cannot be combined with --only-tools or --db')
   if (flat ? !existsSync(flat) : !existsSync(cli)) throw new Error(flat ? `${flat} not found: run baseline_retrieve.py chunk` : `${cli} not found: run npm run build`)
+  if (v['flat-dense'] && !flat) throw new Error('--flat-dense needs --flat-chunks')
   const serverName = flat ? 'chunksearch' : 'markindex'
   if (v.toc && (flat || v['only-tools'])) throw new Error('--toc cannot be combined with --flat-chunks or --only-tools')
   const tools = flat ? FLAT_TOOLS : v['only-tools'] ? v['only-tools'].split(',').map((t) => t.trim()) : v.toc ? [TOC_TOOL, ...MARKINDEX_TOOLS] : MARKINDEX_TOOLS
@@ -283,7 +285,7 @@ async function main() {
     mcpServers: {
       chunksearch: {
         command: join(HERE, '..', '..', 'node_modules', '.bin', 'tsx'),
-        args: [join(HERE, 'flat_server.ts'), '--db', flat!, '--root', root, '--pages', join(base, 'md-pages')],
+        args: [join(HERE, 'flat_server.ts'), '--db', flat!, '--root', root, '--pages', join(base, 'md-pages'), ...(v['flat-dense'] ? ['--dense', v['flat-dense']] : [])],
       },
     },
   })
@@ -311,7 +313,7 @@ async function main() {
       protocol: 'Mafin2.5: single library, judge prompt from VectifyAI/Mafin2.5-FinanceBench eval.py',
       model: v.model,
       judge_model: v['judge-model'],
-      server: v.toc ? `markindex + locate_sections (toc_server.ts${v['toc-sections'] ? `, sections ${v['toc-sections']}` : ''})` : serverName,
+      server: v.toc ? `markindex + locate_sections (toc_server.ts${v['toc-sections'] ? `, sections ${v['toc-sections']}` : ''})` : v['flat-dense'] ? `${serverName} (dense search, dense_sidecar.py)` : serverName,
       tools,
       ...(v.hints ? { hints: v.hints } : {}),
       created_at: new Date().toISOString(),

@@ -8,6 +8,10 @@
  * chunks of baseline_retrieve.py (<= 1200 chars, page-bounded, header "company | DOC_TYPE | period N") and whole
  * pages instead of section nodes. Search is FTS5 BM25 with an OR query, like MarkIndex's; the response size cap and
  * the snippet length are the same as MarkIndex's. run.ts starts it with `--flat-chunks <chunks.db>`.
+ *
+ * With `--dense <url>` (run.ts `--flat-dense <url>`) search_chunks ranks the same chunks with the dense retriever of
+ * the single-shot baseline instead of BM25: the query goes to dense_sidecar.py, which holds the embeddings. Reading
+ * pages, scoping, limits and the response format stay the same, so the two agents differ in the ranking only.
  */
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -40,6 +44,11 @@ TOOL USAGE RULES:
 - Copy doc_path and folder values verbatim from earlier tool results; never construct or guess them.
 - If a tool returns an error, follow its message instead of retrying blindly.`
 
+const DENSE_INSTRUCTIONS = INSTRUCTIONS.replace(
+  'search_chunks() — keyword (BM25) search over all chunks.',
+  'search_chunks() — semantic search over all chunks with a dense embedding model: describe what you are looking for in a phrase or a question.',
+)
+
 interface ChunkRow { id: number; doc_path: string; page: number; start_line: number; end_line: number; body: string; rank: number }
 
 function ftsQuery(q: string): string {
@@ -61,7 +70,7 @@ function snippet(body: string, needles: string[]): string {
 function main() {
   const { values: v } = parseArgs({
     args: process.argv.slice(2),
-    options: { db: { type: 'string' }, root: { type: 'string' }, pages: { type: 'string' } },
+    options: { db: { type: 'string' }, root: { type: 'string' }, pages: { type: 'string' }, dense: { type: 'string' } },
   })
   if (!v.db || !v.root || !v.pages) throw new Error('--db, --root and --pages are required')
   const root = resolve(v.root)
@@ -92,17 +101,59 @@ function main() {
   const ok = (body: object) => ({ content: [{ type: 'text' as const, text: JSON.stringify({ success: true, ...body }) }] })
   const fail = (message: string) => ({ content: [{ type: 'text' as const, text: JSON.stringify({ success: false, error: message }) }], isError: true })
 
-  const server = new McpServer({ name: 'chunksearch', version: '0.0.0' }, { instructions: INSTRUCTIONS })
+  const dense = v.dense?.replace(/\/+$/, '')
+  if (dense && DENSE_INSTRUCTIONS === INSTRUCTIONS) throw new Error('dense instructions were not derived')
+  const server = new McpServer({ name: 'chunksearch', version: '0.0.0' }, { instructions: dense ? DENSE_INSTRUCTIONS : INSTRUCTIONS })
+
+  /** search_chunks with the dense retriever: the sidecar ranks, this process reads the chunk rows. */
+  const denseSearch = async (a: { query: string; folder?: string; doc_path?: string; limit: number }) => {
+    if (a.doc_path && !hasDoc.get(a.doc_path)) return fail(`Unknown doc_path "${a.doc_path}". Copy it verbatim from a search_chunks() result.`)
+    const url = new URL(`${dense}/search`)
+    url.searchParams.set('q', a.query)
+    url.searchParams.set('k', String(a.limit))
+    if (a.doc_path) url.searchParams.set('doc_path', a.doc_path)
+    else if (a.folder?.replace(/^\/+|\/+$/g, '')) url.searchParams.set('folder', a.folder.replace(/^\/+|\/+$/g, ''))
+    let hit: { ids: number[]; scores: number[] }
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(60_000) })
+      if (!res.ok) return fail(`The search service answered ${res.status}. Try again.`)
+      hit = (await res.json()) as { ids: number[]; scores: number[] }
+    } catch (e) {
+      return fail(`The search service did not answer (${(e as Error).message}). Try again.`)
+    }
+    const rows = hit.ids.length
+      ? (db
+          .prepare(`select id, doc_path, page, start_line, end_line, body, 0 as rank from chunks where id in (${hit.ids.map(() => '?').join(',')})`)
+          .all(...hit.ids) as ChunkRow[])
+      : []
+    const byId = new Map(rows.map((r) => [r.id, r]))
+    return ok({
+      query: a.query,
+      results: hit.ids.flatMap((id, i) => {
+        const r = byId.get(id)
+        return r ? [{ doc_path: r.doc_path, page: r.page + 1, start_line: r.start_line, end_line: r.end_line, snippet: r.body.slice(0, SNIPPET_MAX).trim(), score: hit.scores[i] }] : []
+      }),
+      next_steps: rows.length
+        ? 'Read the most relevant hits with get_page_content() using doc_path and page copied verbatim.'
+        : 'No matching chunks. Search again with other wording or a wider scope.',
+    })
+  }
 
   server.registerTool(
     'search_chunks',
     {
       description:
-        'Keyword (BM25) search over the text chunks of every document. Returns matching chunks (doc_path, page, ' +
+        (dense
+          ? 'Semantic search over the text chunks of every document with a dense embedding model. Returns the closest chunks (doc_path, page, '
+          : 'Keyword (BM25) search over the text chunks of every document. Returns matching chunks (doc_path, page, ') +
         'line range, snippet), best match first. Scope it with `folder` or `doc_path`. Then read the pages of the ' +
         'hits with `get_page_content()`.',
       inputSchema: {
-        query: z.string().min(1).max(1024).describe('Keywords to look for: distinctive terms, names or identifiers as they appear in the text. Not a natural-language question.'),
+        query: z.string().min(1).max(1024).describe(
+          dense
+            ? 'What you are looking for, as a phrase or a question in natural language.'
+            : 'Keywords to look for: distinctive terms, names or identifiers as they appear in the text. Not a natural-language question.',
+        ),
         folder: z.string().max(1024).optional().describe('Restrict the search to documents under this folder: the first path segment of a `doc_path` from an earlier result.'),
         doc_path: z.string().min(1).max(1024).optional().describe('Restrict the search to this document (takes precedence over `folder`). Copy it verbatim from an earlier result.'),
         limit: z.int().min(1).max(50).default(10).describe('Maximum number of matching chunks to return (1-50, default 10).'),
@@ -110,6 +161,7 @@ function main() {
       annotations: { readOnlyHint: true },
     },
     ({ query, folder, doc_path, limit }) => {
+      if (dense) return denseSearch({ query, folder, doc_path, limit })
       const match = ftsQuery(query)
       if (!match) return fail('The query has no searchable terms.')
       let scope = ''
