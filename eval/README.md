@@ -486,7 +486,9 @@ One run of 150 questions cannot rank two agents: identical runs differ by up to 
 
 Controls of 2026-11-30 (same page): an agent whose search tool uses the dense retriever scores 96.7% on FinanceBench,
 against 95.3% with BM25 search and 94.0% for MarkIndex on the same day (no pair differs); the same Sonnet agents
-answered nine questions fewer on 2026-11-12, so only runs of one day are compared. Chinese keyword retrieval is
+answered nine questions fewer on 2026-11-12 while the single-shot baselines did not move, so agents are compared
+within one day only. With GPT-5.6-terra in the Codex CLI (`run.ts --agent codex`) MarkIndex and the flat agent score
+86.7% and 88.0%. Chinese keyword retrieval is
 measured in [zh/README.md](zh/README.md): nDCG@10 of 62.1 on DuRetrieval against 57.2 for character bigrams and 2.3
 for the default FTS5 tokenizer.
 

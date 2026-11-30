@@ -24,7 +24,7 @@
  * cached in `--toc-cache`, and one line per call goes to `<out>.toc.jsonl`.
  * `--hints <file>` (agent_hints.ts) adds a list of suggested pages to the prompt: the file maps question ids to pages.
  */
-import { spawn } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -32,6 +32,7 @@ import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import { hintText, type HintPage } from '../lib/hints.js'
 import { mcpConfigFor, parseClaudeOutput, type ClaudeOutput } from '../lib/claude-code.js'
+import { codexArgs, parseCodexOutput, type CodexOutput } from '../lib/codex.js'
 import { FLAT_TOOLS } from './flat_server.js'
 import { TOC_TOOL } from './toc_server.js'
 
@@ -72,6 +73,9 @@ export interface Result {
   agent_cost_usd?: number
   /** All input (incl. cache) and output tokens of the agent's session. */
   agent_tokens?: number
+  /** Codex runtime only: calls of the server's tools, and calls of any other tool. */
+  tool_calls?: number
+  other_tool_calls?: number
   judge_raw: string
   error?: string
 }
@@ -145,8 +149,13 @@ export function parseJudge(text: string): boolean | null {
 }
 
 export function runClaude(args: string[], cwd: string, timeoutMs: number): Promise<ClaudeOutput> {
+  return runCli('claude', args, cwd, timeoutMs, parseClaudeOutput)
+}
+
+/** Runs one agent CLI session and parses what it printed; a timeout kills the process and parses what there is. */
+export function runCli<T extends ClaudeOutput | CodexOutput>(cmd: string, args: string[], cwd: string, timeoutMs: number, parse: (stdout: string) => T): Promise<T | { ok: false; raw: string }> {
   return new Promise((done) => {
-    const p = spawn('claude', args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] })
+    const p = spawn(cmd, args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] })
     let out = ''
     let err = ''
     p.stdout.on('data', (d: Buffer) => (out += d))
@@ -162,14 +171,20 @@ export function runClaude(args: string[], cwd: string, timeoutMs: number): Promi
     }
     p.on('error', (e) => {
       stop()
-      done({ ok: false, raw: `could not run claude: ${e.message}` })
+      done({ ok: false, raw: `could not run ${cmd}: ${e.message}` })
     })
     p.on('close', () => {
       stop()
-      const parsed = parseClaudeOutput(out)
+      const parsed = parse(out)
       done(parsed.ok ? parsed : { ok: false, raw: `${parsed.raw}${err ? ` | stderr: ${err.slice(0, 300)}` : ''}` })
     })
   })
+}
+
+/** Tool-call counts of a Codex session: calls of the MCP server under test, and calls of anything else (expected 0). */
+function codexCounts(o: ClaudeOutput | CodexOutput): { tool_calls?: number; other_tool_calls?: number } {
+  const c = o as Partial<Extract<CodexOutput, { ok: true }>>
+  return o.ok && typeof c.toolCalls === 'number' ? { tool_calls: c.toolCalls, other_tool_calls: c.otherToolCalls ?? 0 } : {}
 }
 
 const folder = (company: string) => company.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '')
@@ -212,6 +227,8 @@ async function main() {
       'only-tools': { type: 'string' },
       'flat-chunks': { type: 'string' },
       'flat-dense': { type: 'string' },
+      agent: { type: 'string', default: 'claude' },
+      effort: { type: 'string', default: 'medium' },
       toc: { type: 'boolean' },
       'toc-cache': { type: 'string' },
       'toc-sections': { type: 'string' },
@@ -231,6 +248,10 @@ async function main() {
   if (flat && (v['only-tools'] || v.db)) throw new Error('--flat-chunks cannot be combined with --only-tools or --db')
   if (flat ? !existsSync(flat) : !existsSync(cli)) throw new Error(flat ? `${flat} not found: run baseline_retrieve.py chunk` : `${cli} not found: run npm run build`)
   if (v['flat-dense'] && !flat) throw new Error('--flat-dense needs --flat-chunks')
+  if (v.agent !== 'claude' && v.agent !== 'codex') throw new Error('--agent is claude or codex')
+  const codex = v.agent === 'codex'
+  if (codex && (v.toc || v['only-tools'])) throw new Error('--agent codex does not support --toc or --only-tools')
+  if (codex && v.model === 'sonnet') throw new Error('--agent codex needs --model <a model of that runtime>')
   const serverName = flat ? 'chunksearch' : 'markindex'
   if (v.toc && (flat || v['only-tools'])) throw new Error('--toc cannot be combined with --flat-chunks or --only-tools')
   const tools = flat ? FLAT_TOOLS : v['only-tools'] ? v['only-tools'].split(',').map((t) => t.trim()) : v.toc ? [TOC_TOOL, ...MARKINDEX_TOOLS] : MARKINDEX_TOOLS
@@ -303,7 +324,11 @@ async function main() {
       },
     },
   })
-  writeFileSync(mcpConfig, JSON.stringify(flat ? flatConfig() : v.toc ? tocConfig() : mcpConfigFor(cli, root, v.db ? resolve(v.db) : undefined)))
+  const servers = flat ? flatConfig() : v.toc ? tocConfig() : mcpConfigFor(cli, root, v.db ? resolve(v.db) : undefined)
+  writeFileSync(mcpConfig, JSON.stringify(servers))
+  const [serverEntry] = Object.entries(servers.mcpServers) as [string, { command: string; args: string[] }][]
+  const codexServer = { name: serverEntry![0], command: serverEntry![1].command, args: serverEntry![1].args }
+  const agentVersion = codex ? execFileSync('codex', ['--version'], { encoding: 'utf8' }).trim() : undefined
   const timeoutMs = Number(v['timeout-sec']) * 1000
   const order = new Map(all.map((q, i) => [q.financebench_id, i]))
   const save = () => {
@@ -312,6 +337,7 @@ async function main() {
       benchmark: cfg.benchmark ?? 'FinanceBench open-source (150)',
       protocol: 'Mafin2.5: single library, judge prompt from VectifyAI/Mafin2.5-FinanceBench eval.py',
       model: v.model,
+      ...(codex ? { agent: agentVersion, reasoning_effort: v.effort } : {}),
       judge_model: v['judge-model'],
       server: v.toc ? `markindex + locate_sections (toc_server.ts${v['toc-sections'] ? `, sections ${v['toc-sections']}` : ''})` : v['flat-dense'] ? `${serverName} (dense search, dense_sidecar.py)` : serverName,
       tools,
@@ -336,7 +362,9 @@ async function main() {
       '--max-turns', String(v['max-turns']),
       '--model', v.model!,
     ]
-    const o = await runClaude(agentArgs, work, timeoutMs)
+    const o = codex
+      ? await runCli('codex', codexArgs({ prompt: agentArgs[1]!, model: v.model!, effort: v.effort!, server: codexServer }), work, timeoutMs, parseCodexOutput)
+      : await runClaude(agentArgs, work, timeoutMs)
     const base = {
       id: q.financebench_id,
       question_type: q.question_type,
@@ -346,10 +374,11 @@ async function main() {
       cost_usd: o.ok ? o.costUsd : 0,
       agent_cost_usd: o.ok ? o.costUsd : 0,
       agent_tokens: o.ok ? o.tokens : 0,
+      ...codexCounts(o),
     }
     const parsed = o.ok && !o.isError ? parseAgentAnswer(o.result) : null
     if (!parsed) {
-      const error = !o.ok ? o.raw : o.isError ? `claude error: ${o.result.slice(0, 300)}` : `no answer JSON: ${o.result.slice(0, 300)}`
+      const error = !o.ok ? o.raw : o.isError ? `agent error: ${o.result.slice(0, 300)}` : `no answer JSON: ${o.result.slice(0, 300)}`
       return { ...base, answer: o.ok ? o.result : null, evidence: [], correct: null, page_hit: false, doc_hit: false, judge_raw: '', error }
     }
     const g = gold.get(q.financebench_id)!

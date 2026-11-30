@@ -19,6 +19,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   notes, with no model and no key, and a note that short files show as one node.
 - README results say that the Haiku row is one of four runs (84.0 to 90.7%) and that runs are comparable only
   within one day; `eval/` gains an agent baseline with dense search, same-day reruns and a Chinese retrieval test.
+- `eval/financebench/run.ts --agent codex` runs the benchmark through OpenAI's Codex CLI; results with
+  GPT-5.6-terra, three same-day Sonnet runs per agent and same-day single-shot baselines are in the eval README.
 
 ## [0.2.0] - 2026-11-23
 

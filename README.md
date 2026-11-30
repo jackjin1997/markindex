@@ -36,9 +36,11 @@ FinanceBench, 150 questions about SEC filings, all 367 filings in one library, t
   retrieval already finds the evidence, the three setups do not differ at all.
 - **Dense search inside the loop does not win either.** The same flat-chunk agent with a dense retriever behind
   its search tool scores 96.7%, against 95.3% with BM25 and 94.0% for MarkIndex on the same day (no pair differs).
-- **Compare only runs of the same day.** The rows above are of 2026-11-12. Rerun unchanged on 2026-11-30, after
-  two updates of the agent runtime, the Sonnet agents score 94 to 97%, nine questions more each; identical Haiku
-  runs differ by up to ten questions.
+  With GPT-5.6-terra in the Codex CLI the flat agent and MarkIndex score 88.0% and 86.7%, again no difference.
+- **Compare agents only within one day.** The rows above are of 2026-11-12. Rerun unchanged on 2026-11-30, after
+  two updates of the agent runtime, the Sonnet agents answer nine more questions each (94 to 97%), while the
+  single-shot baseline stays at 67%. Sonnet runs of one day differ by two questions at most, Haiku runs by up to
+  eight.
 - **The index costs nothing to build**: a few minutes on a laptop CPU for these 367 filings (1.8 million lines),
   with no model call and no embedding step.
 
