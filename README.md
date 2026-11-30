@@ -39,7 +39,7 @@ FinanceBench, 150 questions about SEC filings, all 367 filings in one library, t
   With GPT-5.6-terra in the Codex CLI the flat agent and MarkIndex score 88.0% and 86.7%, again no difference.
 - **Compare agents only within one day.** The rows above are of 2026-11-12. Rerun unchanged on 2026-11-30, after
   two updates of the agent runtime, the Sonnet agents answer nine more questions each (94 to 97%), while the
-  single-shot baseline stays at 67%. Sonnet runs of one day differ by two questions at most, Haiku runs by up to
+  single-shot baseline stays at 67%; what changed was not isolated. Sonnet runs of one day differ by two questions at most, Haiku runs by up to
   eight.
 - **The index costs nothing to build**: a few minutes on a laptop CPU for these 367 filings (1.8 million lines),
   with no model call and no embedding step.
