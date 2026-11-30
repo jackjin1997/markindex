@@ -23,11 +23,13 @@ FinanceBench，150 道关于美国上市公司年报的问题，367 份文件全
 |---|---:|---:|
 | 向量检索取前 20 页，调用一次模型（Sonnet 5.5） | 67.3% | $21.35 |
 | **Agent 加 MarkIndex（Sonnet 5.5）** | **88.0%** | **$8.45** |
-| **Agent 加 MarkIndex（Haiku 5.5）** | **90.7%** | **$1.69** |
+| **Agent 加 MarkIndex（Haiku 5.5）**，四次运行 | **84.0% 到 90.7%** | **约 $1.70** |
 | Agent 在平铺切块上用 BM25（Sonnet 5.5） | 89.3% | $7.07 |
 
 - **Agent 加关键词索引胜过向量检索**：高 20.7 个百分点，花费是后者的 40%；小模型每题约一美分。
 - **起作用的不是章节树**：Agent 在平铺切块上的成绩相同，提升来自让模型自己搜、读、再搜。这个结果我们照实写出来；在 QASPER 上，一次检索就能找到证据，三种方案没有差别。
+- **循环里换成向量检索也不会更好**：同一个平铺切块 agent，把搜索工具换成向量检索，得 96.7%；同一天 BM25 是 95.3%，MarkIndex 是 94.0%，两两都没有显著差别。
+- **只比较同一天的运行**：上表是 2026-11-12 的结果。2026-11-30 原样重跑（其间 agent 运行环境升级了两次），Sonnet 的 agent 得 94% 到 97%，各多答对 9 题；Haiku 相同设置的几次运行之间最多相差 10 题。
 - **建索引几乎没有成本**：这 367 份文件（180 万行）在笔记本 CPU 上几分钟建完，不调模型，也没有 embedding 步骤。
 
 ## 为什么
@@ -44,6 +46,19 @@ FinanceBench，150 道关于美国上市公司年报的问题，367 份文件全
 npm install markindex          # 库 + CLI（Node.js >= 22.12）
 npx markindex --help
 ```
+
+### 一分钟试用
+
+这几步不需要模型，也不需要 API key。用的是公开的 Obsidian Help 库，181 篇较长的 Markdown 笔记：
+
+```bash
+git clone --depth 1 https://github.com/obsidianmd/obsidian-help
+npx markindex index obsidian-help/en                                                  # 几秒钟
+npx markindex tree obsidian-help/en "Editing and formatting/Basic formatting syntax.md"   # 这篇笔记的大纲
+npx markindex search obsidian-help/en "embed a heading from another note"             # 带行号范围的命中
+```
+
+大纲里每个章节一行，带节点 id、行号范围和 token 数。请用长文档来试：小于 token 预算的章节会和相邻章节合并，只有几行的文件就是一个节点，`tree` 没有大纲可显示。要在同一个文件夹上提问，按[接入 MCP](#接入-mcp)连接 agent；这一步需要支持 MCP 的 agent 和它的模型。
 
 从源码安装：
 

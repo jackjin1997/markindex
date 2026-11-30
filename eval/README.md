@@ -484,6 +484,12 @@ retrieval. None of it is part of the package; the code lives under `eval/`.
 One run of 150 questions cannot rank two agents: identical runs differ by up to eight questions (see
 [financebench/README.md](financebench/README.md)).
 
+Controls of 2026-11-30 (same page): an agent whose search tool uses the dense retriever scores 96.7% on FinanceBench,
+against 95.3% with BM25 search and 94.0% for MarkIndex on the same day (no pair differs); the same Sonnet agents
+answered nine questions fewer on 2026-11-12, so only runs of one day are compared. Chinese keyword retrieval is
+measured in [zh/README.md](zh/README.md): nDCG@10 of 62.1 on DuRetrieval against 57.2 for character bigrams and 2.3
+for the default FTS5 tokenizer.
+
 The model helps where finding the evidence is the bottleneck, and not where the agent already finds it. On
 FinanceBench the gain over dense retrieval comes from the model as a judge: reranked dense pages find the
 evidence as often as title navigation does. The tree makes it cheaper and puts the right page first more often.

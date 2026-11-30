@@ -15,6 +15,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   index file goes, and what happens to wikilinks, embeds, properties and non-Markdown files.
 - `context7.json` tells Context7 to index the README only (no test fixtures, eval write-ups or design notes) and
   sets the title, description and usage rules shown to coding agents there.
+- README (English and Chinese) has a "Try it in a minute" block: index, outline and search on a public vault of long
+  notes, with no model and no key, and a note that short files show as one node.
+- README results say that the Haiku row is one of four runs (84.0 to 90.7%) and that runs are comparable only
+  within one day; `eval/` gains an agent baseline with dense search, same-day reruns and a Chinese retrieval test.
 
 ## [0.2.0] - 2026-11-23
 

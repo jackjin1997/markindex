@@ -17,3 +17,6 @@ eval/qasper/runs
 eval/bcp/data
 eval/bcp/md
 eval/bcp/runs
+eval/zh/data
+eval/zh/md
+eval/zh/runs

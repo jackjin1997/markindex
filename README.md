@@ -26,7 +26,7 @@ FinanceBench, 150 questions about SEC filings, all 367 filings in one library, t
 |---|---:|---:|
 | Dense retrieval, top-20 pages, one model call (Sonnet 5.5) | 67.3% | $21.35 |
 | **Agent with MarkIndex (Sonnet 5.5)** | **88.0%** | **$8.45** |
-| **Agent with MarkIndex (Haiku 5.5)** | **90.7%** | **$1.69** |
+| **Agent with MarkIndex (Haiku 5.5)**, four runs | **84.0 to 90.7%** | **about $1.70** |
 | Agent over flat page chunks with BM25 (Sonnet 5.5) | 89.3% | $7.07 |
 
 - **An agent over a keyword index beats dense retrieval** by 20.7 points at 40% of the cost, and a small model
@@ -34,6 +34,11 @@ FinanceBench, 150 questions about SEC filings, all 367 filings in one library, t
 - **The section tree is not what wins.** An agent over flat chunks scores the same, so the gain comes from
   letting the model search, read and search again. We report that instead of hiding it; on QASPER, where one
   retrieval already finds the evidence, the three setups do not differ at all.
+- **Dense search inside the loop does not win either.** The same flat-chunk agent with a dense retriever behind
+  its search tool scores 96.7%, against 95.3% with BM25 and 94.0% for MarkIndex on the same day (no pair differs).
+- **Compare only runs of the same day.** The rows above are of 2026-11-12. Rerun unchanged on 2026-11-30, after
+  two updates of the agent runtime, the Sonnet agents score 94 to 97%, nine questions more each; identical Haiku
+  runs differ by up to ten questions.
 - **The index costs nothing to build**: a few minutes on a laptop CPU for these 367 filings (1.8 million lines),
   with no model call and no embedding step.
 
@@ -60,6 +65,22 @@ FinanceBench, 150 questions about SEC filings, all 367 filings in one library, t
 npm install markindex          # library + CLI (Node.js >= 22.12)
 npx markindex --help
 ```
+
+### Try it in a minute
+
+No model and no API key are needed for this. It uses the public Obsidian Help vault, 181 long Markdown notes:
+
+```bash
+git clone --depth 1 https://github.com/obsidianmd/obsidian-help
+npx markindex index obsidian-help/en                                                  # a few seconds
+npx markindex tree obsidian-help/en "Editing and formatting/Basic formatting syntax.md"   # the note's outline
+npx markindex search obsidian-help/en "embed a heading from another note"             # hits with line ranges
+```
+
+The outline shows one line per section with its node id, line range and size in tokens. Try it on long documents:
+sections below the token budget are merged with their neighbours, so a file of a few lines is a single node and
+`tree` has no outline to show for it. To ask questions over the same folder, connect an agent as described under
+[MCP setup](#mcp-setup); that step needs an MCP-capable agent and its model.
 
 From source:
 
