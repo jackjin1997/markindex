@@ -466,7 +466,7 @@ with other systems are in [financebench/README.md](financebench/README.md).
 
 ## 12. Experiments with a decision model
 
-Tests of 2026-11-22 with a non-generative decision model (TypeSafe's Jev) placed in front of or inside the
+Tests of 2026-11-22 and 2026-11-24 with a non-generative decision model (TypeSafe's Jev) placed in front of or inside the
 retrieval. None of it is part of the package; the code lives under `eval/`.
 
 | Test | Result | Where |
@@ -475,10 +475,14 @@ retrieval. None of it is part of the package; the code lives under `eval/`.
 | The same as the package's option, `markindex mcp --rerank jev`, with the agent writing `intent` | 88% correct (not significant), 11.3 searches per question instead of 16.0 | same |
 | Pick the filing and the sections from titles alone (FinanceBench) | evidence page in the first ten pages 66.7%, against 34.0% for dense retrieval | [financebench/README.md](financebench/README.md#navigating-by-section-titles-with-a-decision-model) |
 | Answer in one call from those pages | 72.0%, against 53.3% for dense retrieval and 88.0% for the agent | same |
-| Give the agent the same routing as a tool | 86.7% against 90.7% without it, 0.8 fewer turns | same |
-| Give the agent the faster tool with joint title scoring | 86.0% against 90.7% (0 questions against 7, p = 0.016), 1.3 fewer turns | same |
+| Give the agent the same routing as a tool | 86.7%; without it 86.2% on average over three runs (84.0 to 89.3%): no difference, about 0.6 fewer turns | same |
+| Give the agent the faster tool with joint title scoring | 86.0%, the same: no difference, about 1.1 fewer turns | same |
 | Score all titles of a filing in one request | 71.3% at ten pages, right page first 49.3% against 28.0%, under 10 requests per question instead of about 340 | same |
+| Judge the ten best reranked pages in one request | evidence page first 44.0% against 32.0% (p = 0.002); suggested to the agent, no fewer tokens and no change in accuracy | same |
 | Control: the same model reranks dense top-100 pages | 73.3% at ten pages, level with the titles; five pages from each reach 89.3% | same |
+
+One run of 150 questions cannot rank two agents: identical runs differ by up to eight questions (see
+[financebench/README.md](financebench/README.md)).
 
 The model helps where finding the evidence is the bottleneck, and not where the agent already finds it. On
 FinanceBench the gain over dense retrieval comes from the model as a judge: reranked dense pages find the

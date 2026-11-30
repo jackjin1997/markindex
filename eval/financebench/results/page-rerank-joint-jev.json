@@ -1,0 +1,9624 @@
+{
+ "benchmark": "FinanceBench open-source (150)",
+ "test": "second-stage reranking of the first m pages, each page alone or all in one request",
+ "model": "jev-1.14.0",
+ "pool": {
+  "method": "dense",
+  "model": "BAAI/bge-base-en-v1.5",
+  "depth": 100
+ },
+ "questions": 150,
+ "state_chars": 60000,
+ "pool_ceiling": 78,
+ "evidence_page_recall": {
+  "stage1": {
+   "@1": 32,
+   "@3": 59.33,
+   "@5": 67.33,
+   "@10": 73.33,
+   "@20": 76.67
+  },
+  "isolated_top10": {
+   "@1": 32,
+   "@3": 60,
+   "@5": 67.33,
+   "@10": 73.33,
+   "@20": 76.67
+  },
+  "joint_top10": {
+   "@1": 44,
+   "@3": 66,
+   "@5": 70,
+   "@10": 73.33,
+   "@20": 76.67
+  },
+  "isolated_top20": {
+   "@1": 33.33,
+   "@3": 58,
+   "@5": 64.67,
+   "@10": 72,
+   "@20": 76.67
+  },
+  "joint_top20": {
+   "@1": 46,
+   "@3": 65.33,
+   "@5": 69.33,
+   "@10": 74,
+   "@20": 76.67
+  }
+ },
+ "questions_with_unscored": {
+  "stage1": 0,
+  "isolated_top10": 0,
+  "joint_top10": 0,
+  "isolated_top20": 0,
+  "joint_top20": 0
+ },
+ "primary": {
+  "m": 10,
+  "k": 1,
+  "joint_vs_stage1": {
+   "onlyA": 25,
+   "onlyB": 7,
+   "p": 0.0021024015732109547
+  },
+  "joint_vs_isolated": {
+   "onlyA": 25,
+   "onlyB": 7,
+   "p": 0.0021024015732109547
+  },
+  "isolated_vs_stage1": {
+   "onlyA": 0,
+   "onlyB": 0,
+   "p": 1
+  },
+  "passes": true
+ },
+ "secondary": {
+  "m10@3": {
+   "joint_vs_stage1": {
+    "onlyA": 14,
+    "onlyB": 4,
+    "p": 0.0308837890625
+   },
+   "joint_vs_isolated": {
+    "onlyA": 14,
+    "onlyB": 5,
+    "p": 0.063568115234375
+   },
+   "isolated_vs_stage1": {
+    "onlyA": 1,
+    "onlyB": 0,
+    "p": 1
+   }
+  },
+  "m10@5": {
+   "joint_vs_stage1": {
+    "onlyA": 8,
+    "onlyB": 4,
+    "p": 0.3876953125
+   },
+   "joint_vs_isolated": {
+    "onlyA": 8,
+    "onlyB": 4,
+    "p": 0.3876953125
+   },
+   "isolated_vs_stage1": {
+    "onlyA": 0,
+    "onlyB": 0,
+    "p": 1
+   }
+  },
+  "m20@1": {
+   "joint_vs_stage1": {
+    "onlyA": 29,
+    "onlyB": 8,
+    "p": 0.0007528970600105822
+   },
+   "joint_vs_isolated": {
+    "onlyA": 27,
+    "onlyB": 8,
+    "p": 0.001878225477412343
+   },
+   "isolated_vs_stage1": {
+    "onlyA": 7,
+    "onlyB": 5,
+    "p": 0.7744140625
+   }
+  },
+  "m20@3": {
+   "joint_vs_stage1": {
+    "onlyA": 16,
+    "onlyB": 7,
+    "p": 0.0931396484375
+   },
+   "joint_vs_isolated": {
+    "onlyA": 16,
+    "onlyB": 5,
+    "p": 0.02660369873046875
+   },
+   "isolated_vs_stage1": {
+    "onlyA": 5,
+    "onlyB": 7,
+    "p": 0.7744140625
+   }
+  },
+  "m20@5": {
+   "joint_vs_stage1": {
+    "onlyA": 11,
+    "onlyB": 8,
+    "p": 0.6476058959960938
+   },
+   "joint_vs_isolated": {
+    "onlyA": 11,
+    "onlyB": 4,
+    "p": 0.11846923828125
+   },
+   "isolated_vs_stage1": {
+    "onlyA": 2,
+    "onlyB": 6,
+    "p": 0.2890625
+   }
+  }
+ },
+ "jev": {
+  "calls": 2214,
+  "cached": 2574,
+  "failed": 0,
+  "inputTokens": 6729562,
+  "callMs": 994703,
+  "model": "jev-1.14.0"
+ },
+ "results": [
+  {
+   "id": "financebench_id_03029",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_04672",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 3,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00499",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01226",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01865",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 3,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00807",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00941",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01858",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 27,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 27,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 27,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 27,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 27,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_02987",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_07966",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_04735",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_07507",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_03856",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00438",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00591",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01319",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00540",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 3,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 18,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 7,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_10420",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_06655",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_08135",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 9,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 9,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 9,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_08286",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 9,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 9,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 9,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 5,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_03882",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01935",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00799",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01079",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01148",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 5,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 5,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 5,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 8,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 11,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00684",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 3,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01936",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 4,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 7,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 5,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01928",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01930",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 3,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_03069",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 3,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00222",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00995",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 6,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 6,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01198",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00917",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01279",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 3,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00563",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 4,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00757",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 3,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00476",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01028",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00723",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00720",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 3,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01351",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01964",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01981",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_05718",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 5,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 5,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_04254",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 4,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 5,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00070",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 4,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_02608",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_04417",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00685",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01077",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01275",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 3,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00288",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 20,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 18,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00460",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01902",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 3,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_04660",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_03838",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_07661",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 4,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_10285",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00517",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01091",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00678",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01290",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": true
+    },
+    "gold_rank": 14,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 14,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 6,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 14,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 18,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00464",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 6,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 6,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00494",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 18,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 18,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00585",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_03473",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": true
+    },
+    "gold_rank": 11,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 11,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 12,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 11,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_09724",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_06272",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_10130",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 3,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_02981",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01346",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 5,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00005",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_04209",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_05915",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00790",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": true
+    },
+    "gold_rank": 15,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 15,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 13,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 15,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 5,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01107",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01244",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00839",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 4,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 6,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00822",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_04103",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_03471",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_04854",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 4,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_10136",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 7,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 7,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 6,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00956",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00669",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00711",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00651",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 3,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 6,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 6,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01484",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 3,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01488",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01490",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01491",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01487",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00299",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_02119",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00206",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00394",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_02049",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_10499",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 3,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_04412",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 4,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_03031",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_03718",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_04171",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_03849",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01254",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00382",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01911",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01912",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": true
+    },
+    "gold_rank": 14,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 14,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 14,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 14,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 5,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00407",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_04700",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 3,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00552",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_04458",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 9,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 9,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 8,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_03282",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_04302",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_03531",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_04080",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 3,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01163",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00080",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_04980",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01009",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 5,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 5,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 6,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00735",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01328",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_03620",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_04481",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01482",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00705",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00882",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01474",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_01476",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00302",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00702",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_02416",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 23,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 23,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 23,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 23,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 23,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00283",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 4,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 5,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 6,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00724",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 10,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 10,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_02419",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00746",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00521",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00601",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 9,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 6,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00603",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 10,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 10,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 9,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00605",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 8,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 8,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 8,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 6,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 6,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00606",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": true
+    },
+    "gold_rank": 11,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 11,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 11,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": true
+     },
+     "gold_rank": 11,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00859",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_02024",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00216",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00215",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 6,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 6,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 7,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 4,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 6,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_00566",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 2,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 2,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_06247",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_04784",
+   "pool_hit": true,
+   "stage1": {
+    "hits": {
+     "1": true,
+     "3": true,
+     "5": true,
+     "10": true,
+     "20": true
+    },
+    "gold_rank": 1,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": true,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 1,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": true,
+      "5": true,
+      "10": true,
+      "20": true
+     },
+     "gold_rank": 3,
+     "unscored": 0
+    }
+   }
+  },
+  {
+   "id": "financebench_id_06741",
+   "pool_hit": false,
+   "stage1": {
+    "hits": {
+     "1": false,
+     "3": false,
+     "5": false,
+     "10": false,
+     "20": false
+    },
+    "gold_rank": 0,
+    "unscored": 0
+   },
+   "isolated": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   },
+   "joint": {
+    "10": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    },
+    "20": {
+     "hits": {
+      "1": false,
+      "3": false,
+      "5": false,
+      "10": false,
+      "20": false
+     },
+     "gold_rank": 0,
+     "unscored": 0
+    }
+   }
+  }
+ ]
+}

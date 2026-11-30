@@ -1,0 +1,3889 @@
+{
+ "benchmark": "FinanceBench open-source (150)",
+ "protocol": "Mafin2.5: single library, judge prompt from VectifyAI/Mafin2.5-FinanceBench eval.py",
+ "model": "haiku",
+ "judge_model": "sonnet",
+ "server": "markindex",
+ "tools": [
+  "browse_documents",
+  "get_document",
+  "get_document_structure",
+  "get_node_content",
+  "search_documents"
+ ],
+ "created_at": "2026-11-24T08:03:49.971Z",
+ "summary": {
+  "overall": {
+   "n": 150,
+   "accuracy": 0.8933333333333333,
+   "correct": 134,
+   "unjudged": 0,
+   "doc_hit": 0.9066666666666666,
+   "page_hit": 0.7733333333333333,
+   "mean_turns": 6.326666666666667,
+   "cost_usd": 1.7565661299999993
+  },
+  "domain-relevant": {
+   "n": 50,
+   "accuracy": 0.9,
+   "correct": 45,
+   "unjudged": 0,
+   "doc_hit": 0.96,
+   "page_hit": 0.76,
+   "mean_turns": 6.72,
+   "cost_usd": 0.6156659700000001
+  },
+  "metrics-generated": {
+   "n": 50,
+   "accuracy": 0.98,
+   "correct": 49,
+   "unjudged": 0,
+   "doc_hit": 0.98,
+   "page_hit": 0.98,
+   "mean_turns": 5.54,
+   "cost_usd": 0.54308127
+  },
+  "novel-generated": {
+   "n": 50,
+   "accuracy": 0.8,
+   "correct": 40,
+   "unjudged": 0,
+   "doc_hit": 0.78,
+   "page_hit": 0.58,
+   "mean_turns": 6.72,
+   "cost_usd": 0.5978188899999999
+  }
+ },
+ "results": [
+  {
+   "id": "financebench_id_03029",
+   "question_type": "metrics-generated",
+   "turns": 5,
+   "cost_usd": 0.01672486,
+   "agent_cost_usd": 0.0029539600000000003,
+   "agent_tokens": 54147,
+   "answer": "3M's FY2018 capital expenditure was $1,577 million, shown as \"Purchases of property, plant and equipment (PP&E)\" of (1,577) in the 2018 column of the Consolidated Statement of Cash Flows (outflow in investing activities; comparatives were $1,373M in 2017 and $1,420M in 2016).",
+   "evidence": [
+    {
+     "doc_path": "3M/3M_2018_10K.md",
+     "start_line": 2324,
+     "end_line": 2324
+    },
+    {
+     "doc_path": "3M/3M_2018_10K.md",
+     "start_line": 2304,
+     "end_line": 2305
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_04672",
+   "question_type": "metrics-generated",
+   "turns": 4,
+   "cost_usd": 0.00901536,
+   "agent_cost_usd": 0.00212566,
+   "agent_tokens": 43300,
+   "answer": "3M's net PP&E at December 31, 2018 was $8,738 million, or about $8.74 billion (gross PP&E $24,873M less accumulated depreciation $16,135M). This is taken directly from the FY2018 consolidated balance sheet.",
+   "evidence": [
+    {
+     "doc_path": "3M/3M_2018_10K.md",
+     "start_line": 2199,
+     "end_line": 2201
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00499",
+   "question_type": "domain-relevant",
+   "turns": 6,
+   "cost_usd": 0.01242655,
+   "agent_cost_usd": 0.00493685,
+   "agent_tokens": 88564,
+   "answer": "No, not especially. Using FY2022 figures, 3M is moderately capital-intensive, not heavy. Capex was $1,749M on net sales of $34,229M (about 5.1%), D&A was $1,831M (about 5.3% of sales), and net PP&E was $9,178M (about 27% of sales and about 20% of total assets of $46,455M). Capex roughly equals D&A (about 0.95x), so the asset base is being maintained rather than rapidly expanded. These ratios are my own calculations from the filing; the document does not characterize 3M as capital-intensive or not.",
+   "evidence": [
+    {
+     "doc_path": "3M/3M_2022_10K.md",
+     "start_line": 1786,
+     "end_line": 1786
+    },
+    {
+     "doc_path": "3M/3M_2022_10K.md",
+     "start_line": 1994,
+     "end_line": 1994
+    },
+    {
+     "doc_path": "3M/3M_2022_10K.md",
+     "start_line": 1978,
+     "end_line": 1978
+    },
+    {
+     "doc_path": "3M/3M_2022_10K.md",
+     "start_line": 1861,
+     "end_line": 1863
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01226",
+   "question_type": "domain-relevant",
+   "turns": 5,
+   "cost_usd": 0.01258066,
+   "agent_cost_usd": 0.0032549600000000003,
+   "agent_tokens": 49161,
+   "answer": "3M's operating margin fell 1.7 points, from 20.8% in 2021 to 19.1% in 2022. The main drivers were raw material inflation (-2.4 pts) and PFAS manufacturing exit costs (-2.4 pts), plus Russia exit charges (-0.3 pts), litigation costs (-6.7 pts) and restructuring (-0.1 pts). These were largely offset by an 8.0-pt gain on business divestitures and a 1.0-pt organic growth/productivity benefit. Net special items were -1.7 pts, and the adjusted margin (ex special items) was roughly flat at 20.8% vs 22.2% in 2021 before special items, a -1.4 pt decline. Operating margin is a useful metric for 3M because the company reports it directly and bridges it in MD&A, but it is distorted by large special items in 2022, so the bridge is needed to read it.",
+   "evidence": [
+    {
+     "doc_path": "3M/3M_2022_10K.md",
+     "start_line": 651,
+     "end_line": 681
+    },
+    {
+     "doc_path": "3M/3M_2022_10K.md",
+     "start_line": 698,
+     "end_line": 710
+    },
+    {
+     "doc_path": "3M/3M_2022_10K.md",
+     "start_line": 728,
+     "end_line": 728
+    },
+    {
+     "doc_path": "3M/3M_2022_10K.md",
+     "start_line": 956,
+     "end_line": 963
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01865",
+   "question_type": "novel-generated",
+   "turns": 6,
+   "cost_usd": 0.010757889999999999,
+   "agent_cost_usd": 0.0036121900000000004,
+   "agent_tokens": 58934,
+   "answer": "Consumer segment. Excluding M&A (divestitures are the only M&A line in 3M's 2022 sales bridge), Consumer's organic sales fell 0.9% in 2022, the only segment with negative organic growth. Health Care rose 3.2%, Transportation and Electronics 1.2%, and Safety and Industrial 1.0%, against 1.2% organic growth for 3M overall. The MD&A attributes the Consumer decline to softer retail demand and retailer inventory reductions.",
+   "evidence": [
+    {
+     "doc_path": "3M/3M_2022_10K.md",
+     "start_line": 1240,
+     "end_line": 1255
+    },
+    {
+     "doc_path": "3M/3M_2022_10K.md",
+     "start_line": 1256,
+     "end_line": 1267
+    },
+    {
+     "doc_path": "3M/3M_2022_10K.md",
+     "start_line": 878,
+     "end_line": 892
+    },
+    {
+     "doc_path": "3M/3M_2022_10K.md",
+     "start_line": 1183,
+     "end_line": 1194
+    },
+    {
+     "doc_path": "3M/3M_2022_10K.md",
+     "start_line": 1127,
+     "end_line": 1139
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00807",
+   "question_type": "domain-relevant",
+   "turns": 6,
+   "cost_usd": 0.013705040000000002,
+   "agent_cost_usd": 0.00575534,
+   "agent_tokens": 80936,
+   "answer": "Yes, reasonably, though not strongly. Quick ratio at June 30, 2023 = (cash $4,258M + current marketable securities $56M + accounts receivable $4,947M) / current liabilities $10,936M = 9,261 / 10,936 ≈ 0.85x, below 1.0x. The quick ratio is a relevant liquidity measure here because it excludes inventories ($5,280M) and prepaids, which are less liquid. 3M does not report a quick ratio, so this is my calculation from the balance sheet. The sub-1.0x result is mitigated by a current ratio of 15,754 / 10,936 ≈ 1.44x (current assets are $15,754M) and by 3M's strong balance sheet and liquidity, which the filing describes as providing significant flexibility. Short-term borrowings rose to $3,033M from $1,938M, largely from commercial paper issuance, so near-term debt has grown.",
+   "evidence": [
+    {
+     "doc_path": "3M/3M_2023Q2_10Q.md",
+     "start_line": 227,
+     "end_line": 257
+    },
+    {
+     "doc_path": "3M/3M_2023Q2_10Q.md",
+     "start_line": 2749,
+     "end_line": 2761
+    },
+    {
+     "doc_path": "3M/3M_2023Q2_10Q.md",
+     "start_line": 2743,
+     "end_line": 2745
+    }
+   ],
+   "correct": false,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00941",
+   "question_type": "domain-relevant",
+   "turns": 4,
+   "cost_usd": 0.00983111,
+   "agent_cost_usd": 0.00222541,
+   "agent_tokens": 43976,
+   "answer": "Three debt securities are registered under 3M's name on the NYSE as of the Q2 2023 10-Q (quarter ended June 30, 2023): the 1.500% Notes due 2026 (MMM26), the 1.750% Notes due 2030 (MMM30), and the 1.500% Notes due 2031 (MMM31). The cover page lists these under Section 12(b) with the New York Stock Exchange as the exchange; the common stock (MMM) is also registered there and on the Chicago Stock Exchange, but it is equity, not debt.",
+   "evidence": [
+    {
+     "doc_path": "3M/3M_2023Q2_10Q.md",
+     "start_line": 60,
+     "end_line": 66
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01858",
+   "question_type": "novel-generated",
+   "turns": 9,
+   "cost_usd": 0.01289115,
+   "agent_cost_usd": 0.005129450000000001,
+   "agent_tokens": 90921,
+   "answer": "Yes. 3M's cash dividends paid per share rose every year in the 2014–2020 span shown: $3.42 (2014), $4.10 (2015), $4.44 (2016), $4.70 (2017), $5.44 (2018), $5.76 (2019), $5.88 (2020), about 72% higher over six years. The company has paid dividends since 1916, and the 2021 10-K describes the 2022 dividend as the 64th consecutive year of dividend increases (63rd in 2021 per the 2020 10-K, 65th in 2023 per the 2022 10-K). Each annual increase was small, about 1 percent in the most recent years (Q1 2023 dividend $1.50, +1%), and the 2017 increase was 6% (Q1 2017 dividend $1.175). Dividend payments also stayed in the $2.2–3.4 billion range annually. Based on these filings, the trend is stable and consistently upward.",
+   "evidence": [
+    {
+     "doc_path": "3M/3M_2020_10K.md",
+     "start_line": 1938,
+     "end_line": 1938
+    },
+    {
+     "doc_path": "3M/3M_2016_10K.md",
+     "start_line": 1766,
+     "end_line": 1766
+    },
+    {
+     "doc_path": "3M/3M_2022_10K.md",
+     "start_line": 1569,
+     "end_line": 1569
+    },
+    {
+     "doc_path": "3M/3M_2021_10K.md",
+     "start_line": 1610,
+     "end_line": 1610
+    },
+    {
+     "doc_path": "3M/3M_2015_10K.md",
+     "start_line": 394,
+     "end_line": 394
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": false
+  },
+  {
+   "id": "financebench_id_02987",
+   "question_type": "metrics-generated",
+   "turns": 7,
+   "cost_usd": 0.01112625,
+   "agent_cost_usd": 0.00384855,
+   "agent_tokens": 64022,
+   "answer": "FY2019 fixed asset turnover ≈ 24.26x. Total net revenues of $6,489M divided by average net PP&E of $267.5M (($253M + $282M) / 2) gives 6,489 / 267.5 = 24.26. Net PP&E was $253M at Dec 31, 2019 and $282M at Dec 31, 2018 (Activision Blizzard FY2019 10-K).",
+   "evidence": [
+    {
+     "doc_path": "Activision_Blizzard/ACTIVISIONBLIZZARD_2019_10K.md",
+     "start_line": 2335,
+     "end_line": 2335
+    },
+    {
+     "doc_path": "Activision_Blizzard/ACTIVISIONBLIZZARD_2019_10K.md",
+     "start_line": 2380,
+     "end_line": 2380
+    },
+    {
+     "doc_path": "Activision_Blizzard/ACTIVISIONBLIZZARD_2019_10K.md",
+     "start_line": 3139,
+     "end_line": 3139
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_07966",
+   "question_type": "metrics-generated",
+   "turns": 7,
+   "cost_usd": 0.011955650000000002,
+   "agent_cost_usd": 0.004917950000000001,
+   "agent_tokens": 97996,
+   "answer": "1.9% — the FY2017–FY2019 average of capital expenditures as a % of total net revenues (2.21% in FY2017, 1.75% in FY2018, 1.79% in FY2019), using capex of $155M/$131M/$116M and total net revenues of $7,017M/$7,500M/$6,489M.",
+   "evidence": [
+    {
+     "doc_path": "Activision_Blizzard/ACTIVISIONBLIZZARD_2019_10K.md",
+     "start_line": 2519,
+     "end_line": 2519
+    },
+    {
+     "doc_path": "Activision_Blizzard/ACTIVISIONBLIZZARD_2019_10K.md",
+     "start_line": 2380,
+     "end_line": 2380
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_04735",
+   "question_type": "metrics-generated",
+   "turns": 5,
+   "cost_usd": 0.014988020000000001,
+   "agent_cost_usd": 0.007882320000000002,
+   "agent_tokens": 97603,
+   "answer": "Adobe's FY2015 operating cash flow ratio is 0.66. Cash from operations of $1,469,502K divided by total current liabilities of $2,213,556K (both as of FY2015, ended November 27, 2015) gives 0.6639, which rounds to 0.66.",
+   "evidence": [
+    {
+     "doc_path": "Adobe/ADOBE_2015_10K.md",
+     "start_line": 2330,
+     "end_line": 2330
+    },
+    {
+     "doc_path": "Adobe/ADOBE_2015_10K.md",
+     "start_line": 2142,
+     "end_line": 2142
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_07507",
+   "question_type": "metrics-generated",
+   "turns": 6,
+   "cost_usd": 0.010564690000000002,
+   "agent_cost_usd": 0.0035909900000000005,
+   "agent_tokens": 72163,
+   "answer": "Adobe's GAAP operating income rose 65.4% year over year, from $903,095K in FY2015 to $1,493,602K in FY2016 (an increase of $590,507K; 590,507 / 903,095 = 65.4%). The consolidated statement of income reports these as the \"Operating income\" line, with no adjustments applied.",
+   "evidence": [
+    {
+     "doc_path": "Adobe/ADOBE_2016_10K.md",
+     "start_line": 2278,
+     "end_line": 2278
+    },
+    {
+     "doc_path": "Adobe/ADOBE_2016_10K.md",
+     "start_line": 2253,
+     "end_line": 2259
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_03856",
+   "question_type": "metrics-generated",
+   "turns": 5,
+   "cost_usd": 0.01466688,
+   "agent_cost_usd": 0.007537179999999999,
+   "agent_tokens": 94650,
+   "answer": "Adobe's FY2017 operating cash flow ratio is 0.83: net cash provided by operating activities of $2,912,853K divided by total current liabilities of $3,527,457K at December 1, 2017 (2,912,853 / 3,527,457 = 0.8258). Both figures are from the FY2017 10-K financial statements, in thousands.",
+   "evidence": [
+    {
+     "doc_path": "Adobe/ADOBE_2017_10K.md",
+     "start_line": 2345,
+     "end_line": 2345
+    },
+    {
+     "doc_path": "Adobe/ADOBE_2017_10K.md",
+     "start_line": 2151,
+     "end_line": 2156
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00438",
+   "question_type": "domain-relevant",
+   "turns": 6,
+   "cost_usd": 0.01126858,
+   "agent_cost_usd": 0.0038308800000000005,
+   "agent_tokens": 63962,
+   "answer": "No, not on a steady basis. Adobe's GAAP operating margin fell in FY2022: 34.6% ($6,098M operating income / $17,606M revenue), down from 36.8% in FY2021 ($5,802M / $15,785M), though still above FY2020's 32.9% ($4,237M / $12,868M). Operating income grew 5% while revenue grew 12%, as operating expenses rose 15%. Operating margin is a useful metric for Adobe because it is a mature, profitable subscription software company that reports GAAP operating income, so the margin trend is meaningful.",
+   "evidence": [
+    {
+     "doc_path": "Adobe/ADOBE_2022_10K.md",
+     "start_line": 1966,
+     "end_line": 1982
+    },
+    {
+     "doc_path": "Adobe/ADOBE_2022_10K.md",
+     "start_line": 1517,
+     "end_line": 1527
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00591",
+   "question_type": "novel-generated",
+   "turns": 7,
+   "cost_usd": 0.01683723,
+   "agent_cost_usd": 0.00945953,
+   "agent_tokens": 124320,
+   "answer": "Yes, on a net-income basis. Using FCF = operating cash flow minus purchases of property and equipment, FCF/net income was 100.9% in FY2020 (5,308 / 5,260), 142.7% in FY2021 (6,882 / 4,822) and 155.5% in FY2022 (7,396 / 4,756), so conversion rose both years. FCF as a share of revenue was 41.3%, 43.6% and 42.0%, so on that measure FY2022 dipped from FY2021. All figures in $ millions; the 10-K does not define FCF, so the calculation is mine.",
+   "evidence": [
+    {
+     "doc_path": "Adobe/ADOBE_2022_10K.md",
+     "start_line": 2096,
+     "end_line": 2117
+    },
+    {
+     "doc_path": "Adobe/ADOBE_2022_10K.md",
+     "start_line": 2111,
+     "end_line": 2111
+    },
+    {
+     "doc_path": "Adobe/ADOBE_2022_10K.md",
+     "start_line": 1966,
+     "end_line": 1990
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01319",
+   "question_type": "domain-relevant",
+   "turns": 6,
+   "cost_usd": 0.01038833,
+   "agent_cost_usd": 0.0034866299999999997,
+   "agent_tokens": 57508,
+   "answer": "0. AES Corporation's FY2022 Consolidated Statements of Operations contains no separate restructuring costs line (the line items are revenue, cost of sales, G&A, interest, impairments, goodwill impairment, and other items), so restructuring costs are not explicitly outlined and the amount is 0.",
+   "evidence": [
+    {
+     "doc_path": "AES_Corporation/AES_2022_10K.md",
+     "start_line": 4169,
+     "end_line": 4199
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00540",
+   "question_type": "domain-relevant",
+   "turns": 7,
+   "cost_usd": 0.011822180000000002,
+   "agent_cost_usd": 0.004392480000000001,
+   "agent_tokens": 74582,
+   "answer": "About 12 times in FY2022. Cost of sales was $10,069M and inventory averaged $829.5M ((1,055 + 604) / 2), so turnover = 10,069 / 829.5 ≈ 12.1x (about 9.5x on year-end inventory of $1,055M). Turnover is meaningful as a rough proxy here, because the inventory is mainly fuel and spare parts consumed in power generation. It is only an approximation, since AES's cost of sales is a power-generation cost line rather than a pure merchandise COGS, and the filing does not break out how much of it is inventory-consumed.",
+   "evidence": [
+    {
+     "doc_path": "AES_Corporation/AES_2022_10K.md",
+     "start_line": 4740,
+     "end_line": 4744
+    },
+    {
+     "doc_path": "AES_Corporation/AES_2022_10K.md",
+     "start_line": 4176,
+     "end_line": 4179
+    },
+    {
+     "doc_path": "AES_Corporation/AES_2022_10K.md",
+     "start_line": 4738,
+     "end_line": 4738
+    }
+   ],
+   "correct": false,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_10420",
+   "question_type": "metrics-generated",
+   "turns": 7,
+   "cost_usd": 0.01304286,
+   "agent_cost_usd": 0.00406516,
+   "agent_tokens": 73597,
+   "answer": "ROA ≈ -1.42% (-0.01). FY2022 net income (loss) was $(505)M, and average total assets were $35,663M ((38,363 + 32,963) / 2), so -505 / 35,663 = -0.0142. Net income is the consolidated net income (loss) line, not the attributable-to-AES figure of $(546)M.",
+   "evidence": [
+    {
+     "doc_path": "AES_Corporation/AES_2022_10K.md",
+     "start_line": 4121,
+     "end_line": 4121
+    },
+    {
+     "doc_path": "AES_Corporation/AES_2022_10K.md",
+     "start_line": 4197,
+     "end_line": 4197
+    }
+   ],
+   "correct": false,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_06655",
+   "question_type": "metrics-generated",
+   "turns": 5,
+   "cost_usd": 0.0130153,
+   "agent_cost_usd": 0.0056536,
+   "agent_tokens": 75766,
+   "answer": "Amazon's FY2017 DPO is 93.86 days. Average accounts payable is (25,309 + 34,616) / 2 = 29,962.5. The denominator is FY2017 cost of sales of 111,934 plus the inventory change of 16,047 − 11,461 = 4,586, for 116,520. DPO = 365 × 29,962.5 / 116,520 = 93.86 (figures in $ millions).",
+   "evidence": [
+    {
+     "doc_path": "Amazon/AMAZON_2017_10K.md",
+     "start_line": 1477,
+     "end_line": 1482
+    },
+    {
+     "doc_path": "Amazon/AMAZON_2017_10K.md",
+     "start_line": 1491,
+     "end_line": 1491
+    },
+    {
+     "doc_path": "Amazon/AMAZON_2017_10K.md",
+     "start_line": 1406,
+     "end_line": 1406
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_08135",
+   "question_type": "metrics-generated",
+   "turns": 5,
+   "cost_usd": 0.0096662,
+   "agent_cost_usd": 0.0027245000000000004,
+   "agent_tokens": 51123,
+   "answer": "Amazon's total net sales rose 30.8% from FY2016 to FY2017: ($177,866M − $135,987M) / $135,987M = $41,879M / $135,987M ≈ 30.8%. Total net sales is the revenue line in the consolidated statement of operations.",
+   "evidence": [
+    {
+     "doc_path": "Amazon/AMAZON_2017_10K.md",
+     "start_line": 1399,
+     "end_line": 1404
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_08286",
+   "question_type": "metrics-generated",
+   "turns": 4,
+   "cost_usd": 0.00889158,
+   "agent_cost_usd": 0.00212988,
+   "agent_tokens": 43310,
+   "answer": "11,588 million USD. The FY2019 income statement reports a single net income line of $11,588 million and shows no noncontrolling-interest deduction, so net income attributable to shareholders equals net income: $11,588 million.",
+   "evidence": [
+    {
+     "doc_path": "Amazon/AMAZON_2019_10K.md",
+     "start_line": 1382,
+     "end_line": 1425
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_03882",
+   "question_type": "metrics-generated",
+   "turns": 4,
+   "cost_usd": 0.00955513,
+   "agent_cost_usd": 0.0026814300000000003,
+   "agent_tokens": 46392,
+   "answer": "Amcor's FY2020 year-end net accounts receivable were $1,615.9 million, as of June 30, 2020. The balance sheet reports this as \"Trade receivables, net\", the only receivables line, so it is the net AR figure with no further adjustment needed.",
+   "evidence": [
+    {
+     "doc_path": "Amcor/AMCOR_2020_10K.md",
+     "start_line": 1635,
+     "end_line": 1639
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01935",
+   "question_type": "novel-generated",
+   "turns": 7,
+   "cost_usd": 0.011382239999999998,
+   "agent_cost_usd": 0.00319254,
+   "agent_tokens": 66817,
+   "answer": "The 1 July 2022 Amcor plc Form 8-K reports a single item, Item 8.01 (Other Events): on June 30, 2022, Amcor Finance (USA), Inc. (Former Issuer) and Amcor Flexibles North America, Inc. (Substitute Issuer) entered into a Second Supplemental Indenture (under the 2016 Indenture) and a First Supplemental Indenture (under the 2019 Indenture), both with Deutsche Bank Trust Company Americas as trustee. They substitute Amcor Flexibles North America for Amcor Finance (USA) and have it assume the Former Issuer's covenants on the 3.625% Guaranteed Senior Notes due 2026 and 4.500% Guaranteed Senior Notes due 2028. The filing's only other item is Item 9.01 (Exhibits 4.1–4.7, 104). The substitution is the key agenda item.",
+   "evidence": [
+    {
+     "doc_path": "Amcor/AMCOR_2022_8K_2022-07-01.md",
+     "start_line": 82,
+     "end_line": 87
+    },
+    {
+     "doc_path": "Amcor/AMCOR_2022_8K_2022-07-01.md",
+     "start_line": 88,
+     "end_line": 105
+    },
+    {
+     "doc_path": "Amcor/AMCOR_2022_8K_2022-07-01.md",
+     "start_line": 24,
+     "end_line": 81
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": false
+  },
+  {
+   "id": "financebench_id_00799",
+   "question_type": "domain-relevant",
+   "turns": 4,
+   "cost_usd": 0.013764540000000002,
+   "agent_cost_usd": 0.0026368400000000005,
+   "agent_tokens": 36107,
+   "answer": "Improved. The quick ratio, computed as (cash and equivalents + trade receivables) / total current liabilities, rose from about 0.53x at June 30, 2022 to about 0.57x at June 30, 2023. FY2023: (689 + 1,875) / 4,476 = 0.57x. FY2022: (775 + 1,935) / 5,103 = 0.53x. The filing reports no quick ratio and has no marketable securities line, so this is my calculation. The quick ratio is a secondary metric for Amcor, a packaging manufacturer with large inventories (about $2.2B in FY2023), so the current ratio, which rose from 1.15x to 1.19x, is the more typical lens. Amounts are in $ millions.",
+   "evidence": [
+    {
+     "doc_path": "Amcor/AMCOR_2023_10K.md",
+     "start_line": 1573,
+     "end_line": 1583
+    },
+    {
+     "doc_path": "Amcor/AMCOR_2023_10K.md",
+     "start_line": 1595,
+     "end_line": 1602
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01079",
+   "question_type": "domain-relevant",
+   "turns": 20,
+   "cost_usd": 0.02622546,
+   "agent_cost_usd": 0.01794376,
+   "agent_tokens": 397672,
+   "answer": "FY2023: three acquisitions, all in Flexibles, totaling about $164M of purchase consideration: (1) a Czech flexible packaging plant, closed Aug 1, 2022, $59M; (2) a Shanghai medical device packaging site, closed Mar 17, 2023, $60M; (3) a New Zealand protein packaging machine maker, closed May 31, 2023, $45M. FY2022 and FY2021: no acquisitions are disclosed in the FY2022 or FY2021 10-Ks. Their goodwill roll-forwards show no acquisition additions, and the only acquisition they describe is Bemis (closed June 11, 2019, which is FY2019). The FY2021 10-K shows a $230M 'acquisition and acquisition adjustments' goodwill line for FY2020 but nothing for FY2021. Justification: the FY2023 10-K's Acquisitions note lists the three deals with their consideration, and the FY2022 and FY2021 10-K goodwill tables show no acquisition line for those years.",
+   "evidence": [
+    {
+     "doc_path": "Amcor/AMCOR_2023_10K.md",
+     "start_line": 1971,
+     "end_line": 1980
+    },
+    {
+     "doc_path": "Amcor/AMCOR_2022_10K.md",
+     "start_line": 2208,
+     "end_line": 2225
+    },
+    {
+     "doc_path": "Amcor/AMCOR_2021_10K.md",
+     "start_line": 2282,
+     "end_line": 2299
+    },
+    {
+     "doc_path": "Amcor/AMCOR_2021_10K.md",
+     "start_line": 2101,
+     "end_line": 2103
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01148",
+   "question_type": "domain-relevant",
+   "turns": 6,
+   "cost_usd": 0.011039420000000001,
+   "agent_cost_usd": 0.0041337200000000004,
+   "agent_tokens": 65525,
+   "answer": "Amcor primarily operates in the packaging industry. The FY2022 10-K describes it as \"a global leader in developing and producing responsible packaging for food, beverage, pharmaceutical, medical, home and personal-care, and other products.\" Its two segments, Flexibles (about 77% of FY2022 net sales) and Rigid Packaging (about 23%), both make packaging products.",
+   "evidence": [
+    {
+     "doc_path": "Amcor/AMCOR_2022_10K.md",
+     "start_line": 224,
+     "end_line": 224
+    },
+    {
+     "doc_path": "Amcor/AMCOR_2022_10K.md",
+     "start_line": 282,
+     "end_line": 282
+    },
+    {
+     "doc_path": "Amcor/AMCOR_2022_10K.md",
+     "start_line": 286,
+     "end_line": 286
+    },
+    {
+     "doc_path": "Amcor/AMCOR_2022_10K.md",
+     "start_line": 261,
+     "end_line": 261
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": false
+  },
+  {
+   "id": "financebench_id_00684",
+   "question_type": "domain-relevant",
+   "turns": 6,
+   "cost_usd": 0.01253031,
+   "agent_cost_usd": 0.0035526100000000003,
+   "agent_tokens": 62783,
+   "answer": "No. Gross margin declined over FY2021–FY2023, from 21.2% (2,732/12,861) to 19.4% (2,820/14,544) to 18.5% (2,725/14,694). The 10-K attributes the FY2023 drop mainly to pass-through of higher raw material costs and disposed operations, while gross profit's remaining variation was a $56M increase from favorable operating cost performance. Gross margin is a useful metric for Amcor, a manufacturer that reports cost of sales, so the decline is meaningful.",
+   "evidence": [
+    {
+     "doc_path": "Amcor/AMCOR_2023_10K.md",
+     "start_line": 1509,
+     "end_line": 1513
+    },
+    {
+     "doc_path": "Amcor/AMCOR_2023_10K.md",
+     "start_line": 974,
+     "end_line": 981
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01936",
+   "question_type": "novel-generated",
+   "turns": 5,
+   "cost_usd": 0.00983407,
+   "agent_cost_usd": 0.0025323700000000004,
+   "agent_tokens": 54032,
+   "answer": "Amcor's restructuring plan liability at December 31, 2022 (Q2 FY2023 close) was $93 million, down from $118 million at June 30, 2022. It is an accrual for future cash payments on restructuring actions, mainly tied to the Russia-Ukraine conflict and the Flexibles segment: $81M employee costs, $2M fixed-asset-related costs and $10M other costs. The majority is expected to be paid within twelve months, and it is recorded in other current and other non-current liabilities. Over the period, $2M was charged, $25M was paid in cash and $2M was reversed.",
+   "evidence": [
+    {
+     "doc_path": "Amcor/AMCOR_2023Q2_10Q.md",
+     "start_line": 545,
+     "end_line": 563
+    },
+    {
+     "doc_path": "Amcor/AMCOR_2023Q2_10Q.md",
+     "start_line": 475,
+     "end_line": 490
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01928",
+   "question_type": "novel-generated",
+   "turns": 4,
+   "cost_usd": 0.00943337,
+   "agent_cost_usd": 0.00255567,
+   "agent_tokens": 36874,
+   "answer": "Amcor's FY2023 (twelve months ended June 30, 2023) Adjusted EBITDA was $2,018 million, down from $2,117 million in FY2022 (about -5%). The reconciliation table in the Q4 FY2023 earnings release shows this figure directly.",
+   "evidence": [
+    {
+     "doc_path": "Amcor/AMCOR_2023Q4_EARNINGS.md",
+     "start_line": 521,
+     "end_line": 521
+    },
+    {
+     "doc_path": "Amcor/AMCOR_2023Q4_EARNINGS.md",
+     "start_line": 505,
+     "end_line": 511
+    },
+    {
+     "doc_path": "Amcor/AMCOR_2023Q4_EARNINGS.md",
+     "start_line": 531,
+     "end_line": 531
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01930",
+   "question_type": "novel-generated",
+   "turns": 5,
+   "cost_usd": 0.010573820000000001,
+   "agent_cost_usd": 0.00336412,
+   "agent_tokens": 53836,
+   "answer": "0% (flat). For the twelve months to June 30, 2023, Amcor's net sales were $14,694M vs $14,544M in FY2022, a reported increase of 1%. Stripping out FX (-3%), raw-material pass-through (+5%) and items affecting comparability (-1%) leaves comparable constant-currency growth of 0%. This is the 'Comparable Constant Currency Growth %' line in the company's bridge, which is the real change the question asks for.",
+   "evidence": [
+    {
+     "doc_path": "Amcor/AMCOR_2023Q4_EARNINGS.md",
+     "start_line": 423,
+     "end_line": 436
+    },
+    {
+     "doc_path": "Amcor/AMCOR_2023Q4_EARNINGS.md",
+     "start_line": 129,
+     "end_line": 131
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_03069",
+   "question_type": "metrics-generated",
+   "turns": 5,
+   "cost_usd": 0.00999115,
+   "agent_cost_usd": 0.0028934500000000005,
+   "agent_tokens": 57743,
+   "answer": "FY2015 D&A margin = 4.18% ($167M D&A ÷ $3,991M net revenue). D&A is taken from the cash flow statement's 'Depreciation and amortization' line; net revenue is from the statement of operations. Both are for the year ended December 26, 2015, in millions.",
+   "evidence": [
+    {
+     "doc_path": "AMD/AMD_2015_10K.md",
+     "start_line": 1951,
+     "end_line": 1951
+    },
+    {
+     "doc_path": "AMD/AMD_2015_10K.md",
+     "start_line": 1790,
+     "end_line": 1790
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00222",
+   "question_type": "domain-relevant",
+   "turns": 6,
+   "cost_usd": 0.01087504,
+   "agent_cost_usd": 0.0032733400000000005,
+   "agent_tokens": 54908,
+   "answer": "Yes. FY22 quick ratio ≈ 1.57x = (cash $4,835M + short-term investments $1,020M + accounts receivable $4,126M) ÷ total current liabilities $6,369M = $9,981M ÷ $6,369M, all at December 31, 2022. That is well above the 1.0x rule of thumb, so AMD's liquidity looks reasonably healthy on this measure. Quick ratio is relevant here because inventory rose to $3,771M from $1,955M, so excluding it gives a more conservative view than the current ratio of 2.36x ($15,019M ÷ $6,369M).",
+   "evidence": [
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 1677,
+     "end_line": 1699
+    },
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 2047,
+     "end_line": 2105
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00995",
+   "question_type": "domain-relevant",
+   "turns": 5,
+   "cost_usd": 0.015191610000000001,
+   "agent_cost_usd": 0.006825910000000001,
+   "agent_tokens": 89310,
+   "answer": "AMD's FY2022 10-K groups its products into four segments: (1) Data Center: EPYC server CPUs, Instinct GPU accelerators, FPGAs and Adaptive SoCs (Xilinx/Alveo), and Pensando DPUs; (2) Client: Ryzen/Athlon desktop and notebook CPUs (APUs), commercial PRO processors, and chipsets; (3) Gaming: semi-custom SoCs for PlayStation 5, Xbox Series S/X and Steam Deck, plus Radeon discrete desktop, notebook and professional GPUs; (4) Embedded: embedded EPYC, Ryzen Embedded CPUs/APUs/GPUs, and FPGA/Adaptive SoC products. The filing also offers design platforms and software (Vivado, Vitis, Vitis AI) and may sell or license IP. This is a qualitative answer, so no calculation was needed.",
+   "evidence": [
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 168,
+     "end_line": 176
+    },
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 253,
+     "end_line": 261
+    },
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 271,
+     "end_line": 284
+    },
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 294,
+     "end_line": 307
+    },
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 317,
+     "end_line": 330
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01198",
+   "question_type": "domain-relevant",
+   "turns": 5,
+   "cost_usd": 0.01385747,
+   "agent_cost_usd": 0.00657977,
+   "agent_tokens": 84616,
+   "answer": "FY22 net revenue rose 44% to $23,601M from $16,434M in FY21 (+$7.2B). The increase was driven by Embedded (up from $246M to $4,552M, mainly from including Xilinx), Data Center (up 64%, $3,694M to $6,043M, on higher EPYC server processor sales), and Gaming (up 21%, $5,607M to $6,805M, on higher semi-custom sales). Client fell 10% ($6,887M to $6,201M) on weaker PC shipments and inventory correction.",
+   "evidence": [
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 1246,
+     "end_line": 1246
+    },
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 1361,
+     "end_line": 1366
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00917",
+   "question_type": "domain-relevant",
+   "turns": 7,
+   "cost_usd": 0.0162571,
+   "agent_cost_usd": 0.0084914,
+   "agent_tokens": 122291,
+   "answer": "Operating margin fell about 16.8 points, from 22.2% in FY21 ($3,648M / $16,434M) to 5.4% in FY22 ($1,264M / $23,601M). The 10-K attributes the drop mainly to roughly $3.5B of amortization of acquisition-related intangibles from Xilinx and Pensando, which was absent in FY21 ($1.448B in cost of sales plus $2.100B in operating expenses). Excluding that amortization, my calculation gives about $4.8B, or 20.4%, so the remaining ~1.8-point decline comes from R&D rising to 21.2% of revenue from 17.3% and MG&A rising to 9.9% from 8.8%. Operating margin is a useful metric here, but it is distorted by acquisition accounting, so the amortization-adjusted figure is the better read of underlying profitability.",
+   "evidence": [
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 1246,
+     "end_line": 1246
+    },
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 1610,
+     "end_line": 1619
+    },
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 1362,
+     "end_line": 1373
+    },
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 1455,
+     "end_line": 1457
+    },
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 1436,
+     "end_line": 1436
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01279",
+   "question_type": "domain-relevant",
+   "turns": 5,
+   "cost_usd": 0.011049050000000001,
+   "agent_cost_usd": 0.0028193500000000004,
+   "agent_tokens": 55894,
+   "answer": "Operations. In FY2022 AMD's net cash provided by operating activities was $3,565 million, versus $1,999 million from investing and a $3,264 million outflow from financing. Operating activities brought in the most cash because it was the only one of the three with a positive total that was largest, and financing was the biggest drain.",
+   "evidence": [
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 1805,
+     "end_line": 1805
+    },
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 1813,
+     "end_line": 1813
+    },
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 1821,
+     "end_line": 1821
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00563",
+   "question_type": "novel-generated",
+   "turns": 6,
+   "cost_usd": 0.01058065,
+   "agent_cost_usd": 0.0035349500000000002,
+   "agent_tokens": 51509,
+   "answer": "Data Center. Excluding Embedded, Data Center net revenue rose from $3,694M in FY21 to $6,043M in FY22, up about 63.6% (+$2,349M), versus Gaming at about +21.4% ($5,607M to $6,805M) and Client at about -10.0% ($6,887M to $6,201M). The comparison uses the FY22 10-K's recast FY21 segment figures, since segments were reorganized in Q2 2022.",
+   "evidence": [
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 2141,
+     "end_line": 2147
+    },
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 1362,
+     "end_line": 1365
+    },
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 2116,
+     "end_line": 2124
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00757",
+   "question_type": "novel-generated",
+   "turns": 7,
+   "cost_usd": 0.010776500000000001,
+   "agent_cost_usd": 0.0038868,
+   "agent_tokens": 58727,
+   "answer": "Yes. AMD's FY22 10-K states that one customer accounted for 16% of consolidated net revenue for the year ended December 31, 2022, with those sales coming from the Gaming segment, and it warns that losing this customer would have a material adverse effect. The risk factors also say AMD depends on a small number of customers for a substantial portion of its business.",
+   "evidence": [
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 386,
+     "end_line": 388
+    },
+    {
+     "doc_path": "AMD/AMD_2022_10K.md",
+     "start_line": 708,
+     "end_line": 710
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00476",
+   "question_type": "domain-relevant",
+   "turns": 6,
+   "cost_usd": 0.00987103,
+   "agent_cost_usd": 0.0030293300000000002,
+   "agent_tokens": 69465,
+   "answer": "None. In American Express's 2022 10-K cover page, the only class registered under Section 12(b) is Common Shares (par value $0.20, symbol AXP) on the New York Stock Exchange, and Section 12(g) registrations are listed as “None.” No debt securities are shown as registered to trade on an exchange in the filing.",
+   "evidence": [
+    {
+     "doc_path": "American_Express/AMERICANEXPRESS_2022_10K.md",
+     "start_line": 52,
+     "end_line": 60
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01028",
+   "question_type": "domain-relevant",
+   "turns": 6,
+   "cost_usd": 0.009751339999999999,
+   "agent_cost_usd": 0.0025336399999999998,
+   "agent_tokens": 52663,
+   "answer": "American Express's 2022 geographic reporting covers four regions: United States, EMEA (Europe, Middle East and Africa), APAC (Asia Pacific, Australia and New Zealand), and LACC (Latin America, Canada and the Caribbean). The United States is by far the largest, at $41,396M of $52,862M consolidated revenues net of interest expense in 2022 (about 78%), with EMEA $4,871M, APAC $3,835M, LACC $2,917M, and Other Unallocated $(157)M. This matches the risk factor stating that about 22% of 2022 revenues came from outside the United States.",
+   "evidence": [
+    {
+     "doc_path": "American_Express/AMERICANEXPRESS_2022_10K.md",
+     "start_line": 5351,
+     "end_line": 5365
+    },
+    {
+     "doc_path": "American_Express/AMERICANEXPRESS_2022_10K.md",
+     "start_line": 1107,
+     "end_line": 1107
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00723",
+   "question_type": "domain-relevant",
+   "turns": 7,
+   "cost_usd": 0.01146198,
+   "agent_cost_usd": 0.0039042800000000004,
+   "agent_tokens": 72779,
+   "answer": "No. As of 2022, AmEx's profitability is not improving. Operating margin is not a useful metric for AmEx because it reports no operating income line, and its revenue is net of interest expense while provisions for credit losses are a large swing item. Using pretax income over total revenues net of interest expense as the closest proxy, the margin fell from 25.2% in 2021 ($10,689M / $42,380M) to 18.1% in 2022 ($9,585M / $52,862M), a drop of about 7.1 points. Net margin also fell, from 19.0% to 14.2%. The main driver was the swing in provisions for credit losses, from a $1,419M release in 2021 to a $2,182M charge in 2022, even though total expenses as a share of revenue slightly improved (77.7% vs. 78.1%).",
+   "evidence": [
+    {
+     "doc_path": "American_Express/AMERICANEXPRESS_2022_10K.md",
+     "start_line": 3073,
+     "end_line": 3109
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00720",
+   "question_type": "domain-relevant",
+   "turns": 8,
+   "cost_usd": 0.01441947,
+   "agent_cost_usd": 0.00674577,
+   "agent_tokens": 99842,
+   "answer": "Gross margin is not a meaningful metric for American Express: the income statement has no cost-of-sales line, and revenue is reported net of interest expense, with costs shown as operating expenses. Using pretax margin instead (pretax income ÷ revenues net of interest expense), it fell from 25.2% in 2021 to 18.1% in 2022 (9,585 ÷ 52,862 vs. 10,689 ÷ 42,380). The main drivers were a swing in credit-loss provisions from a $1,419M benefit to a $2,182M expense, plus Card Member rewards rising $3.0B (11,007 to 14,002) and other expenses growing. Before provisions, the margin was roughly flat at about 22.3% vs. 21.9%, because total expenses (41,095 vs. 33,110) grew in line with revenues (+25%). Ratios are my calculations from the reported figures.",
+   "evidence": [
+    {
+     "doc_path": "American_Express/AMERICANEXPRESS_2022_10K.md",
+     "start_line": 3071,
+     "end_line": 3109
+    },
+    {
+     "doc_path": "American_Express/AMERICANEXPRESS_2022_10K.md",
+     "start_line": 1372,
+     "end_line": 1385
+    },
+    {
+     "doc_path": "American_Express/AMERICANEXPRESS_2022_10K.md",
+     "start_line": 1472,
+     "end_line": 1486
+    },
+    {
+     "doc_path": "American_Express/AMERICANEXPRESS_2022_10K.md",
+     "start_line": 1370,
+     "end_line": 1370
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01351",
+   "question_type": "domain-relevant",
+   "turns": 5,
+   "cost_usd": 0.00962006,
+   "agent_cost_usd": 0.0026343600000000005,
+   "agent_tokens": 51055,
+   "answer": "American Express's effective tax rate fell by 3.0 percentage points, from 24.6% in FY2021 to 21.6% in FY2022 (21.6% − 24.6% = −3.0 pts). The MD&A attributes the decline primarily to discrete tax benefits in 2022 from resolving prior-year tax items.",
+   "evidence": [
+    {
+     "doc_path": "American_Express/AMERICANEXPRESS_2022_10K.md",
+     "start_line": 1488,
+     "end_line": 1498
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01964",
+   "question_type": "novel-generated",
+   "turns": 5,
+   "cost_usd": 0.009648750000000001,
+   "agent_cost_usd": 0.0027030500000000002,
+   "agent_tokens": 55912,
+   "answer": "Customer deposits were the largest liability on American Express's 2022 Consolidated Balance Sheet at $110,239 million (about $110.2 billion), ahead of long-term debt ($42,573M), other liabilities ($37,350M), accounts payable ($12,133M) and short-term borrowings ($1,348M). Justification: the balance sheet lists each liability line item, and customer deposits is the biggest by a wide margin.",
+   "evidence": [
+    {
+     "doc_path": "American_Express/AMERICANEXPRESS_2022_10K.md",
+     "start_line": 3171,
+     "end_line": 3177
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01981",
+   "question_type": "novel-generated",
+   "turns": 11,
+   "cost_usd": 0.01582167,
+   "agent_cost_usd": 0.008615969999999999,
+   "agent_tokens": 179968,
+   "answer": "The 10-K does not disclose a card member retention or attrition rate, so the question cannot be answered directly. Its proxies point to retention: proprietary cards-in-force rose to 76.7 million at year-end 2022 from 71.4 million in 2021 (+7%), and proprietary basic cards-in-force rose to 59.1 million from 54.7 million (+8%). The filing also cites reserves for membership cancellations, but gives no 2022 cancellation rate. Net card fees per card were $82, up from $74. Based on these proxies, the base grew, which suggests card members were largely retained, but that is an inference rather than a reported retention figure.",
+   "evidence": [
+    {
+     "doc_path": "American_Express/AMERICANEXPRESS_2022_10K.md",
+     "start_line": 1499,
+     "end_line": 1517
+    },
+    {
+     "doc_path": "American_Express/AMERICANEXPRESS_2022_10K.md",
+     "start_line": 1730,
+     "end_line": 1744
+    },
+    {
+     "doc_path": "American_Express/AMERICANEXPRESS_2022_10K.md",
+     "start_line": 2772,
+     "end_line": 2778
+    },
+    {
+     "doc_path": "American_Express/AMERICANEXPRESS_2022_10K.md",
+     "start_line": 4300,
+     "end_line": 4321
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_05718",
+   "question_type": "metrics-generated",
+   "turns": 4,
+   "cost_usd": 0.0090805,
+   "agent_cost_usd": 0.0022228000000000005,
+   "agent_tokens": 35708,
+   "answer": "$0.389 billion. The FY2020 consolidated statement of cash flows reports 'Dividends paid' of $(389) million for the year ended December 31, 2020 (shown as an outflow in financing activities), so about $0.39 billion, or $389 million.",
+   "evidence": [
+    {
+     "doc_path": "American_Water_Works/AMERICANWATERWORKS_2020_10K.md",
+     "start_line": 2853,
+     "end_line": 2853
+    },
+    {
+     "doc_path": "American_Water_Works/AMERICANWATERWORKS_2020_10K.md",
+     "start_line": 2818,
+     "end_line": 2821
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_04254",
+   "question_type": "metrics-generated",
+   "turns": 6,
+   "cost_usd": 0.01078556,
+   "agent_cost_usd": 0.0037878600000000005,
+   "agent_tokens": 64634,
+   "answer": "Unadjusted EBITDA for FY2021 is $1,832 million: operating income of $1,196M plus depreciation and amortization of $636M. The income statement reports operating income of $1,196M, and the cash flow statement's D&A add-back is also $636M (matching the income statement's D&A line).",
+   "evidence": [
+    {
+     "doc_path": "American_Water_Works/AMERICANWATERWORKS_2021_10K.md",
+     "start_line": 2824,
+     "end_line": 2824
+    },
+    {
+     "doc_path": "American_Water_Works/AMERICANWATERWORKS_2021_10K.md",
+     "start_line": 2889,
+     "end_line": 2889
+    },
+    {
+     "doc_path": "American_Water_Works/AMERICANWATERWORKS_2021_10K.md",
+     "start_line": 2820,
+     "end_line": 2820
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00070",
+   "question_type": "domain-relevant",
+   "turns": 6,
+   "cost_usd": 0.011125030000000001,
+   "agent_cost_usd": 0.00387133,
+   "agent_tokens": 63589,
+   "answer": "No. Working capital at December 31, 2022 was negative: total current assets of $1,250M less total current liabilities of $2,811M gives about -$1,561M (a deficit, in $ millions). The 10-K's risk factors state that working capital was in a deficit position at year-end. Working capital is a weak metric for this company because it funds long-lived regulated infrastructure with short-term debt, including $1,175M of short-term debt and $281M of current long-term debt, so the deficit reflects financing choices more than liquidity stress.",
+   "evidence": [
+    {
+     "doc_path": "American_Water_Works/AMERICANWATERWORKS_2022_10K.md",
+     "start_line": 2742,
+     "end_line": 2751
+    },
+    {
+     "doc_path": "American_Water_Works/AMERICANWATERWORKS_2022_10K.md",
+     "start_line": 2693,
+     "end_line": 2702
+    },
+    {
+     "doc_path": "American_Water_Works/AMERICANWATERWORKS_2022_10K.md",
+     "start_line": 1232,
+     "end_line": 1232
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_02608",
+   "question_type": "metrics-generated",
+   "turns": 5,
+   "cost_usd": 0.009894440000000001,
+   "agent_cost_usd": 0.0027887400000000005,
+   "agent_tokens": 55887,
+   "answer": "FY2015–FY2017 average net profit margin for Best Buy is 2.8%. Using net earnings attributable to Best Buy shareholders over revenue from the FY2017 10-K income statement: FY2015 1,233/40,339 = 3.06%, FY2016 897/39,528 = 2.27%, FY2017 1,228/39,403 = 3.12%; the simple average is 2.81%.",
+   "evidence": [
+    {
+     "doc_path": "Best_Buy/BESTBUY_2017_10K.md",
+     "start_line": 2274,
+     "end_line": 2293
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_04417",
+   "question_type": "metrics-generated",
+   "turns": 6,
+   "cost_usd": 0.00970003,
+   "agent_cost_usd": 0.00271433,
+   "agent_tokens": 65540,
+   "answer": "Best Buy's merchandise inventories at fiscal year-end FY2019 (February 2, 2019) were $5,409 million, per the Consolidated Balance Sheets of the FY2019 10-K (the FY2018 comparative was $5,209 million). This is the balance-sheet line item \"Merchandise inventories\" for the year ended February 2, 2019.",
+   "evidence": [
+    {
+     "doc_path": "Best_Buy/BESTBUY_2019_10K.md",
+     "start_line": 2146,
+     "end_line": 2153
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00685",
+   "question_type": "domain-relevant",
+   "turns": 8,
+   "cost_usd": 0.0146001,
+   "agent_cost_usd": 0.0067864,
+   "agent_tokens": 101991,
+   "answer": "Yes, for the most part. Best Buy's consolidated gross profit rate (as reported in each year's 10-K) ran FY2015 22.4%, FY2016 23.3%, FY2017 24.0%, FY2018 23.4%, FY2019 23.2%, FY2020 23.0%, FY2021 22.4%, FY2022 22.5%, FY2023 21.4%. Year-over-year moves were at most 1.1 percentage points (FY2022 to FY2023), so it stays within about 2 points each year. In relative terms the largest move is about 4.9% (22.5% to 21.4%), so the answer depends on whether \"2%\" means points or percent. FY2019 and FY2020 are taken from the FY2020 10-K, and FY2021 to FY2023 from the FY2023 and FY2022 10-Ks.",
+   "evidence": [
+    {
+     "doc_path": "Best_Buy/BESTBUY_2017_10K.md",
+     "start_line": 1237,
+     "end_line": 1238
+    },
+    {
+     "doc_path": "Best_Buy/BESTBUY_2018_10K.md",
+     "start_line": 1209,
+     "end_line": 1210
+    },
+    {
+     "doc_path": "Best_Buy/BESTBUY_2020_10K.md",
+     "start_line": 1189,
+     "end_line": 1190
+    },
+    {
+     "doc_path": "Best_Buy/BESTBUY_2023_10K.md",
+     "start_line": 1044,
+     "end_line": 1070
+    },
+    {
+     "doc_path": "Best_Buy/BESTBUY_2022_10K.md",
+     "start_line": 1001,
+     "end_line": 1027
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01077",
+   "question_type": "domain-relevant",
+   "turns": 11,
+   "cost_usd": 0.01578255,
+   "agent_cost_usd": 0.007624850000000001,
+   "agent_tokens": 154777,
+   "answer": "FY2023: no acquisitions were reported in the FY2023 10-K itself; the only acquisitions it describes were completed in fiscal 2022 (Current Health Ltd., $389M net cash, Nov 2, 2021; Two Peaks/Yardbird Furniture, $79M net cash, Nov 4, 2021). FY2022: Current Health Ltd. ($389M) and Two Peaks, LLC d/b/a Yardbird Furniture ($79M), both acquired in fiscal 2022 and both immaterial to results. FY2021: no acquisitions found; the FY2021 10-K only references fiscal 2020 (CST, BioSensics) and fiscal 2019 (GreatCall) deals. Note that the FY2023 10-K lists the fiscal 2022 deals, so the same two acquisitions answer both FY2023 and FY2022. Acquisitions in the 2022 10-K note: Current Health ($389M) and Yardbird ($79M) totaling $468M in net cash consideration.",
+   "evidence": [
+    {
+     "doc_path": "Best_Buy/BESTBUY_2022_10K.md",
+     "start_line": 2056,
+     "end_line": 2082
+    },
+    {
+     "doc_path": "Best_Buy/BESTBUY_2023_10K.md",
+     "start_line": 2244,
+     "end_line": 2251
+    },
+    {
+     "doc_path": "Best_Buy/BESTBUY_2021_10K.md",
+     "start_line": 1871,
+     "end_line": 1876
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01275",
+   "question_type": "domain-relevant",
+   "turns": 4,
+   "cost_usd": 0.00907468,
+   "agent_cost_usd": 0.0020769800000000004,
+   "agent_tokens": 33878,
+   "answer": "Operations. In Best Buy's fiscal 2023 (twelve months ended January 28, 2023), operating activities provided $1,824M, versus a net cash outflow of $(962)M from investing and $(1,806)M from financing. Operating cash flow was the only positive source, and it was the largest by far.",
+   "evidence": [
+    {
+     "doc_path": "Best_Buy/BESTBUY_2023Q4_EARNINGS.md",
+     "start_line": 264,
+     "end_line": 264
+    },
+    {
+     "doc_path": "Best_Buy/BESTBUY_2023Q4_EARNINGS.md",
+     "start_line": 271,
+     "end_line": 271
+    },
+    {
+     "doc_path": "Best_Buy/BESTBUY_2023Q4_EARNINGS.md",
+     "start_line": 278,
+     "end_line": 278
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": false
+  },
+  {
+   "id": "financebench_id_00288",
+   "question_type": "novel-generated",
+   "turns": 9,
+   "cost_usd": 0.01554949,
+   "agent_cost_usd": 0.00826379,
+   "agent_tokens": 161769,
+   "answer": "Yes, for Best Buy (the question names no company, and Best Buy is the one I checked that has both a FY2023 10-K and a Q2 FY2024 10-Q). Cash and cash equivalents fell from $1,874M at January 28, 2023 (FY2023 year-end) to $1,093M at July 29, 2023 (Q2 FY2024), a drop of $781M (about 41.7%), per the balance sheets in the FY2023 10-K and the Q2 FY2024 10-Q. I did not check other companies in the library that have both filings.",
+   "evidence": [
+    {
+     "doc_path": "Best_Buy/BESTBUY_2024Q2_10Q.md",
+     "start_line": 158,
+     "end_line": 158
+    },
+    {
+     "doc_path": "Best_Buy/BESTBUY_2023_10K.md",
+     "start_line": 1727,
+     "end_line": 1727
+    },
+    {
+     "doc_path": "Best_Buy/BESTBUY_2024Q2_10Q.md",
+     "start_line": 154,
+     "end_line": 154
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00460",
+   "question_type": "novel-generated",
+   "turns": 9,
+   "cost_usd": 0.013842799999999999,
+   "agent_cost_usd": 0.0065651,
+   "agent_tokens": 114221,
+   "answer": "Yes, the store count fell by 13. At the end of Q2 FY2024 (July 29, 2023) Best Buy had 1,129 stores (Domestic 969 + International 160), versus 1,142 at the end of Q2 FY2023 (July 30, 2022; Domestic 982 + International 160). Domestic dropped by 13 and International was unchanged. The question's 'FY2023' was read as the Q2 FY2023 comparative period in the same 10-Q, not fiscal year-end FY2023.",
+   "evidence": [
+    {
+     "doc_path": "Best_Buy/BESTBUY_2024Q2_10Q.md",
+     "start_line": 906,
+     "end_line": 913
+    },
+    {
+     "doc_path": "Best_Buy/BESTBUY_2024Q2_10Q.md",
+     "start_line": 1001,
+     "end_line": 1007
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01902",
+   "question_type": "novel-generated",
+   "turns": 7,
+   "cost_usd": 0.01219528,
+   "agent_cost_usd": 0.00357558,
+   "agent_tokens": 61948,
+   "answer": "Computing and Mobile Phones was the top Domestic (USA) category in Q2 FY2024 (quarter ended July 29, 2023), with $3,674M of Domestic revenue, ahead of Consumer Electronics at $2,658M. It was 41% of Domestic revenue per the earnings release's revenue mix table.",
+   "evidence": [
+    {
+     "doc_path": "Best_Buy/BESTBUY_2024Q2_10Q.md",
+     "start_line": 718,
+     "end_line": 726
+    },
+    {
+     "doc_path": "Best_Buy/BESTBUY_2024Q2_EARNINGS.md",
+     "start_line": 334,
+     "end_line": 344
+    }
+   ],
+   "correct": false,
+   "page_hit": false,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_04660",
+   "question_type": "metrics-generated",
+   "turns": 5,
+   "cost_usd": 0.009202789999999999,
+   "agent_cost_usd": 0.00227309,
+   "agent_tokens": 44451,
+   "answer": "1.73. Total current assets of $1,001,425K divided by total current liabilities of $577,464K at December 31, 2016 gives 1.73 (1,001,425 / 577,464 ≈ 1.734). The balance sheet reports both totals directly.",
+   "evidence": [
+    {
+     "doc_path": "Block/BLOCK_2016_10K.md",
+     "start_line": 2042,
+     "end_line": 2042
+    },
+    {
+     "doc_path": "Block/BLOCK_2016_10K.md",
+     "start_line": 2058,
+     "end_line": 2058
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_03838",
+   "question_type": "metrics-generated",
+   "turns": 4,
+   "cost_usd": 0.00949279,
+   "agent_cost_usd": 0.00227509,
+   "agent_tokens": 35082,
+   "answer": "Block's FY2019-to-FY2020 total net revenue growth is 101.5%, from $4,713.5M in FY2019 to $9,497.6M in FY2020 ((9,497,578 / 4,713,500) - 1 = 101.5%). Per the income statement only, this uses reported total net revenue, which includes bitcoin revenue ($516.5M in FY2019 and $4,571.5M in FY2020).",
+   "evidence": [
+    {
+     "doc_path": "Block/BLOCK_2020_10K.md",
+     "start_line": 2402,
+     "end_line": 2410
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_07661",
+   "question_type": "metrics-generated",
+   "turns": 5,
+   "cost_usd": 0.00955042,
+   "agent_cost_usd": 0.0025727200000000006,
+   "agent_tokens": 55013,
+   "answer": "Block (Square, Inc.) generated $381.6 million of net cash provided by operating activities in FY2020 (381,603 in thousands), down from $465.7 million in FY2019. The consolidated statement of cash flows reports this as the 'Net cash provided by operating activities' line for the year ended December 31, 2020.",
+   "evidence": [
+    {
+     "doc_path": "Block/BLOCK_2020_10K.md",
+     "start_line": 2575,
+     "end_line": 2575
+    },
+    {
+     "doc_path": "Block/BLOCK_2020_10K.md",
+     "start_line": 2552,
+     "end_line": 2553
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_10285",
+   "question_type": "metrics-generated",
+   "turns": 5,
+   "cost_usd": 0.00917819,
+   "agent_cost_usd": 0.00234449,
+   "agent_tokens": 53736,
+   "answer": "Boeing's net property, plant and equipment at December 31, 2018 was $12,645 million, as shown on the consolidated balance sheet (Statements of Financial Position), which is the figure the question asks for.",
+   "evidence": [
+    {
+     "doc_path": "Boeing/BOEING_2018_10K.md",
+     "start_line": 1741,
+     "end_line": 1741
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00517",
+   "question_type": "domain-relevant",
+   "turns": 9,
+   "cost_usd": 0.01318486,
+   "agent_cost_usd": 0.00542316,
+   "agent_tokens": 100569,
+   "answer": "Yes, but only at the level of Boeing's FY2022 product/segment categories, and it depends on which categories you mean. Total FY2022 revenue was $66,608M. Sales of products were $55,893M (83.9%), above 20%. Commercial Airplanes ($25,867M, 38.8%), Defense, Space & Security ($23,162M, 34.8%) and Global Services ($17,611M, 26.4%) each also exceed 20%. Sales of services were $10,715M (16.1%) and Boeing Capital was $199M (0.3%), so neither exceeds 20%. Justification: the consolidated statement of operations splits revenue into products and services, and the MD&A revenue table gives the segment split, which I divided by total revenues.",
+   "evidence": [
+    {
+     "doc_path": "Boeing/BOEING_2022_10K.md",
+     "start_line": 1666,
+     "end_line": 1670
+    },
+    {
+     "doc_path": "Boeing/BOEING_2022_10K.md",
+     "start_line": 707,
+     "end_line": 714
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01091",
+   "question_type": "domain-relevant",
+   "turns": 6,
+   "cost_usd": 0.01141218,
+   "agent_cost_usd": 0.00344248,
+   "agent_tokens": 67718,
+   "answer": "Yes, with a caveat on the framing. Boeing's FY2022 10-K discloses ongoing matters but states that the outcome of pending legal proceedings is not expected to have a material effect on financial position, results of operations or cash flows, except for the matters it describes. Those matters are: (1) multiple lawsuits from the Lion Air Flight 610 (Oct 2018) and Ethiopian Airlines Flight 302 (Mar 2019) 737 MAX accidents, where Boeing says it cannot reasonably estimate any loss not covered by insurance; (2) the Embraer arbitration over the terminated $4.2 billion joint-venture agreements, where Boeing likewise cannot estimate a loss range and expects completion in late 2023 or early 2024. Financial effects in 2022 were a $219 shareholder derivative settlement receipt and a $200 SEC civil penalty charge paid in October 2022. The 10-K itself describes these as legal proceedings, and it treats litigation as a risk factor that could be material.",
+   "evidence": [
+    {
+     "doc_path": "Boeing/BOEING_2022_10K.md",
+     "start_line": 3773,
+     "end_line": 3791
+    },
+    {
+     "doc_path": "Boeing/BOEING_2022_10K.md",
+     "start_line": 489,
+     "end_line": 501
+    },
+    {
+     "doc_path": "Boeing/BOEING_2022_10K.md",
+     "start_line": 591,
+     "end_line": 593
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00678",
+   "question_type": "domain-relevant",
+   "turns": 7,
+   "cost_usd": 0.01189343,
+   "agent_cost_usd": 0.0037997300000000003,
+   "agent_tokens": 55362,
+   "answer": "Partially, and only on a narrow reading. On the reported basis, gross margin (total revenues less cost of products and cost of services) rose slightly: 4.9% in 2021 ($3,049M / $62,286M) to 5.3% in 2022 ($3,530M / $66,608M), and cost of sales fell from 95.2% to 94.7% of revenues. That is a roughly 40 bp gain, which the 10-K itself calls \"largely consistent.\" Operating results did not improve: loss from operations widened from $(2,902)M to $(3,547)M, about -4.7% to -5.3% of revenue. Gross margin is a weak metric for Boeing because cost of sales is driven by program accounting estimates and large BDS charges, while R&D ($2,852M) and G&A ($4,187M) sit below the gross line, so the operating loss is the more informative measure. Segment-level gross margin for 2022 was about 3.4% on products and 15.0% on services.",
+   "evidence": [
+    {
+     "doc_path": "Boeing/BOEING_2022_10K.md",
+     "start_line": 1666,
+     "end_line": 1680
+    },
+    {
+     "doc_path": "Boeing/BOEING_2022_10K.md",
+     "start_line": 839,
+     "end_line": 860
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01290",
+   "question_type": "domain-relevant",
+   "turns": 10,
+   "cost_usd": 0.012811050000000001,
+   "agent_cost_usd": 0.00554935,
+   "agent_tokens": 146723,
+   "answer": "Boeing's primary customers in FY2022 are commercial airlines (the Commercial Airplanes segment sells \"principally to the commercial airline industry worldwide\") and the U.S. government, which accounted for 40% of 2022 consolidated revenues. The government share is reported by Boeing as 40% for 2022, down from 49% in 2021 and 51% in 2020. Non-U.S. customers were $27,374M of $66,608M total 2022 revenue, and BGS also serves commercial and government customers worldwide.",
+   "evidence": [
+    {
+     "doc_path": "Boeing/BOEING_2022_10K.md",
+     "start_line": 3829,
+     "end_line": 3829
+    },
+    {
+     "doc_path": "Boeing/BOEING_2022_10K.md",
+     "start_line": 3796,
+     "end_line": 3796
+    },
+    {
+     "doc_path": "Boeing/BOEING_2022_10K.md",
+     "start_line": 166,
+     "end_line": 168
+    },
+    {
+     "doc_path": "Boeing/BOEING_2022_10K.md",
+     "start_line": 3888,
+     "end_line": 3895
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00464",
+   "question_type": "novel-generated",
+   "turns": 7,
+   "cost_usd": 0.011159289999999999,
+   "agent_cost_usd": 0.00396159,
+   "agent_tokens": 59138,
+   "answer": "Yes. Boeing's 10-K risk factors say the airline industry it depends on \"has been cyclical and very competitive and has experienced significant profit swings\" (FY2022), so demand for its commercial aircraft and services is cyclical. Boeing also says the cyclicality of its commercial and defense markets \"sometimes offset\" each other (FY2017), which partly diversifies that exposure. Justification: the cyclicality is stated directly in the FY2022 risk factor, and the offset point comes from the FY2017 MD&A overview.",
+   "evidence": [
+    {
+     "doc_path": "Boeing/BOEING_2022_10K.md",
+     "start_line": 303,
+     "end_line": 305
+    },
+    {
+     "doc_path": "Boeing/BOEING_2017_10K.md",
+     "start_line": 653,
+     "end_line": 653
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00494",
+   "question_type": "novel-generated",
+   "turns": 5,
+   "cost_usd": 0.01048256,
+   "agent_cost_usd": 0.00324886,
+   "agent_tokens": 58338,
+   "answer": "Per Boeing's FY2022 10-K (filed for the year ended Dec 31, 2022), the FY2023 forecasts are: 737 MAX, further gradual production rate increases from the current 31 per month, based on market demand and supply chain capacity, with no specific 2023 target given; 787, a gradual return from low rates to 5 per month in 2023; and 777X-9, production paused through 2023 (it was paused in Q2 2022). The 767 and 777/777X are currently at 3 per month, with no 2023 rate change stated.",
+   "evidence": [
+    {
+     "doc_path": "Boeing/BOEING_2022_10K.md",
+     "start_line": 1088,
+     "end_line": 1088
+    },
+    {
+     "doc_path": "Boeing/BOEING_2022_10K.md",
+     "start_line": 1044,
+     "end_line": 1046
+    },
+    {
+     "doc_path": "Boeing/BOEING_2022_10K.md",
+     "start_line": 1073,
+     "end_line": 1073
+    },
+    {
+     "doc_path": "Boeing/BOEING_2022_10K.md",
+     "start_line": 1067,
+     "end_line": 1069
+    }
+   ],
+   "correct": false,
+   "page_hit": false,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00585",
+   "question_type": "novel-generated",
+   "turns": 5,
+   "cost_usd": 0.01545044,
+   "agent_cost_usd": 0.0025787400000000004,
+   "agent_tokens": 54469,
+   "answer": "Boeing's effective tax rate fell from 14.8% in FY2021 to (0.6)% in FY2022, a drop of about 15.4 percentage points. In 2022 Boeing recorded a $31M income tax expense on a $5,022M pre-tax loss, versus a $743M benefit on a $5,033M pre-tax loss in 2021, so the rate turned from a benefit to a slight expense.",
+   "evidence": [
+    {
+     "doc_path": "Boeing/BOEING_2022_10K.md",
+     "start_line": 685,
+     "end_line": 691
+    },
+    {
+     "doc_path": "Boeing/BOEING_2022_10K.md",
+     "start_line": 820,
+     "end_line": 824
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_03473",
+   "question_type": "metrics-generated",
+   "turns": 7,
+   "cost_usd": 0.012917320000000001,
+   "agent_cost_usd": 0.004131620000000001,
+   "agent_tokens": 71629,
+   "answer": "FY2017 ROA ≈ 1.42%. Net income attributable to shareowners of The Coca-Cola Company was $1,248M (FY2017). Average total assets = ($87,896M + $87,270M) / 2 = $87,583M, so ROA = 1,248 / 87,583 = 1.42%. Using consolidated net income of $1,283M instead would give 1.46%.",
+   "evidence": [
+    {
+     "doc_path": "Coca_Cola/COCACOLA_2017_10K.md",
+     "start_line": 2418,
+     "end_line": 2420
+    },
+    {
+     "doc_path": "Coca_Cola/COCACOLA_2017_10K.md",
+     "start_line": 2499,
+     "end_line": 2499
+    },
+    {
+     "doc_path": "Coca_Cola/COCACOLA_2017_10K.md",
+     "start_line": 2521,
+     "end_line": 2521
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_09724",
+   "question_type": "metrics-generated",
+   "turns": 4,
+   "cost_usd": 0.00896395,
+   "agent_cost_usd": 0.00209025,
+   "agent_tokens": 34613,
+   "answer": "Coca-Cola's FY2021 COGS margin is 39.73% (cost of goods sold of $15,357M ÷ net operating revenues of $38,655M = 0.3973). The income statement reports COGS of 15,357 against net operating revenues of 38,655 for the year ended December 31, 2021.",
+   "evidence": [
+    {
+     "doc_path": "Coca_Cola/COCACOLA_2021_10K.md",
+     "start_line": 1915,
+     "end_line": 1918
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_06272",
+   "question_type": "metrics-generated",
+   "turns": 5,
+   "cost_usd": 0.010090370000000001,
+   "agent_cost_usd": 0.0029406700000000003,
+   "agent_tokens": 57075,
+   "answer": "0.80 (about 79.82%): FY2022 cash dividends paid of $7,616M divided by net income attributable to shareowners of $9,542M gives 0.7982, which rounds to 0.80. The cash flow statement shows dividends of $(7,616)M in financing activities, and the income statement shows $9,542M attributable to shareowners of The Coca-Cola Company.",
+   "evidence": [
+    {
+     "doc_path": "Coca_Cola/COCACOLA_2022_10K.md",
+     "start_line": 2067,
+     "end_line": 2067
+    },
+    {
+     "doc_path": "Coca_Cola/COCACOLA_2022_10K.md",
+     "start_line": 1936,
+     "end_line": 1936
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_10130",
+   "question_type": "metrics-generated",
+   "turns": 7,
+   "cost_usd": 0.01201408,
+   "agent_cost_usd": 0.00466438,
+   "agent_tokens": 66053,
+   "answer": "FY2020 DPO ≈ 63.86 days. Average accounts payable = (1,174 + 1,587)/2 = 1,380.5; denominator = FY2020 cost of sales 7,772 + inventory increase (2,438 − 2,320 = 118) = 7,890; DPO = 365 × 1,380.5 / 7,890 = 63.86. The balance sheet and income statement give the AP, inventory and COGS figures used.",
+   "evidence": [
+    {
+     "doc_path": "Corning/CORNING_2020_10K.md",
+     "start_line": 2593,
+     "end_line": 2615
+    },
+    {
+     "doc_path": "Corning/CORNING_2020_10K.md",
+     "start_line": 2531,
+     "end_line": 2533
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_02981",
+   "question_type": "metrics-generated",
+   "turns": 11,
+   "cost_usd": 0.01489627,
+   "agent_cost_usd": 0.007626570000000001,
+   "agent_tokens": 163365,
+   "answer": "Corning's FY2019–FY2021 3-year average unadjusted operating margin is 10.3%. Operating income divided by net sales was 11.4% in FY2019 ($1,306M / $11,503M), 4.5% in FY2020 ($509M / $11,303M) and 15.0% in FY2021 ($2,112M / $14,082M), so (11.354 + 4.503 + 14.998) / 3 = 10.3%. The margins come from each year's consolidated statement of income, which reports operating income before equity earnings, interest and other items.",
+   "evidence": [
+    {
+     "doc_path": "Corning/CORNING_2021_10K.md",
+     "start_line": 2520,
+     "end_line": 2528
+    },
+    {
+     "doc_path": "Corning/CORNING_2020_10K.md",
+     "start_line": 2531,
+     "end_line": 2539
+    },
+    {
+     "doc_path": "Corning/CORNING_2019_10K.md",
+     "start_line": 2734,
+     "end_line": 2742
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01346",
+   "question_type": "domain-relevant",
+   "turns": 4,
+   "cost_usd": 0.00906704,
+   "agent_cost_usd": 0.00215734,
+   "agent_tokens": 34983,
+   "answer": "Corning's effective tax rate rose by 2.7 percentage points, from 20.2% in FY2021 to 22.9% in FY2022 (22.9% − 20.2% = +2.7 pp). The rate reconciliation in the FY2022 10-K's income tax note reports both years.",
+   "evidence": [
+    {
+     "doc_path": "Corning/CORNING_2022_10K.md",
+     "start_line": 3002,
+     "end_line": 3019
+    },
+    {
+     "doc_path": "Corning/CORNING_2022_10K.md",
+     "start_line": 950,
+     "end_line": 970
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00005",
+   "question_type": "domain-relevant",
+   "turns": 6,
+   "cost_usd": 0.014388829999999998,
+   "agent_cost_usd": 0.00352313,
+   "agent_tokens": 50846,
+   "answer": "Yes. At December 31, 2022, Corning's working capital was $2,278M (total current assets $7,453M minus total current liabilities $5,175M), down from $2,853M in 2021, with a current ratio of 1.4:1. Working capital is a meaningful metric for Corning because it is reported in the MD&A's key balance sheet data and the balance sheet classifies current items, so the positive figure is directly verifiable from the filing.",
+   "evidence": [
+    {
+     "doc_path": "Corning/CORNING_2022_10K.md",
+     "start_line": 2286,
+     "end_line": 2303
+    },
+    {
+     "doc_path": "Corning/CORNING_2022_10K.md",
+     "start_line": 1317,
+     "end_line": 1323
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_04209",
+   "question_type": "metrics-generated",
+   "turns": 6,
+   "cost_usd": 0.012055409999999999,
+   "agent_cost_usd": 0.00524571,
+   "agent_tokens": 93164,
+   "answer": "Costco's total assets at the end of FY2021 (August 29, 2021) were $59,268 million, as shown on the consolidated balance sheet's TOTAL ASSETS line; this matches TOTAL LIABILITIES AND EQUITY of $59,268 million.",
+   "evidence": [
+    {
+     "doc_path": "Costco/COSTCO_2021_10K.md",
+     "start_line": 1196,
+     "end_line": 1210
+    },
+    {
+     "doc_path": "Costco/COSTCO_2021_10K.md",
+     "start_line": 1234,
+     "end_line": 1235
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_05915",
+   "question_type": "metrics-generated",
+   "turns": 5,
+   "cost_usd": 0.01020456,
+   "agent_cost_usd": 0.00287886,
+   "agent_tokens": 50458,
+   "answer": "FY2018 fixed asset turnover ≈ 17.98x. Calculation: FY2018 total revenues $194,579M ÷ average PP&E $10,820.5M ((11,349 + 10,292) ÷ 2) = 17.98. Revenue is from the FY2018 statement of operations and PP&E, net is from the December 31, 2018 and 2017 consolidated balance sheets (in $ millions).",
+   "evidence": [
+    {
+     "doc_path": "CVS_Health/CVSHEALTH_2018_10K.md",
+     "start_line": 8018,
+     "end_line": 8018
+    },
+    {
+     "doc_path": "CVS_Health/CVSHEALTH_2018_10K.md",
+     "start_line": 7941,
+     "end_line": 7941
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00790",
+   "question_type": "domain-relevant",
+   "turns": 10,
+   "cost_usd": 0.013452470000000001,
+   "agent_cost_usd": 0.00597077,
+   "agent_tokens": 128377,
+   "answer": "No, not on FY2022 figures. CVS Health is not capital-intensive: gross capex was $2,727M on $322,467M total revenues (about 0.85%), and D&A was $4,247M (about 1.3% of revenue). Net property and equipment of $12,873M is about 5.6% of $228,275M total assets, and capex covers only about 64% of D&A. Most of the balance sheet is goodwill ($78,150M) and intangibles ($24,754M), not physical plant, so the business is capital-light by these measures.",
+   "evidence": [
+    {
+     "doc_path": "CVS_Health/CVSHEALTH_2022_10K.md",
+     "start_line": 3175,
+     "end_line": 3175
+    },
+    {
+     "doc_path": "CVS_Health/CVSHEALTH_2022_10K.md",
+     "start_line": 3325,
+     "end_line": 3325
+    },
+    {
+     "doc_path": "CVS_Health/CVSHEALTH_2022_10K.md",
+     "start_line": 3360,
+     "end_line": 3360
+    },
+    {
+     "doc_path": "CVS_Health/CVSHEALTH_2022_10K.md",
+     "start_line": 3260,
+     "end_line": 3260
+    },
+    {
+     "doc_path": "CVS_Health/CVSHEALTH_2022_10K.md",
+     "start_line": 3266,
+     "end_line": 3266
+    }
+   ],
+   "correct": false,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01107",
+   "question_type": "domain-relevant",
+   "turns": 14,
+   "cost_usd": 0.01830673,
+   "agent_cost_usd": 0.00996903,
+   "agent_tokens": 165934,
+   "answer": "Yes. CVS Health's 10-Ks for 2020, 2021 and 2022 each describe ongoing material-risk litigation, mainly opioid (In re National Prescription Opiate Litigation, MDL No. 2804), PBM drug-pricing/rebate class actions and AG investigations, and Omnicare prescription-processing qui tam cases. In 2022 the company recorded $5.8 billion of opioid litigation charges, a $651 million federal Ohio judgment (under appeal), and settlements with Florida ($484M), and with state AGs and tribes (up to about $4.3B plus $625M fees, and $113M plus $18M). The 2020 and 2021 filings describe the same matters without quantified settlements. The company says none of its accruals are individually material, but it also says the outcome of these matters could be material.",
+   "evidence": [
+    {
+     "doc_path": "CVS_Health/CVSHEALTH_2022_10K.md",
+     "start_line": 5761,
+     "end_line": 5787
+    },
+    {
+     "doc_path": "CVS_Health/CVSHEALTH_2022_10K.md",
+     "start_line": 5788,
+     "end_line": 5799
+    },
+    {
+     "doc_path": "CVS_Health/CVSHEALTH_2021_10K.md",
+     "start_line": 5625,
+     "end_line": 5653
+    },
+    {
+     "doc_path": "CVS_Health/CVSHEALTH_2020_10K.md",
+     "start_line": 5677,
+     "end_line": 5697
+    },
+    {
+     "doc_path": "CVS_Health/CVSHEALTH_2022_10K.md",
+     "start_line": 5727,
+     "end_line": 5743
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01244",
+   "question_type": "domain-relevant",
+   "turns": 6,
+   "cost_usd": 0.00953489,
+   "agent_cost_usd": 0.00257719,
+   "agent_tokens": 54576,
+   "answer": "Yes. CVS Health paid its quarterly cash dividend of $0.55 per share in 2022, and the company has paid cash dividends every quarter since becoming public. The 10-K does not give a Q2-specific payment amount or date, so the Q2 payment is inferred from the constant 2022 quarterly rate and the every-quarter statement.",
+   "evidence": [
+    {
+     "doc_path": "CVS_Health/CVSHEALTH_2022_10K.md",
+     "start_line": 1884,
+     "end_line": 1889
+    },
+    {
+     "doc_path": "CVS_Health/CVSHEALTH_2022_10K.md",
+     "start_line": 5536,
+     "end_line": 5539
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00839",
+   "question_type": "novel-generated",
+   "turns": 6,
+   "cost_usd": 0.01214807,
+   "agent_cost_usd": 0.00480237,
+   "agent_tokens": 73138,
+   "answer": "Yes, partly. Foot Locker's CEO since September 1, 2022, Mary N. Dillon, previously served as CEO of Ulta Beauty from July 2013 to June 2021 (then Executive Chair until June 2022), a specialty retailer. Her other CEO roles were at United States Cellular (2010–2013), which is telecom, not retail. Ulta is a specialty retailer, not a footwear or athletic retailer, so the match is a similar specialty-retail business rather than the same sector.",
+   "evidence": [
+    {
+     "doc_path": "Foot_Locker/FOOTLOCKER_2022_8K_dated_2022-08-19.md",
+     "start_line": 78,
+     "end_line": 80
+    },
+    {
+     "doc_path": "Foot_Locker/FOOTLOCKER_2023_annualreport.md",
+     "start_line": 44,
+     "end_line": 53
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00822",
+   "question_type": "novel-generated",
+   "turns": 7,
+   "cost_usd": 0.01324087,
+   "agent_cost_usd": 0.00588317,
+   "agent_tokens": 98655,
+   "answer": "Yes, two cases in the library. Foot Locker's 2022 annual meeting: Richard A. Johnson received 16,105,005 votes against (about 22.8% of votes for plus against), versus 294,935 to 6,074,467 (roughly 0.4% to 8.6%) for the other nine nominees. Ulta Beauty's June 2023 meeting: Michelle L. Collins received 2,367,127 votes against (5.80%), versus 57,304 to 330,983 (0.14% to 0.81%) for the other three Class I nominees. Both are standouts relative to their slates. PepsiCo's 2023 results show a gradual spread rather than a single outlier, so I did not count it.",
+   "evidence": [
+    {
+     "doc_path": "Foot_Locker/FOOTLOCKER_2022_8K_dated-2022-05-20.md",
+     "start_line": 85,
+     "end_line": 96
+    },
+    {
+     "doc_path": "Ulta_Beauty/ULTABEAUTY_2023_8K_dated-2023-06-07.md",
+     "start_line": 92,
+     "end_line": 96
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_04103",
+   "question_type": "metrics-generated",
+   "turns": 7,
+   "cost_usd": 0.012493549999999999,
+   "agent_cost_usd": 0.004395850000000001,
+   "agent_tokens": 72212,
+   "answer": "FY2019 cash conversion cycle for General Mills is -3.70 days: DIO 52.60 + DSO 36.40 - DPO 92.70 (≈ -3.70). Inputs: average inventory $1,600.75M, average receivables $1,681.95M, average accounts payable $2,800.15M, FY2019 net sales $16,865.2M, FY2019 cost of sales $11,108.4M, and change in inventory -$82.9M (1,559.3 - 1,642.2), so the DPO denominator is $11,025.5M. Balance-sheet figures come from the May 26, 2019 and May 27, 2018 columns; income-statement figures are FY2019.",
+   "evidence": [
+    {
+     "doc_path": "General_Mills/GENERALMILLS_2019_10K.md",
+     "start_line": 2163,
+     "end_line": 2199
+    },
+    {
+     "doc_path": "General_Mills/GENERALMILLS_2019_10K.md",
+     "start_line": 2089,
+     "end_line": 2105
+    },
+    {
+     "doc_path": "General_Mills/GENERALMILLS_2019_10K.md",
+     "start_line": 4224,
+     "end_line": 4237
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_03471",
+   "question_type": "metrics-generated",
+   "turns": 4,
+   "cost_usd": 0.009210320000000001,
+   "agent_cost_usd": 0.00217262,
+   "agent_tokens": 35158,
+   "answer": "General Mills's FY2020 working capital ratio is 0.68 (total current assets $5,121.3M ÷ total current liabilities $7,491.5M = 0.6836, as of May 31, 2020). The balance sheet shows current liabilities exceeding current assets, so the company had a working capital deficit of about $2,370.2M.",
+   "evidence": [
+    {
+     "doc_path": "General_Mills/GENERALMILLS_2020_10K.md",
+     "start_line": 1965,
+     "end_line": 1970
+    },
+    {
+     "doc_path": "General_Mills/GENERALMILLS_2020_10K.md",
+     "start_line": 1977,
+     "end_line": 1982
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_04854",
+   "question_type": "metrics-generated",
+   "turns": 4,
+   "cost_usd": 0.009106050000000001,
+   "agent_cost_usd": 0.00218035,
+   "agent_tokens": 34834,
+   "answer": "FY2020 free cash flow for General Mills = $3,676.2M (net cash provided by operating activities) − $460.8M (purchases of land, buildings, and equipment) = $3,215.4M. Both figures are taken directly from the FY2020 consolidated statement of cash flows.",
+   "evidence": [
+    {
+     "doc_path": "General_Mills/GENERALMILLS_2020_10K.md",
+     "start_line": 2087,
+     "end_line": 2087
+    },
+    {
+     "doc_path": "General_Mills/GENERALMILLS_2020_10K.md",
+     "start_line": 2089,
+     "end_line": 2089
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_10136",
+   "question_type": "metrics-generated",
+   "turns": 4,
+   "cost_usd": 0.01012573,
+   "agent_cost_usd": 0.00270403,
+   "agent_tokens": 37255,
+   "answer": "FY2022 retention ratio ≈ 0.54. Calculated as 1 − (dividends paid ÷ net earnings attributable to General Mills) = 1 − (1,244.5 ÷ 2,707.3) = 1 − 0.4597 = 0.5403, rounded to 0.54. Dividends paid of $1,244.5M come from the FY2022 cash flow statement and net earnings attributable to General Mills of $2,707.3M from the FY2022 income statement (in millions, fiscal 2022 column of the FY2023 10-K).",
+   "evidence": [
+    {
+     "doc_path": "General_Mills/GENERALMILLS_2023_10K.md",
+     "start_line": 1870,
+     "end_line": 1870
+    },
+    {
+     "doc_path": "General_Mills/GENERALMILLS_2023_10K.md",
+     "start_line": 1674,
+     "end_line": 1674
+    },
+    {
+     "doc_path": "General_Mills/GENERALMILLS_2023_10K.md",
+     "start_line": 1660,
+     "end_line": 1660
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": false
+  },
+  {
+   "id": "financebench_id_00956",
+   "question_type": "domain-relevant",
+   "turns": 6,
+   "cost_usd": 0.01075309,
+   "agent_cost_usd": 0.00359939,
+   "agent_tokens": 55954,
+   "answer": "No. JNJ's FY2022 financials show low single-digit growth and falling earnings, not high growth. Worldwide sales rose 1.3% to $94.9B (from $93.8B; the 2022 volume gain of 6.9% was offset by a 4.8% currency hit), net earnings fell about 14% to $17.9B from $20.9B, and diluted EPS fell to $6.73 from $7.81. The filing's own five-year sales CAGR is 4.4%, which is not high growth.",
+   "evidence": [
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2022_10K.md",
+     "start_line": 1629,
+     "end_line": 1646
+    },
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2022_10K.md",
+     "start_line": 851,
+     "end_line": 858
+    },
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2022_10K.md",
+     "start_line": 866,
+     "end_line": 866
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00669",
+   "question_type": "domain-relevant",
+   "turns": 5,
+   "cost_usd": 0.01099725,
+   "agent_cost_usd": 0.00319955,
+   "agent_tokens": 57683,
+   "answer": "Gross margin fell about 0.9 points to 67.3% in 2022 from 68.2% in 2021 (gross profit $63,854M on sales $94,943M, vs. $63,920M on $93,775M). Cost of products sold rose to 32.7% of sales from 31.8%, driven by one-time COVID-19 vaccine manufacturing exit costs, currency impacts in Pharmaceutical, and commodity inflation in MedTech and Consumer Health, partly offset by Consumer Health supply chain benefits. Gross margin is a usable metric for J&J, though its Pharma, MedTech and Consumer Health mix means segment pre-tax margins add more insight.",
+   "evidence": [
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2022_10K.md",
+     "start_line": 1077,
+     "end_line": 1085
+    },
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2022_10K.md",
+     "start_line": 1629,
+     "end_line": 1633
+    },
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2022_10K.md",
+     "start_line": 1087,
+     "end_line": 1087
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00711",
+   "question_type": "domain-relevant",
+   "turns": 7,
+   "cost_usd": 0.01271976,
+   "agent_cost_usd": 0.005370059999999999,
+   "agent_tokens": 98596,
+   "answer": "About 2.7 times in FY2022 (roughly every 134 days). Inventory turnover = cost of products sold $31,089M ÷ average inventory $11,435M [(12,483 + 10,387) ÷ 2] = 2.72x; on ending inventory it is 2.49x. Conventional turnover is meaningful here because J&J is a large physical-goods manufacturer carrying $12.5B of inventory, though the ratio blends Pharmaceutical, MedTech and Consumer Health, so it is an aggregate measure.",
+   "evidence": [
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2022_10K.md",
+     "start_line": 1629,
+     "end_line": 1633
+    },
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2022_10K.md",
+     "start_line": 1581,
+     "end_line": 1581
+    },
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2022_10K.md",
+     "start_line": 2065,
+     "end_line": 2070
+    },
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2022_10K.md",
+     "start_line": 1081,
+     "end_line": 1087
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00651",
+   "question_type": "novel-generated",
+   "turns": 8,
+   "cost_usd": 0.0121159,
+   "agent_cost_usd": 0.0046902,
+   "agent_tokens": 105031,
+   "answer": "Only marginally. Guidance (January 2023) puts FY2023 adjusted EPS (diluted) at $10.45–$10.65, a midpoint of $10.55, or +3.0% to +5.0% (+4.0% at the midpoint) versus FY2022's $10.15. That is slightly above FY2022's actual growth of +3.6% (from $9.80 in FY2021), so a modest acceleration of about 0.4 points. The currency-neutral adjusted operational EPS guidance midpoint is +3.5%, which is essentially flat versus FY2022's +3.6%, so the acceleration depends on the measure used.",
+   "evidence": [
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2022Q4_EARNINGS.md",
+     "start_line": 186,
+     "end_line": 189
+    },
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2022Q4_EARNINGS.md",
+     "start_line": 58,
+     "end_line": 59
+    }
+   ],
+   "correct": false,
+   "page_hit": false,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01484",
+   "question_type": "novel-generated",
+   "turns": 6,
+   "cost_usd": 0.01210459,
+   "agent_cost_usd": 0.00516289,
+   "agent_tokens": 63382,
+   "answer": "U.S. sales grew 3.0% in FY2022 ($48.6B vs. $47.2B), while international sales fell 0.6% ($46.4B vs. $46.6B), so U.S. growth outpaced international by about 3.6 percentage points. The MD&A states these growth rates directly, and the segment note's Worldwide table confirms them.",
+   "evidence": [
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2022_10K.md",
+     "start_line": 864,
+     "end_line": 864
+    },
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2022_10K.md",
+     "start_line": 3329,
+     "end_line": 3330
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": false
+  },
+  {
+   "id": "financebench_id_01488",
+   "question_type": "novel-generated",
+   "turns": 9,
+   "cost_usd": 0.01068022,
+   "agent_cost_usd": 0.00356252,
+   "agent_tokens": 71824,
+   "answer": "Consumer Health (the business later spun off as Kenvue Inc.) will be presented as a discontinued operation. After the August 23, 2023 completion of the Kenvue exchange offer, J&J announced on August 30, 2023 that it would present Consumer Health results as discontinued operations, including a gain of about $20 billion in Q3 2023, with other figures recast to continuing operations (Pharmaceutical and MedTech).",
+   "evidence": [
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.md",
+     "start_line": 123,
+     "end_line": 132
+    },
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2023_8K_dated-2023-08-23.md",
+     "start_line": 79,
+     "end_line": 82
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01490",
+   "question_type": "novel-generated",
+   "turns": 8,
+   "cost_usd": 0.0108688,
+   "agent_cost_usd": 0.0039111,
+   "agent_tokens": 77510,
+   "answer": "Approximately $20 billion. The August 30, 2023 8-K states that after the Kenvue exchange offer finalized the separation of the Consumer Health business, J&J would present that business as discontinued operations, \"including a gain of approximately $20 billion in the third quarter of 2023.\"",
+   "evidence": [
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.md",
+     "start_line": 127,
+     "end_line": 127
+    },
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.md",
+     "start_line": 119,
+     "end_line": 119
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01491",
+   "question_type": "novel-generated",
+   "turns": 5,
+   "cost_usd": 0.00935198,
+   "agent_cost_usd": 0.0024022799999999997,
+   "agent_tokens": 54777,
+   "answer": "$13.2 billion in cash proceeds from the Kenvue debt offering and initial public offering (JnJ also retained a 9.5% equity stake in Kenvue), per the August 30, 2023 8-K release announcing the completion of the Kenvue separation.",
+   "evidence": [
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.md",
+     "start_line": 113,
+     "end_line": 119
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01487",
+   "question_type": "novel-generated",
+   "turns": 7,
+   "cost_usd": 0.010272920000000001,
+   "agent_cost_usd": 0.0030792200000000006,
+   "agent_tokens": 77051,
+   "answer": "Yes. Net earnings as a percent of sales rose slightly, from 20.0% in Q2 2022 to 20.1% in Q2 2023. Computed from the reported figures, that is $4,814M / $24,020M = 20.04% versus $5,144M / $25,530M = 20.15%, an increase of about 0.1 percentage points. Net earnings grew 6.9% while sales grew 6.3%.",
+   "evidence": [
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2023Q2_EARNINGS.md",
+     "start_line": 271,
+     "end_line": 288
+    },
+    {
+     "doc_path": "Johnson_Johnson/JOHNSON_JOHNSON_2023Q2_EARNINGS.md",
+     "start_line": 275,
+     "end_line": 285
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00299",
+   "question_type": "novel-generated",
+   "turns": 5,
+   "cost_usd": 0.00999175,
+   "agent_cost_usd": 0.00280605,
+   "agent_tokens": 50476,
+   "answer": "Corporate, at a net revenue of $(473) million in Q1 2021 (negative). Among the four lines of business alone, the lowest was Commercial Banking at $2,393 million, because Corporate is reported as a separate segment with negative revenue. Corporate ($(473)M) sits below Commercial Banking ($2,393M), Asset & Wealth Management ($4,077M), Consumer & Community Banking ($12,517M), and Corporate & Investment Bank ($14,605M), all on a managed basis for the three months ended March 31, 2021.",
+   "evidence": [
+    {
+     "doc_path": "JPMorgan/JPMORGAN_2021Q1_10Q.md",
+     "start_line": 904,
+     "end_line": 915
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_02119",
+   "question_type": "novel-generated",
+   "turns": 7,
+   "cost_usd": 0.01180946,
+   "agent_cost_usd": 0.00449576,
+   "agent_tokens": 83268,
+   "answer": "About $82.31 per common share, on a book-value basis. Using the March 31, 2021 balance sheet: total assets $3,689,336M less total liabilities $3,408,622M gives equity of $280,714M. Subtracting $31,563M of preferred stock leaves $249,151M for common holders. Shares outstanding are 4,104,933,895 issued less 1,077,805,783 treasury, or 3,027,128,112, so $249,151M ÷ 3.027B ≈ $82.31. This ignores liquidation costs and asset-sale haircuts, which would reduce the figure.",
+   "evidence": [
+    {
+     "doc_path": "JPMorgan/JPMORGAN_2021Q1_10Q.md",
+     "start_line": 4084,
+     "end_line": 4121
+    }
+   ],
+   "correct": false,
+   "page_hit": false,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00206",
+   "question_type": "domain-relevant",
+   "turns": 6,
+   "cost_usd": 0.01036417,
+   "agent_cost_usd": 0.00283447,
+   "agent_tokens": 56994,
+   "answer": "Gross margin is not a relevant metric for JPMorgan, so no year-over-year consistency test applies. As a bank, JPM reports revenue as net interest income plus noninterest revenue (total net revenue) and has no cost-of-sales line to subtract from revenue. For 2022 it reported noninterest revenue of $61,985M, net interest income of $66,710M and total net revenue of $128,695M, with total noninterest expense of $76,140M. Its profitability is therefore measured with metrics such as net income, pre-provision profit, return on common equity and efficiency, not gross margin. A search of the JPMorgan folder found no 'gross margin' reporting; the hits were about margin loans and collateral.",
+   "evidence": [
+    {
+     "doc_path": "JPMorgan/JPMORGAN_2022_10K.md",
+     "start_line": 2338,
+     "end_line": 2364
+    },
+    {
+     "doc_path": "JPMorgan/JPMORGAN_2022_10K.md",
+     "start_line": 3897,
+     "end_line": 3917
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00394",
+   "question_type": "novel-generated",
+   "turns": 10,
+   "cost_usd": 0.01210064,
+   "agent_cost_usd": 0.00508694,
+   "agent_tokens": 136933,
+   "answer": "Corporate & Investment Bank had the highest 2022 Q2 (three months ended June 30, 2022) net income among JPM's business segments at $3,725 million, ahead of Consumer & Community Banking at $3,100 million, Asset & Wealth Management at $1,004 million, Commercial Banking at $994 million, and Corporate at $(174) million; the segment table shows these figures on a managed basis.",
+   "evidence": [
+    {
+     "doc_path": "JPMorgan/JPMORGAN_2022Q2_10Q.md",
+     "start_line": 1049,
+     "end_line": 1064
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_02049",
+   "question_type": "novel-generated",
+   "turns": 9,
+   "cost_usd": 0.01086949,
+   "agent_cost_usd": 0.0038037900000000005,
+   "agent_tokens": 70147,
+   "answer": "Yes. JPMorgan's average total Risk Management VaR for the three months ended June 30, 2023 decreased by $7 million versus the same period in 2022, predominantly driven by risk reductions in Credit Portfolio VaR and fixed income (the 2022 Q2 filing reported an $11 million increase over 2021). Justification: the Q2 2023 10-Q's year-over-year VaR discussion states the decrease directly.",
+   "evidence": [
+    {
+     "doc_path": "JPMorgan/JPMORGAN_2023Q2_10Q.md",
+     "start_line": 4411,
+     "end_line": 4413
+    },
+    {
+     "doc_path": "JPMorgan/JPMORGAN_2022Q2_10Q.md",
+     "start_line": 3945,
+     "end_line": 3947
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_10499",
+   "question_type": "metrics-generated",
+   "turns": 6,
+   "cost_usd": 0.011049779999999999,
+   "agent_cost_usd": 0.0038960799999999997,
+   "agent_tokens": 74232,
+   "answer": "Kraft Heinz's FY2019 inventory turnover is 6.25x. FY2019 cost of products sold was $16,830M, and average inventory was $2,694M ((2,721 + 2,667) / 2), so 16,830 / 2,694 ≈ 6.2472, which rounds to 6.25.",
+   "evidence": [
+    {
+     "doc_path": "Kraft_Heinz/KRAFTHEINZ_2019_10K.md",
+     "start_line": 1770,
+     "end_line": 1770
+    },
+    {
+     "doc_path": "Kraft_Heinz/KRAFTHEINZ_2019_10K.md",
+     "start_line": 1699,
+     "end_line": 1699
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_04412",
+   "question_type": "metrics-generated",
+   "turns": 9,
+   "cost_usd": 0.0119203,
+   "agent_cost_usd": 0.0047786,
+   "agent_tokens": 112113,
+   "answer": "Asset turnover for FY2020 is 1.33. Total net sales were $65,398M, and average total assets were $49,119M ((50,710 + 47,528) / 2), so 65,398 / 49,119 ≈ 1.33.",
+   "evidence": [
+    {
+     "doc_path": "Lockheed_Martin/LOCKHEEDMARTIN_2020_10K.md",
+     "start_line": 2051,
+     "end_line": 2090
+    },
+    {
+     "doc_path": "Lockheed_Martin/LOCKHEEDMARTIN_2020_10K.md",
+     "start_line": 1978,
+     "end_line": 2023
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_03031",
+   "question_type": "metrics-generated",
+   "turns": 6,
+   "cost_usd": 0.010061819999999999,
+   "agent_cost_usd": 0.00309612,
+   "agent_tokens": 65984,
+   "answer": "FY2021 net working capital = total current assets $19,815M less total current liabilities $13,997M = $5,818M (Dec 31, 2021 balance sheet). Per the balance sheet alone, current assets exceed current liabilities by $5.8B.",
+   "evidence": [
+    {
+     "doc_path": "Lockheed_Martin/LOCKHEEDMARTIN_2021_10K.md",
+     "start_line": 2003,
+     "end_line": 2009
+    },
+    {
+     "doc_path": "Lockheed_Martin/LOCKHEEDMARTIN_2021_10K.md",
+     "start_line": 1989,
+     "end_line": 1995
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_03718",
+   "question_type": "metrics-generated",
+   "turns": 4,
+   "cost_usd": 0.00924678,
+   "agent_cost_usd": 0.0022050800000000003,
+   "agent_tokens": 35076,
+   "answer": "Lockheed Martin's 2-year total net sales CAGR from FY2020 to FY2022 is 0.4%. Total net sales were $65,398M in 2020 and $65,984M in 2022, so CAGR = (65,984 / 65,398)^(1/2) − 1 ≈ 0.447%, which rounds to 0.4%.",
+   "evidence": [
+    {
+     "doc_path": "Lockheed_Martin/LOCKHEEDMARTIN_2022_10K.md",
+     "start_line": 1880,
+     "end_line": 1893
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_04171",
+   "question_type": "metrics-generated",
+   "turns": 4,
+   "cost_usd": 0.009064260000000001,
+   "agent_cost_usd": 0.00219456,
+   "agent_tokens": 35776,
+   "answer": "MGM Resorts' accounts payable at December 31, 2018 was $302.6 million ($302,578 thousand), per the consolidated balance sheet in the FY2018 10-K; this is the separate line item, distinct from construction payable ($311.8 million) and other accrued liabilities.",
+   "evidence": [
+    {
+     "doc_path": "MGM_Resorts/MGMRESORTS_2018_10K.md",
+     "start_line": 1968,
+     "end_line": 1968
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_03849",
+   "question_type": "metrics-generated",
+   "turns": 8,
+   "cost_usd": 0.01322162,
+   "agent_cost_usd": 0.00498592,
+   "agent_tokens": 94888,
+   "answer": "7.9% — the FY2018–FY2020 average of capex as a % of total net revenues. Yearly ratios: FY2018 12.6% (1,486,843 / 11,763,096), FY2019 5.7% (739,006 / 12,899,672), FY2020 5.2% (270,579 / 5,162,082), all in $ thousands. Capex is the cash-flow line 'Capital expenditures, net of construction payable'; revenue is total revenues from the statement of operations.",
+   "evidence": [
+    {
+     "doc_path": "MGM_Resorts/MGMRESORTS_2020_10K.md",
+     "start_line": 2198,
+     "end_line": 2198
+    },
+    {
+     "doc_path": "MGM_Resorts/MGMRESORTS_2020_10K.md",
+     "start_line": 2102,
+     "end_line": 2102
+    },
+    {
+     "doc_path": "MGM_Resorts/MGMRESORTS_2020_10K.md",
+     "start_line": 2093,
+     "end_line": 2095
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01254",
+   "question_type": "domain-relevant",
+   "turns": 5,
+   "cost_usd": 0.00998731,
+   "agent_cost_usd": 0.00310961,
+   "agent_tokens": 39512,
+   "answer": "Yes. In FY2022 MGM Resorts paid $4.048 million ($4,048 thousand) in dividends to common shareholders, at $0.01 per share. The stockholders' equity statement and the cash flow statement both record this amount, and it is the only common dividend shown for 2022.",
+   "evidence": [
+    {
+     "doc_path": "MGM_Resorts/MGMRESORTS_2022_10K.md",
+     "start_line": 2251,
+     "end_line": 2251
+    },
+    {
+     "doc_path": "MGM_Resorts/MGMRESORTS_2022_10K.md",
+     "start_line": 2175,
+     "end_line": 2175
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00382",
+   "question_type": "novel-generated",
+   "turns": 5,
+   "cost_usd": 0.01207125,
+   "agent_cost_usd": 0.00289755,
+   "agent_tokens": 52750,
+   "answer": "Las Vegas Strip Resorts had the highest FY2022 Adjusted Property EBITDAR contribution at $3,142,308 thousand (about $3.14 billion), ahead of Regional Operations at $1,294,630 thousand and MGM China at $(203,136) thousand. The 10-K's segment table ranks the Las Vegas Strip segment first for the year ended December 31, 2022.",
+   "evidence": [
+    {
+     "doc_path": "MGM_Resorts/MGMRESORTS_2022_10K.md",
+     "start_line": 1391,
+     "end_line": 1399
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": false
+  },
+  {
+   "id": "financebench_id_01911",
+   "question_type": "novel-generated",
+   "turns": 8,
+   "cost_usd": 0.01383604,
+   "agent_cost_usd": 0.00645434,
+   "agent_tokens": 98361,
+   "answer": "Cannot be computed as specified: the library never reports an \"Adjusted EBIT\" figure for MGM (it reports Adjusted EBITDAR and Adjusted Property EBITDAR only). FY2022 annual interest expense, net of amounts capitalized, is $594,954K. Using GAAP operating income of $1,439,372K as the closest EBIT-type numerator gives a proxy coverage of about 2.42x (1,439,372 / 594,954). This proxy is not the requested Adjusted EBIT measure, and the Adjusted EBITDAR of $3,497,254K shown in the same release is a different metric.",
+   "evidence": [
+    {
+     "doc_path": "MGM_Resorts/MGMRESORTS_2022Q4_EARNINGS.md",
+     "start_line": 391,
+     "end_line": 391
+    },
+    {
+     "doc_path": "MGM_Resorts/MGMRESORTS_2022Q4_EARNINGS.md",
+     "start_line": 389,
+     "end_line": 389
+    },
+    {
+     "doc_path": "MGM_Resorts/MGMRESORTS_2022Q4_EARNINGS.md",
+     "start_line": 548,
+     "end_line": 548
+    }
+   ],
+   "correct": false,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01912",
+   "question_type": "novel-generated",
+   "turns": 6,
+   "cost_usd": 0.01098188,
+   "agent_cost_usd": 0.0037481800000000003,
+   "agent_tokens": 63937,
+   "answer": "MGM China had the worst topline performance in FY2022: segment net revenues fell to $673.6M from $1,210.8M in 2021, a decline of $537.2M (about -44.4%). Las Vegas Strip Resorts rose about 77.3% ($4,737.2M to $8,398.4M) and Regional Operations rose about 12.5% ($3,392.4M to $3,815.9M). The growth percentages are my calculations from the reported segment net revenues, which are in thousands of dollars.",
+   "evidence": [
+    {
+     "doc_path": "MGM_Resorts/MGMRESORTS_2022_10K.md",
+     "start_line": 1276,
+     "end_line": 1281
+    },
+    {
+     "doc_path": "MGM_Resorts/MGMRESORTS_2022_10K.md",
+     "start_line": 1270,
+     "end_line": 1275
+    },
+    {
+     "doc_path": "MGM_Resorts/MGMRESORTS_2022_10K.md",
+     "start_line": 1264,
+     "end_line": 1269
+    },
+    {
+     "doc_path": "MGM_Resorts/MGMRESORTS_2022_10K.md",
+     "start_line": 1282,
+     "end_line": 1284
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": false
+  },
+  {
+   "id": "financebench_id_00407",
+   "question_type": "novel-generated",
+   "turns": 12,
+   "cost_usd": 0.0152149,
+   "agent_cost_usd": 0.0081332,
+   "agent_tokens": 136013,
+   "answer": "Corporate bonds. At June 30, 2023 MGM's short-term investments totaled $507,726K, and corporate bonds were the largest category at $416,420K (about 82%), ahead of U.S. government securities ($57,696K), U.S. agency securities ($29,049K) and commercial paper/certificates of deposit ($4,561K). The 10-Q (six months ended June 30, 2023) presents this breakdown in its debt-investments table.",
+   "evidence": [
+    {
+     "doc_path": "MGM_Resorts/MGMRESORTS_2023Q2_10Q.md",
+     "start_line": 465,
+     "end_line": 480
+    },
+    {
+     "doc_path": "MGM_Resorts/MGMRESORTS_2023Q2_10Q.md",
+     "start_line": 458,
+     "end_line": 458
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_04700",
+   "question_type": "metrics-generated",
+   "turns": 5,
+   "cost_usd": 0.00969667,
+   "agent_cost_usd": 0.00287097,
+   "agent_tokens": 53204,
+   "answer": "FY2016 cost of revenue for Microsoft was $32,780 million (Product $17,880M + Service and other $14,900M), per the Income Statements for the year ended June 30, 2016. This is the total cost of revenue line on the statement of income.",
+   "evidence": [
+    {
+     "doc_path": "Microsoft/MICROSOFT_2016_10K.md",
+     "start_line": 1879,
+     "end_line": 1882
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00552",
+   "question_type": "domain-relevant",
+   "turns": 5,
+   "cost_usd": 0.01030571,
+   "agent_cost_usd": 0.0032440100000000003,
+   "agent_tokens": 53865,
+   "answer": "No. Microsoft's total debt fell from $49,781M at June 30, 2022 to $47,237M at June 30, 2023, a decrease of $2,544M. Long-term debt dropped from $47,032M to $41,990M, while the current portion rose from $2,749M to $5,247M, so the only increase is the reclassification into current liabilities. Total debt is the figure that answers the question, and it declined.",
+   "evidence": [
+    {
+     "doc_path": "Microsoft/MICROSOFT_2023_10K.md",
+     "start_line": 3087,
+     "end_line": 3093
+    },
+    {
+     "doc_path": "Microsoft/MICROSOFT_2023_10K.md",
+     "start_line": 2131,
+     "end_line": 2138
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_04458",
+   "question_type": "metrics-generated",
+   "turns": 5,
+   "cost_usd": 0.012449209999999999,
+   "agent_cost_usd": 0.0051235099999999995,
+   "agent_tokens": 70851,
+   "answer": "FY2015 unadjusted EBITDA margin ≈ 5.43%. Unadjusted EBITDA = operating income $305,826K + D&A of property, equipment and intangibles $62,283K = $368,109K, divided by revenue of $6,779,511K. Content amortization ($3,405,382K streaming + $79,380K DVD) is excluded because the question specifies the property/equipment D&A line; including it would give roughly 56.8%.",
+   "evidence": [
+    {
+     "doc_path": "Netflix/NETFLIX_2015_10K.md",
+     "start_line": 1365,
+     "end_line": 1370
+    },
+    {
+     "doc_path": "Netflix/NETFLIX_2015_10K.md",
+     "start_line": 1437,
+     "end_line": 1437
+    },
+    {
+     "doc_path": "Netflix/NETFLIX_2015_10K.md",
+     "start_line": 1435,
+     "end_line": 1436
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_03282",
+   "question_type": "metrics-generated",
+   "turns": 5,
+   "cost_usd": 0.009304050000000001,
+   "agent_cost_usd": 0.00231035,
+   "agent_tokens": 53333,
+   "answer": "Netflix's total current liabilities as of December 31, 2017 were $5,466.3 million (5,466,312 in thousands). This is the sum of current content liabilities ($4,173.0M), accounts payable ($359.6M), accrued expenses ($315.1M), and deferred revenue ($618.6M), as reported on the consolidated balance sheet in the FY2017 10-K.",
+   "evidence": [
+    {
+     "doc_path": "Netflix/NETFLIX_2017_10K.md",
+     "start_line": 1529,
+     "end_line": 1534
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_04302",
+   "question_type": "metrics-generated",
+   "turns": 4,
+   "cost_usd": 0.00950347,
+   "agent_cost_usd": 0.0021937700000000003,
+   "agent_tokens": 34794,
+   "answer": "55.1% — the simple average of COGS/Revenue for FY2016–FY2018: FY2016 53.8% (17,405/32,376), FY2017 55.4% (19,038/34,350), FY2018 56.2% (20,441/36,397); (53.76 + 55.42 + 56.16)/3 ≈ 55.1%. Cost of sales is reported as a line item on Nike's consolidated statements of income, and revenues are from the same table.",
+   "evidence": [
+    {
+     "doc_path": "Nike/NIKE_2018_10K.md",
+     "start_line": 1790,
+     "end_line": 1792
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_03531",
+   "question_type": "metrics-generated",
+   "turns": 6,
+   "cost_usd": 0.009897890000000001,
+   "agent_cost_usd": 0.0031121900000000004,
+   "agent_tokens": 71967,
+   "answer": "Nike's total current assets at May 31, 2019 (end of FY2019) were $16,525 million, as shown on the Consolidated Balance Sheets line \"Total current assets\" for the 2019 column (the 2018 comparative was $15,134 million).",
+   "evidence": [
+    {
+     "doc_path": "Nike/NIKE_2019_10K.md",
+     "start_line": 1808,
+     "end_line": 1813
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_04080",
+   "question_type": "metrics-generated",
+   "turns": 5,
+   "cost_usd": 0.01026883,
+   "agent_cost_usd": 0.0030671300000000004,
+   "agent_tokens": 60763,
+   "answer": "Nike FY2021 inventory turnover = 24,576 / ((6,854 + 7,367) / 2) = 24,576 / 7,110.5 ≈ 3.46x. Justification: FY2021 cost of sales is $24,576M, and average inventories are $7,110.5M from the FY2021 ($6,854M) and FY2020 ($7,367M) year-end balance sheet figures.",
+   "evidence": [
+    {
+     "doc_path": "Nike/NIKE_2021_10K.md",
+     "start_line": 1907,
+     "end_line": 1907
+    },
+    {
+     "doc_path": "Nike/NIKE_2021_10K.md",
+     "start_line": 1973,
+     "end_line": 1973
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01163",
+   "question_type": "domain-relevant",
+   "turns": 4,
+   "cost_usd": 0.00892876,
+   "agent_cost_usd": 0.00198306,
+   "agent_tokens": 34181,
+   "answer": "Operations. Nike's FY2023 operating cash flow was an inflow of $5,841 million, versus investing at +$564 million (inflow) and financing at -$7,447 million (outflow). Operations brought in the most cash, and financing lost the most, mainly from $5.5 billion in share repurchases.",
+   "evidence": [
+    {
+     "doc_path": "Nike/NIKE_2023_10K.md",
+     "start_line": 1536,
+     "end_line": 1549
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00080",
+   "question_type": "domain-relevant",
+   "turns": 7,
+   "cost_usd": 0.014389659999999999,
+   "agent_cost_usd": 0.00330196,
+   "agent_tokens": 84779,
+   "answer": "Yes, on the reported figures. At Dec 31, 2022, total current assets were $57,517M and total current liabilities were $45,101M, giving working capital of about +$12,416M. That figure is inflated by customer pass-through balances (funds receivable $36,357M vs. funds payable and amounts due to customers $40,107M), so excluding them gives roughly +$16.2B on the remaining operating items ($21,160M − $4,994M), still positive. Working capital is a weak metric for PayPal, though, because the funds lines are settlement timing for customer money rather than the company's own liquidity.",
+   "evidence": [
+    {
+     "doc_path": "Paypal/PAYPAL_2022_10K.md",
+     "start_line": 1894,
+     "end_line": 1915
+    },
+    {
+     "doc_path": "Paypal/PAYPAL_2022_10K.md",
+     "start_line": 2374,
+     "end_line": 2376
+    }
+   ],
+   "correct": false,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_04980",
+   "question_type": "metrics-generated",
+   "turns": 5,
+   "cost_usd": 0.009532800000000001,
+   "agent_cost_usd": 0.0025311000000000005,
+   "agent_tokens": 55262,
+   "answer": "FY2021 capital expenditure was $4.6 billion (capital spending of $(4,625) million on the consolidated statement of cash flows). Using only the cash flow statement, the gross \"Capital spending\" line is the capex figure; the $166 million of sales of property, plant and equipment is a separate inflow and is not netted here.",
+   "evidence": [
+    {
+     "doc_path": "PepsiCo/PEPSICO_2021_10K.md",
+     "start_line": 1891,
+     "end_line": 1892
+    },
+    {
+     "doc_path": "PepsiCo/PEPSICO_2021_10K.md",
+     "start_line": 1860,
+     "end_line": 1866
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01009",
+   "question_type": "domain-relevant",
+   "turns": 7,
+   "cost_usd": 0.01141727,
+   "agent_cost_usd": 0.00400357,
+   "agent_tokens": 77580,
+   "answer": "PepsiCo organizes its operations into seven reportable segments: (1) Frito-Lay North America, (2) Quaker Foods North America, and (3) PepsiCo Beverages North America, which together cover the United States and Canada; (4) Latin America; (5) Europe; (6) Africa, Middle East and South Asia (AMESA); and (7) Asia Pacific, Australia and New Zealand and China Region (APAC). This is because the FY2022 10-K describes its operations by these geographic-based divisions, and it says its products are sold in more than 200 countries and territories.",
+   "evidence": [
+    {
+     "doc_path": "PepsiCo/PEPSICO_2022_10K.md",
+     "start_line": 170,
+     "end_line": 193
+    },
+    {
+     "doc_path": "PepsiCo/PEPSICO_2022_10K.md",
+     "start_line": 166,
+     "end_line": 169
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00735",
+   "question_type": "domain-relevant",
+   "turns": 13,
+   "cost_usd": 0.014411410000000001,
+   "agent_cost_usd": 0.0072257100000000015,
+   "agent_tokens": 162156,
+   "answer": "No. Neither PepsiCo's FY2022 nor FY2021 10-K names a specific ongoing legal battle as materially important. Item 3 in both years describes only generic litigation, claims, and regulatory proceedings, and management states the outcome is not expected to have a material adverse effect on financial condition, results of operations or cash flows. The risk factors and MD&A 'Commitments and Contingencies' sections are similarly generic, and the FY2022 'Regulatory Matters' section describes compliance obligations rather than particular cases.",
+   "evidence": [
+    {
+     "doc_path": "PepsiCo/PEPSICO_2022_10K.md",
+     "start_line": 666,
+     "end_line": 669
+    },
+    {
+     "doc_path": "PepsiCo/PEPSICO_2021_10K.md",
+     "start_line": 665,
+     "end_line": 675
+    },
+    {
+     "doc_path": "PepsiCo/PEPSICO_2022_10K.md",
+     "start_line": 617,
+     "end_line": 620
+    },
+    {
+     "doc_path": "PepsiCo/PEPSICO_2022_10K.md",
+     "start_line": 2511,
+     "end_line": 2514
+    },
+    {
+     "doc_path": "PepsiCo/PEPSICO_2021_10K.md",
+     "start_line": 2392,
+     "end_line": 2395
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01328",
+   "question_type": "domain-relevant",
+   "turns": 4,
+   "cost_usd": 0.009120650000000001,
+   "agent_cost_usd": 0.00213495,
+   "agent_tokens": 43628,
+   "answer": "0. PepsiCo's FY2022 Consolidated Statement of Income has no restructuring costs line. Its operating items are Gain associated with the Juice Transaction (3,321), Impairment of intangible assets (3,166), and SG&A (34,459), and none is labeled as restructuring.",
+   "evidence": [
+    {
+     "doc_path": "PepsiCo/PEPSICO_2022_10K.md",
+     "start_line": 1874,
+     "end_line": 1889
+    }
+   ],
+   "correct": false,
+   "page_hit": false,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_03620",
+   "question_type": "metrics-generated",
+   "turns": 8,
+   "cost_usd": 0.011751540000000001,
+   "agent_cost_usd": 0.00447784,
+   "agent_tokens": 78714,
+   "answer": "FY2022 unadjusted EBITDA less capex = $9,068 million. Unadjusted EBITDA is $14,275M (operating profit $11,512M + D&A $2,763M), less capital spending of $5,207M. Operating profit is the GAAP figure from the income statement, and capex is the gross 'Capital spending' line, not netted for the $251M of PP&E sales.",
+   "evidence": [
+    {
+     "doc_path": "PepsiCo/PEPSICO_2022_10K.md",
+     "start_line": 1882,
+     "end_line": 1882
+    },
+    {
+     "doc_path": "PepsiCo/PEPSICO_2022_10K.md",
+     "start_line": 1946,
+     "end_line": 1946
+    },
+    {
+     "doc_path": "PepsiCo/PEPSICO_2022_10K.md",
+     "start_line": 1969,
+     "end_line": 1969
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_04481",
+   "question_type": "metrics-generated",
+   "turns": 7,
+   "cost_usd": 0.011326860000000001,
+   "agent_cost_usd": 0.00407716,
+   "agent_tokens": 76386,
+   "answer": "FY2022 unadjusted EBITDA margin for PepsiCo is 16.5%. Unadjusted EBITDA = reported operating profit $11,512M + depreciation and amortization $2,763M = $14,275M, divided by net revenue $86,392M = 16.52%. This uses the reported operating profit, which includes the $3,321M Juice Transaction gain and $3,166M impairment, so it is not adjusted for them.",
+   "evidence": [
+    {
+     "doc_path": "PepsiCo/PEPSICO_2022_10K.md",
+     "start_line": 1876,
+     "end_line": 1882
+    },
+    {
+     "doc_path": "PepsiCo/PEPSICO_2022_10K.md",
+     "start_line": 1946,
+     "end_line": 1946
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01482",
+   "question_type": "novel-generated",
+   "turns": 4,
+   "cost_usd": 0.00910496,
+   "agent_cost_usd": 0.00204726,
+   "agent_tokens": 34099,
+   "answer": "Defeated. The shareholder proposal for a congruency report on net-zero emissions policies received 19,718,780 For, 977,228,788 Against, and 23,200,321 Abstain, with 172,969,325 broker non-votes. It failed because the Against votes far exceeded the For votes.",
+   "evidence": [
+    {
+     "doc_path": "PepsiCo/PEPSICO_2023_8K_dated-2023-05-05.md",
+     "start_line": 185,
+     "end_line": 191
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00705",
+   "question_type": "novel-generated",
+   "turns": 4,
+   "cost_usd": 0.00922014,
+   "agent_cost_usd": 0.00224244,
+   "agent_tokens": 34808,
+   "answer": "By $400 million. PepsiCo terminated its $3.8 billion five-year unsecured revolving credit agreement (dated May 27, 2022) and entered into a new $4.2 billion five-year unsecured revolving credit agreement on May 26, 2023, so the facility grew from $3.8B to $4.2B ($4,200,000,000 − $3,800,000,000 = $400,000,000).",
+   "evidence": [
+    {
+     "doc_path": "PepsiCo/PEPSICO_2023_8K_dated-2023-05-30.md",
+     "start_line": 99,
+     "end_line": 101
+    },
+    {
+     "doc_path": "PepsiCo/PEPSICO_2023_8K_dated-2023-05-30.md",
+     "start_line": 103,
+     "end_line": 103
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00882",
+   "question_type": "novel-generated",
+   "turns": 4,
+   "cost_usd": 0.009305069999999999,
+   "agent_cost_usd": 0.0021713699999999997,
+   "agent_tokens": 34201,
+   "answer": "US$8.4 billion in total: PepsiCo entered into two new $4.2 billion unsecured revolving credit agreements on May 26, 2023 (a 364-day facility and a five-year facility), each letting PepsiCo and its borrowing subsidiaries borrow up to $4.2 billion. The combined base commitment is $8.4 billion; each facility can be increased to $4.95 billion with lender agreement, which is not included here.",
+   "evidence": [
+    {
+     "doc_path": "PepsiCo/PEPSICO_2023_8K_dated-2023-05-30.md",
+     "start_line": 97,
+     "end_line": 97
+    },
+    {
+     "doc_path": "PepsiCo/PEPSICO_2023_8K_dated-2023-05-30.md",
+     "start_line": 101,
+     "end_line": 101
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01474",
+   "question_type": "novel-generated",
+   "turns": 5,
+   "cost_usd": 0.00965653,
+   "agent_cost_usd": 0.0025628300000000003,
+   "agent_tokens": 49909,
+   "answer": "PepsiCo raised its FY2023 guidance as of Q1 2023 (reported April 25, 2023) because of a strong start to the year: full-year organic revenue growth was raised to 8% (from 6%) and core constant-currency EPS growth to 9% (from 8%). CEO Ramon Laguarta cited the strong start, with categories and geographies remaining resilient in the quarter; Q1 organic revenue grew 14.3% and core constant-currency EPS rose 18%.",
+   "evidence": [
+    {
+     "doc_path": "PepsiCo/PEPSICO_2023Q1_EARNINGS.md",
+     "start_line": 36,
+     "end_line": 38
+    },
+    {
+     "doc_path": "PepsiCo/PEPSICO_2023Q1_EARNINGS.md",
+     "start_line": 26,
+     "end_line": 32
+    },
+    {
+     "doc_path": "PepsiCo/PEPSICO_2023Q1_EARNINGS.md",
+     "start_line": 400,
+     "end_line": 402
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_01476",
+   "question_type": "novel-generated",
+   "turns": 5,
+   "cost_usd": 0.010100000000000001,
+   "agent_cost_usd": 0.0022663,
+   "agent_tokens": 35286,
+   "answer": "1 percentage point. For FY2023, PepsiCo raised its core constant currency EPS growth guidance to 9% from 8%, which it had set in the Q4 2022 release. The Q1 2023 release states the new guidance and the prior level.",
+   "evidence": [
+    {
+     "doc_path": "PepsiCo/PEPSICO_2023Q1_EARNINGS.md",
+     "start_line": 98,
+     "end_line": 98
+    },
+    {
+     "doc_path": "PepsiCo/PEPSICO_2022Q4_EARNINGS.md",
+     "start_line": 238,
+     "end_line": 238
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00302",
+   "question_type": "novel-generated",
+   "turns": 4,
+   "cost_usd": 0.00893536,
+   "agent_cost_usd": 0.0020056600000000003,
+   "agent_tokens": 34645,
+   "answer": "Yes. Pfizer's net property, plant and equipment rose from $13,745 million at December 31, 2020 to $14,882 million at December 31, 2021, an increase of $1,137 million (about 8.3%). The growth is visible in the 2021 PP&E note, which shows higher gross machinery and equipment and construction in progress, partly offset by higher accumulated depreciation.",
+   "evidence": [
+    {
+     "doc_path": "Pfizer/PFIZER_2021_10K.md",
+     "start_line": 4124,
+     "end_line": 4134
+    },
+    {
+     "doc_path": "Pfizer/PFIZER_2021_10K.md",
+     "start_line": 4142,
+     "end_line": 4148
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00702",
+   "question_type": "novel-generated",
+   "turns": 10,
+   "cost_usd": 0.013944479999999999,
+   "agent_cost_usd": 0.00662278,
+   "agent_tokens": 149695,
+   "answer": "Yes. The main one was the non-recurring pre-tax gain of $8.1 billion ($5.4 billion net of tax) on completing the Consumer Healthcare joint venture with GSK on July 31, 2019. It was reported as a separate line, \"(Gain) on completion of Consumer Healthcare JV transaction\" (-$8,086M), and it drove net income attributable to Pfizer up to $16,273M in 2019 from $11,153M in 2018, even though the gain was partly offset by about $2.7B of related tax expense. This was a one-time divestiture-type event, not ordinary pharma operations.",
+   "evidence": [
+    {
+     "doc_path": "Pfizer/PFIZER_2019_10K.md",
+     "start_line": 6311,
+     "end_line": 6312
+    },
+    {
+     "doc_path": "Pfizer/PFIZER_2019_10K.md",
+     "start_line": 5479,
+     "end_line": 5490
+    },
+    {
+     "doc_path": "Pfizer/PFIZER_2019_10K.md",
+     "start_line": 4144,
+     "end_line": 4147
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": false
+  },
+  {
+   "id": "financebench_id_02416",
+   "question_type": "novel-generated",
+   "turns": 7,
+   "cost_usd": 0.01307546,
+   "agent_cost_usd": 0.00567376,
+   "agent_tokens": 88113,
+   "answer": "Three companies Pfizer acquired, as described in the FY2016 10-K: Hospira, Inc. (acquired September 3, 2015 for $90 per share in cash, about $16.1 billion consideration), Medivation, Inc. (acquired September 28, 2016 for $81.50 per share, about $14.3 billion in cash), and Anacor Pharmaceuticals, Inc. (acquired June 24, 2016 for $99.25 per share, about $4.9 billion in cash plus $698 million of debt assumed). Each is described as now a wholly-owned subsidiary or subsidiary of Pfizer. The question says 'this 10K report' and the library holds several years, so I took the FY2016 filing as the most likely reading.",
+   "evidence": [
+    {
+     "doc_path": "Pfizer/PFIZER_2016_10K.md",
+     "start_line": 5689,
+     "end_line": 5691
+    },
+    {
+     "doc_path": "Pfizer/PFIZER_2016_10K.md",
+     "start_line": 5666,
+     "end_line": 5668
+    },
+    {
+     "doc_path": "Pfizer/PFIZER_2016_10K.md",
+     "start_line": 5685,
+     "end_line": 5687
+    }
+   ],
+   "correct": false,
+   "page_hit": false,
+   "doc_hit": false
+  },
+  {
+   "id": "financebench_id_00283",
+   "question_type": "novel-generated",
+   "turns": 8,
+   "cost_usd": 0.012597689999999998,
+   "agent_cost_usd": 0.005731989999999999,
+   "agent_tokens": 107632,
+   "answer": "Pfizer expects approximately $500 million in costs to fully separate Upjohn, of which $145 million was already incurred in 2019, leaving about $355 million (500 − 145) still to come. The 2019 10-K describes these as separation costs (legal entity separation and anticipated transaction costs) in connection with the Upjohn/Mylan combination.",
+   "evidence": [
+    {
+     "doc_path": "Pfizer/PFIZER_2019_10K.md",
+     "start_line": 1236,
+     "end_line": 1236
+    }
+   ],
+   "correct": false,
+   "page_hit": false,
+   "doc_hit": false
+  },
+  {
+   "id": "financebench_id_00724",
+   "question_type": "novel-generated",
+   "turns": 8,
+   "cost_usd": 0.01627543,
+   "agent_cost_usd": 0.00908573,
+   "agent_tokens": 145637,
+   "answer": "Developed Rest of World had the biggest percentage drop in Q2 2023 vs Q2 2022: revenue fell from $5,034M to $1,305M, down 74% (about 74.1% unrounded; total change −74%, operational −72%). The other regions fell less: Developed Europe −56% ($5,480M to $2,415M) and Emerging Markets −53% ($6,006M to $2,828M). The justification is the Q2 2023 international revenue table, which reports each region's Q2 2023 and Q2 2022 revenue and percentage change.",
+   "evidence": [
+    {
+     "doc_path": "Pfizer/PFIZER_2023Q2_EARNINGS.md",
+     "start_line": 767,
+     "end_line": 774
+    },
+    {
+     "doc_path": "Pfizer/Pfizer_2023Q2_10Q.md",
+     "start_line": 1964,
+     "end_line": 1964
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_02419",
+   "question_type": "novel-generated",
+   "turns": 6,
+   "cost_usd": 0.018708210000000003,
+   "agent_cost_usd": 0.00455731,
+   "agent_tokens": 58652,
+   "answer": "No. As of the Q2 2023 10-Q (quarter ended July 2, 2023), Pfizer has no announced spin-off of a large business segment. The only separation referenced is the 2020 Upjohn spin-off/Viatris combination, which the filing describes as already completed, with only residual post-close amounts left. The one divestiture disclosed is a proposed sale and license of Pfizer's early-stage rare disease gene therapy portfolio to Alexion for up to $1 billion, which is a small portfolio sale rather than a segment spin-off. Biopharma is the only reportable segment, and the 10-Q mentions a Business Innovation operating segment but does not mark it for separation.",
+   "evidence": [
+    {
+     "doc_path": "Pfizer/Pfizer_2023Q2_10Q.md",
+     "start_line": 1840,
+     "end_line": 1840
+    },
+    {
+     "doc_path": "Pfizer/Pfizer_2023Q2_10Q.md",
+     "start_line": 593,
+     "end_line": 593
+    },
+    {
+     "doc_path": "Pfizer/Pfizer_2023Q2_10Q.md",
+     "start_line": 1830,
+     "end_line": 1830
+    },
+    {
+     "doc_path": "Pfizer/Pfizer_2023Q2_10Q.md",
+     "start_line": 1646,
+     "end_line": 1648
+    }
+   ],
+   "correct": false,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00746",
+   "question_type": "domain-relevant",
+   "turns": 5,
+   "cost_usd": 0.00991682,
+   "agent_cost_usd": 0.0029751200000000004,
+   "agent_tokens": 50988,
+   "answer": "None. Ulta Beauty's FY2023 10-K cover page lists only one security under Section 12(b): common stock, par value $0.01 per share (ticker ULTA) on The NASDAQ Global Select Market. No debt securities are registered, and the 12(g) line reads 'None'. A follow-up search of the Ulta filings found no notes or debentures registered on an exchange.",
+   "evidence": [
+    {
+     "doc_path": "Ulta_Beauty/ULTABEAUTY_2023_10K.md",
+     "start_line": 60,
+     "end_line": 68
+    },
+    {
+     "doc_path": "Ulta_Beauty/ULTABEAUTY_2023_10K.md",
+     "start_line": 1986,
+     "end_line": 1987
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00521",
+   "question_type": "domain-relevant",
+   "turns": 9,
+   "cost_usd": 0.011562800000000002,
+   "agent_cost_usd": 0.0043131,
+   "agent_tokens": 75704,
+   "answer": "Ulta Beauty made no acquisitions in FY2023 or FY2022. Acquisitions were nil in both years (cash flow line \"Acquisitions, net of cash acquired\" is \"—\" for fiscal 2023 and 2022, and the goodwill roll-forward shows $0 acquisitions for fiscal 2022 and 2021, with goodwill flat at $10,870K). The only acquisition-related cash outflow in the filing was $1,220K in fiscal 2020 (year ended January 30, 2021). Based on the library, the answer is: none.",
+   "evidence": [
+    {
+     "doc_path": "Ulta_Beauty/ULTABEAUTY_2023_10K.md",
+     "start_line": 1917,
+     "end_line": 1917
+    },
+    {
+     "doc_path": "Ulta_Beauty/ULTABEAUTY_2023_10K.md",
+     "start_line": 2367,
+     "end_line": 2369
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00601",
+   "question_type": "novel-generated",
+   "turns": 4,
+   "cost_usd": 0.0099192,
+   "agent_cost_usd": 0.0027095,
+   "agent_tokens": 48128,
+   "answer": "Amcor's SG&A fell to 8.5% of net sales in FY2023 from 8.8% in FY2022 (about 0.3 points). The company attributed the decrease, which was $38 million (from $1,284M to $1,246M), primarily to exchange rate movements. The question did not name a company; I took Amcor as the match because it is the only filing I found that states this comparison for FY2023.",
+   "evidence": [
+    {
+     "doc_path": "Amcor/AMCOR_2023_10K.md",
+     "start_line": 985,
+     "end_line": 992
+    }
+   ],
+   "correct": false,
+   "page_hit": false,
+   "doc_hit": false
+  },
+  {
+   "id": "financebench_id_00603",
+   "question_type": "novel-generated",
+   "turns": 7,
+   "cost_usd": 0.01113675,
+   "agent_cost_usd": 0.00378705,
+   "agent_tokens": 68993,
+   "answer": "Merchandise inventories, net rose $104.2 million (7.0%) to $1.6 billion at January 28, 2023 (the year Ulta calls fiscal 2022; the library's \"2023\" 10-K). The increase was driven by $54M from 47 new stores opened since January 29, 2022, $25M from new key brand launches, and $25M from inventory cost increases. Note that the library has no filing for the year ending January 2024, so this is the closest match to \"FY2023\" in the documents.",
+   "evidence": [
+    {
+     "doc_path": "Ulta_Beauty/ULTABEAUTY_2023_10K.md",
+     "start_line": 1422,
+     "end_line": 1428
+    },
+    {
+     "doc_path": "Ulta_Beauty/ULTABEAUTY_2023_10K.md",
+     "start_line": 1365,
+     "end_line": 1369
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": false
+  },
+  {
+   "id": "financebench_id_00605",
+   "question_type": "novel-generated",
+   "turns": 10,
+   "cost_usd": 0.01235251,
+   "agent_cost_usd": 0.00513481,
+   "agent_tokens": 111195,
+   "answer": "About 36.5% (36.5% = $328.1M Q4 / $900.0M full-year; 36.46% unrounded). Q4 fiscal 2022 (the 13 weeks ended Jan 28, 2023) accounted for $328.1M of the $900.0M total stock repurchase cost, and the library's '2023' 10-K covers that fiscal year, so this is the closest match to the question's 'FY 2023'.",
+   "evidence": [
+    {
+     "doc_path": "Ulta_Beauty/ULTABEAUTY_2023Q4_EARNINGS.md",
+     "start_line": 83,
+     "end_line": 85
+    },
+    {
+     "doc_path": "Ulta_Beauty/ULTABEAUTY_2023_10K.md",
+     "start_line": 1503,
+     "end_line": 1506
+    },
+    {
+     "doc_path": "Ulta_Beauty/ULTABEAUTY_2023_10K.md",
+     "start_line": 1017,
+     "end_line": 1022
+    },
+    {
+     "doc_path": "Ulta_Beauty/ULTABEAUTY_2023_10K.md",
+     "start_line": 2839,
+     "end_line": 2843
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00606",
+   "question_type": "novel-generated",
+   "turns": 9,
+   "cost_usd": 0.01334182,
+   "agent_cost_usd": 0.00600012,
+   "agent_tokens": 116935,
+   "answer": "Cannot be determined from the library. Ulta does not report wages expense separately; its SG&A includes payroll, bonus and benefits, and the library has no fiscal 2023 full-year filing (year ended Feb 3, 2024). The only full-year document, the 10-K covering fiscal 2022, shows SG&A falling 40 bps to 23.5% of net sales, with store payroll and benefits deleveraging 20 bps, which is not a fiscal 2023 wages figure.",
+   "evidence": [
+    {
+     "doc_path": "Ulta_Beauty/ULTABEAUTY_2023_10K.md",
+     "start_line": 1269,
+     "end_line": 1279
+    },
+    {
+     "doc_path": "Ulta_Beauty/ULTABEAUTY_2023_10K.md",
+     "start_line": 2191,
+     "end_line": 2202
+    }
+   ],
+   "correct": false,
+   "page_hit": false,
+   "doc_hit": false
+  },
+  {
+   "id": "financebench_id_00859",
+   "question_type": "novel-generated",
+   "turns": 4,
+   "cost_usd": 0.01625218,
+   "agent_cost_usd": 0.00241728,
+   "agent_tokens": 33816,
+   "answer": "Cross currency swaps had the highest notional value at $32,502 million at December 31, 2021 (vs. interest rate swaps $19,779M, forward starting interest rate swaps $1,000M, and foreign exchange forwards $932M), per Verizon's 2021 10-K derivative notional table.",
+   "evidence": [
+    {
+     "doc_path": "Verizon/VERIZON_2021_10K.md",
+     "start_line": 3774,
+     "end_line": 3779
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_02024",
+   "question_type": "novel-generated",
+   "turns": 5,
+   "cost_usd": 0.00901714,
+   "agent_cost_usd": 0.00207944,
+   "agent_tokens": 51674,
+   "answer": "Verizon expected to pay retirees $1,097 million in pension benefits and $862 million in health care and life benefits in 2024, or $1,959 million combined. This comes from the FY2021 10-K's 'Estimated Future Benefit Payments' table, which lists the 2024 row for both benefit types.",
+   "evidence": [
+    {
+     "doc_path": "Verizon/VERIZON_2021_10K.md",
+     "start_line": 4281,
+     "end_line": 4292
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00216",
+   "question_type": "domain-relevant",
+   "turns": 6,
+   "cost_usd": 0.011241540000000001,
+   "agent_cost_usd": 0.00367984,
+   "agent_tokens": 70281,
+   "answer": "No, not on the quick ratio alone. Verizon's FY2022 quick ratio is about 0.54 (cash $2,605M + net receivables $24,506M = $27,111M, divided by total current liabilities of $50,171M), which is below the 1.0 benchmark. This is a limited measure for a telecom with large recurring cash flows and negative working capital, so the 10-K's stated sources of funds (operating cash flow, credit facilities, commercial paper) are the better indicator. The 10-K says those sources are sufficient for the next 12 months and beyond. Using gross receivables ($25,332M) the ratio is about 0.56.",
+   "evidence": [
+    {
+     "doc_path": "Verizon/VERIZON_2022_10K.md",
+     "start_line": 2233,
+     "end_line": 2259
+    },
+    {
+     "doc_path": "Verizon/VERIZON_2022_10K.md",
+     "start_line": 1584,
+     "end_line": 1586
+    },
+    {
+     "doc_path": "Verizon/VERIZON_2022_10K.md",
+     "start_line": 1595,
+     "end_line": 1595
+    },
+    {
+     "doc_path": "Verizon/VERIZON_2022_10K.md",
+     "start_line": 3284,
+     "end_line": 3286
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00215",
+   "question_type": "domain-relevant",
+   "turns": 5,
+   "cost_usd": 0.016731410000000002,
+   "agent_cost_usd": 0.007233709999999999,
+   "agent_tokens": 90179,
+   "answer": "Yes. In FY2022 Verizon spent $23,087M ($23.1B) on capital expenditures, including capitalized software, against consolidated operating revenues of $136,835M, which is about 16.9% of revenue (23,087 / 136,835). Capex also absorbed about 58% of operating cash flow ($23,087M / $39,539M). That capital absorption is high for a company whose revenue is mostly network services, so it is capital intensive; the 16.9% and 58% figures are my calculations from the reported numbers, and the 'capital intensive' label is my judgment since the filing gives no threshold.",
+   "evidence": [
+    {
+     "doc_path": "Verizon/VERIZON_2022_10K.md",
+     "start_line": 773,
+     "end_line": 773
+    },
+    {
+     "doc_path": "Verizon/VERIZON_2022_10K.md",
+     "start_line": 1644,
+     "end_line": 1644
+    },
+    {
+     "doc_path": "Verizon/VERIZON_2022_10K.md",
+     "start_line": 843,
+     "end_line": 843
+    },
+    {
+     "doc_path": "Verizon/VERIZON_2022_10K.md",
+     "start_line": 1634,
+     "end_line": 1637
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_00566",
+   "question_type": "domain-relevant",
+   "turns": 5,
+   "cost_usd": 0.01024819,
+   "agent_cost_usd": 0.0030384900000000005,
+   "agent_tokens": 52713,
+   "answer": "No. Verizon's total debt on the balance sheet fell slightly, from $150,868M at December 31, 2021 to $150,639M at December 31, 2022, a decrease of $229M (about 0.2%). Debt maturing within one year rose from $7,443M to $9,963M, but long-term debt fell from $143,425M to $140,676M, which more than offset it. Total debt is the sum of the two lines: $9,963M + $140,676M = $150,639M for 2022, and $7,443M + $143,425M = $150,868M for 2021.",
+   "evidence": [
+    {
+     "doc_path": "Verizon/VERIZON_2022_10K.md",
+     "start_line": 2255,
+     "end_line": 2260
+    },
+    {
+     "doc_path": "Verizon/VERIZON_2022_10K.md",
+     "start_line": 2231,
+     "end_line": 2233
+    }
+   ],
+   "correct": true,
+   "page_hit": false,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_06247",
+   "question_type": "metrics-generated",
+   "turns": 7,
+   "cost_usd": 0.01137819,
+   "agent_cost_usd": 0.00389249,
+   "agent_tokens": 74717,
+   "answer": "FY2018 DPO for Walmart is 42.69 days. Average accounts payable was (46,092 + 41,433) / 2 = 43,762.5. The denominator is FY2018 cost of sales of 373,396 plus the inventory increase of 737 (43,783 − 43,046), totaling 374,133. So DPO = 365 × 43,762.5 / 374,133 = 42.69. The balance sheet and income statement inputs are from the FY2018 10-K (fiscal year ended January 31, 2018).",
+   "evidence": [
+    {
+     "doc_path": "Walmart/WALMART_2018_10K.md",
+     "start_line": 2183,
+     "end_line": 2202
+    },
+    {
+     "doc_path": "Walmart/WALMART_2018_10K.md",
+     "start_line": 2111,
+     "end_line": 2111
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_04784",
+   "question_type": "metrics-generated",
+   "turns": 4,
+   "cost_usd": 0.00933671,
+   "agent_cost_usd": 0.00226701,
+   "agent_tokens": 35594,
+   "answer": "Walmart's operating margin rose about 0.2 percentage points, from 4.1% in FY2018 (20,437 / 500,343 total revenues = 4.08%) to 4.3% in FY2019 (21,957 / 514,405 = 4.27%). Operating income and total revenues are both taken from the FY2019 10-K Consolidated Statements of Income, with total revenues as the denominator.",
+   "evidence": [
+    {
+     "doc_path": "Walmart/WALMART_2019_10K.md",
+     "start_line": 1896,
+     "end_line": 1904
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  },
+  {
+   "id": "financebench_id_06741",
+   "question_type": "metrics-generated",
+   "turns": 6,
+   "cost_usd": 0.01190423,
+   "agent_cost_usd": 0.00430653,
+   "agent_tokens": 76109,
+   "answer": "FY2018–FY2020 3-year average unadjusted EBITDA margin for Walmart = 6.2%. Yearly margins: FY2018 6.2% (20,437 + 10,529 = 30,966 / 500,343 total revenues), FY2019 6.3% (21,957 + 10,678 = 32,635 / 514,405), FY2020 6.0% (20,568 + 10,987 = 31,555 / 523,964). Unadjusted EBITDA is operating income plus cash-flow depreciation and amortization, divided by total revenues; the three margins average about 6.19%.",
+   "evidence": [
+    {
+     "doc_path": "Walmart/WALMART_2020_10K.md",
+     "start_line": 1829,
+     "end_line": 1839
+    },
+    {
+     "doc_path": "Walmart/WALMART_2020_10K.md",
+     "start_line": 2010,
+     "end_line": 2014
+    }
+   ],
+   "correct": true,
+   "page_hit": true,
+   "doc_hit": true
+  }
+ ]
+}

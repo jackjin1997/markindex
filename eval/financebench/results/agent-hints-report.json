@@ -1,0 +1,141 @@
+{
+ "part_a": {
+  "none": {
+   "n": 150,
+   "errors": 0,
+   "correct": 128,
+   "page_hit": 111,
+   "cost_usd": 1.72
+  },
+  "stage1": {
+   "n": 150,
+   "errors": 0,
+   "correct": 131,
+   "page_hit": 115,
+   "cost_usd": 1.87
+  },
+  "joint": {
+   "n": 150,
+   "errors": 0,
+   "correct": 131,
+   "page_hit": 123,
+   "cost_usd": 1.8
+  }
+ },
+ "pairs": {
+  "joint_vs_none": {
+   "n": 150,
+   "tokens": {
+    "joint": 70163.7867,
+    "none": 70344.18,
+    "change_pct": -0.26,
+    "p": 0.9598
+   },
+   "turns": {
+    "joint": 5.7333,
+    "none": 6.2133,
+    "change_pct": -7.73,
+    "p": 0.014
+   },
+   "agent_cost": {
+    "joint": 0.0045,
+    "none": 0.0039,
+    "change_pct": 16.67,
+    "p": 0.0001
+   },
+   "correct": {
+    "onlyA": 5,
+    "onlyB": 2,
+    "p": 0.453125
+   }
+  },
+  "joint_vs_stage1": {
+   "n": 150,
+   "tokens": {
+    "joint": 70163.7867,
+    "stage1": 74603.5467,
+    "change_pct": -5.95,
+    "p": 0.2183
+   },
+   "turns": {
+    "joint": 5.7333,
+    "stage1": 5.62,
+    "change_pct": 2.02,
+    "p": 0.4699
+   },
+   "agent_cost": {
+    "joint": 0.0045,
+    "stage1": 0.005,
+    "change_pct": -8.66,
+    "p": 0.0236
+   },
+   "correct": {
+    "onlyA": 2,
+    "onlyB": 2,
+    "p": 1
+   }
+  },
+  "stage1_vs_none": {
+   "n": 150,
+   "tokens": {
+    "stage1": 74603.5467,
+    "none": 70344.18,
+    "change_pct": 6.06,
+    "p": 0.1775
+   },
+   "turns": {
+    "stage1": 5.62,
+    "none": 6.2133,
+    "change_pct": -9.55,
+    "p": 0.001
+   },
+   "agent_cost": {
+    "stage1": 0.005,
+    "none": 0.0039,
+    "change_pct": 27.73,
+    "p": 0
+   },
+   "correct": {
+    "onlyA": 4,
+    "onlyB": 1,
+    "p": 0.375
+   }
+  }
+ },
+ "part_b": {
+  "tokens": {
+   "questions": 32,
+   "better_order": 67142.1354,
+   "other_order": 68411.1563,
+   "change_pct": -1.85,
+   "p": 0.7649
+  },
+  "turns": {
+   "questions": 32,
+   "better_order": 5.1875,
+   "other_order": 4.9896,
+   "change_pct": 3.97,
+   "p": 0.333
+  },
+  "correct": {
+   "questions": 32,
+   "better_order": 0.9375,
+   "other_order": 0.9479,
+   "change_pct": -1.1,
+   "p": 1
+  },
+  "page_hit": {
+   "questions": 32,
+   "better_order": 0.9271,
+   "other_order": 0.8438,
+   "change_pct": 9.88,
+   "p": 0.0938
+  }
+ },
+ "verdict": {
+  "ORDER": false,
+  "VALUE": false,
+  "SAFE": true
+ },
+ "worth_a_prototype": false
+}
