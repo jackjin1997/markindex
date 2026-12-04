@@ -7,6 +7,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `markindex mcp <root> --memory` (or `--db :memory:`) indexes the library into an in-memory SQLite database at
+  startup and serves from it: no directory, lock or index file is created under `<root>`, the index lives only as
+  long as the server process, and every start rebuilds it. `openLibrary({ dbFile: ':memory:' })` opens the same
+  database, and `Library.index()` reuses that store instead of opening a writer; `openStore(':memory:')` is always
+  writable, since a read-only in-memory database would be empty.
+- `resolveDbFile(root, dbFile)` resolves `--db` for every command and passes `:memory:` through instead of turning
+  it into a path.
+
 ### Changed
 
 - README (English and Chinese) shows the FinanceBench comparison near the top, including the result that an agent
