@@ -17,6 +17,21 @@ cited back as `[doc_path, L<start>-<end>]`.
 
 中文说明：[README.zh-CN.md](README.zh-CN.md)
 
+## Contents
+
+- [Results](#results)
+- [Why MarkIndex](#why-markindex)
+- [Install](#install)
+- [CLI](#cli)
+- [Library usage](#library-usage)
+- [MCP setup](#mcp-setup)
+- [Tools](#tools)
+- [Security and trust](#security-and-trust)
+- [Design notes](#design-notes)
+- [Evaluation](#evaluation)
+- [Development](#development)
+- [License](#license)
+
 ## Results
 
 FinanceBench, 150 questions about SEC filings, all 367 filings in one library, the same judge for every row
@@ -31,9 +46,10 @@ FinanceBench, 150 questions about SEC filings, all 367 filings in one library, t
 
 - **An agent over a keyword index beats dense retrieval** by 20.7 points at 40% of the cost, and a small model
   does it for about one cent per question.
-- **The section tree is not what wins.** An agent over flat chunks scores the same, so the gain comes from
-  letting the model search, read and search again. We report that instead of hiding it; on QASPER, where one
-  retrieval already finds the evidence, the three setups do not differ at all.
+- **The section tree is not what wins.** An agent over flat chunks scores the same, and MarkIndex without its
+  navigation tools also scores 88.0%; the gain comes from letting the model search, read and search again. We report
+  that instead of hiding it; on [QASPER](eval/qasper/README.md), where one retrieval already finds the evidence, the
+  three setups do not differ at all (89-93%).
 - **Dense search inside the loop does not win either.** The same flat-chunk agent with a dense retriever behind
   its search tool scores 96.7%, against 95.3% with BM25 and 94.0% for MarkIndex on the same day (no pair differs).
   With GPT-5.6-terra in the Codex CLI the flat agent and MarkIndex score 88.0% and 86.7%, again no difference.
@@ -44,7 +60,19 @@ FinanceBench, 150 questions about SEC filings, all 367 filings in one library, t
 - **The index costs nothing to build**: a few minutes on a laptop CPU for these 367 filings (1.8 million lines),
   with no model call and no embedding step.
 
-## Why
+**Agent mode on the development corpus (n = 30, Claude Code sonnet restricted to the five MarkIndex MCP tools):**
+the gold passage was found for **30/30** questions (93.3% at rank 1), citing 15 lines on average with 88.6% of
+cited lines inside the gold range — vs 73.3% hit and 209 lines (12.8% precision) for BM25 top-5 on the same
+questions, at ~3 agent turns per question
+([details and caveats](eval/README.md#7-results-agent-mode-via-claude-code)).
+
+**FinanceBench (public benchmark):** on its 150 open-source questions about SEC filings, with all 367 filings of the
+benchmark in one library and the same agent setup, **92.0%** of the answers were correct after adjudication (88.7% by
+a three-judge majority). For reference, the FinanceBench paper reports 19% for GPT-4-Turbo with one shared vector
+store, and Mafin2.5 (PageIndex) reports 98.7%. The comparison is not controlled for the model or the grading
+([method, judges and caveats](eval/financebench/README.md)).
+
+## Why MarkIndex
 
 - **Reads documents the way their authors organized them.** Long professional documents (filings, guidelines,
   laws, manuals) already have an outline. Sections, not arbitrary chunks, are the unit an agent browses and
@@ -84,7 +112,7 @@ sections below the token budget are merged with their neighbours, so a file of a
 `tree` has no outline to show for it. To ask questions over the same folder, connect an agent as described under
 [MCP setup](#mcp-setup); that step needs an MCP-capable agent and its model.
 
-From source:
+### From source
 
 ```bash
 git clone https://github.com/jackjin1997/markindex.git && cd markindex
@@ -92,7 +120,9 @@ npm install && npm run build
 node dist/cli.js --help          # or `npm link` to get a `markindex` command
 ```
 
-Optional, only for LLM features (summaries, `retrieve()`, agent-mode evaluation): install the
+### Optional: LLM features
+
+Only for LLM features (summaries, `retrieve()`, agent-mode evaluation): install the
 [AI SDK provider](https://ai-sdk.dev/providers) you want, e.g. `npm install @ai-sdk/anthropic`, and set its API key
 (`ANTHROPIC_API_KEY`, …). With `npx` and no local install, put the provider in the same temporary environment:
 
@@ -122,6 +152,7 @@ markindex search ./docs "ISO-27001 audit" --folder policies --limit 5 --json
 # Serve the library to agents over MCP (stdio, read-only)
 markindex mcp ./docs
 markindex mcp ./docs --reindex-on-start
+markindex mcp ./docs --memory
 
 # Measure retrieval quality on your own documents (see "Evaluation")
 markindex eval ./docs --questions questions.jsonl --mode bm25 --out report.json
@@ -129,7 +160,9 @@ markindex eval ./docs --questions questions.jsonl --mode agent --model anthropic
 markindex eval ./docs --questions questions.jsonl --mode agent --model anthropic:claude-sonnet-5-5 --rpm 50 --tpm 40000
 ```
 
-**Rate limits.** Calls are always bounded by concurrency (`--concurrency` for eval; 8 for summaries) and the AI SDK's
+### Rate limits
+
+Calls are always bounded by concurrency (`--concurrency` for eval; 8 for summaries) and the AI SDK's
 retries, which already honor `retry-after` / `retry-after-ms` on 429 / 5xx responses (up to 60 s). To stay under a
 provider quota, add a client-side limit: `--summary-rpm` / `--summary-tpm` on `index`, `--rpm` / `--tpm` on `eval`
 (agent mode). `rpm` caps requests and `tpm` caps *estimated input* tokens in any sliding 60 s window; both are
@@ -140,7 +173,11 @@ headroom below the real quota; output tokens and tool definitions are not counte
 `summarizeDocument` / `indexLibrary({ summary })` or `retrieve()`; reuse the same object to share one budget.
 
 `--summary-model` / `--model` take `<provider>:<model>`; MarkIndex imports `@ai-sdk/<provider>` dynamically, so
-only the provider you use needs to be installed. Every command accepts `--db <file>` to use a different index file.
+only the provider you use needs to be installed.
+
+### Index files and ignores
+
+Every command accepts `--db <file>` to use a different index file.
 Put the index on a local disk: the writer lock uses hard links and SQLite runs in WAL mode, neither of which works
 reliably on exFAT, SMB / NFS shares or other network volumes. If the documents live there, keep them in place and
 point `--db` at a local path (e.g. `--db ~/.cache/markindex/docs.db`).
@@ -151,21 +188,24 @@ are `.md` and `.markdown` (not `.mdx`). Ignored are: paths matched by the librar
 level under the root; global git excludes and `.git/info/exclude` are not read), by an optional `.markindexignore`
 file at the root (same syntax, for rules you don't want in `.gitignore`) and by `--ignore <pattern>` options
 (gitignore syntax, relative to the root, repeatable; `ignore: string[]` in the library API; also accepted by
-`mcp --reindex-on-start`; a leading `./` is dropped, a leading `/` anchors at the root as in gitignore, and
-absolute filesystem paths or `../` are rejected). The sources only add exclusions: a `!` rule in `.markindexignore`
-or `--ignore` cannot re-include a path that a `.gitignore` excludes. A document that becomes ignored is removed
-from the index on the next run.
+`mcp --reindex-on-start` and `mcp --memory`; a leading `./` is dropped, a leading `/` anchors at the root as in
+gitignore, and absolute filesystem paths or `../` are rejected). The sources only add exclusions: a `!` rule in
+`.markindexignore` or `--ignore` cannot re-include a path that a `.gitignore` excludes. A document that becomes
+ignored is removed from the index on the next run.
 Dot-directories such as `.git` and `.markindex` are skipped and symlinks are not followed. One writer at a time (a
 second `index` fails fast); readers such as the MCP server are never blocked. When the index was built by an older MarkIndex version or with different
 tree parameters, the next `index` run rebuilds every document (`full rebuild: …` in the output, `rebuilt` in the
 report); cached summaries are reused.
 
-**Page breaks from PDF / HTML converters.** Converters often emit a bare `---` line right after a page's last
+### Page breaks from PDF / HTML converters
+
+Converters often emit a bare `---` line right after a page's last
 paragraph. CommonMark reads that as a setext heading, so the whole paragraph becomes a level-2 heading. `index`
 warns when it sees setext h2 headings whose text spans several lines or exceeds 120 characters (`warning <path>: …`
 on stdout, `warnings` in the JSON report). For such libraries pass `--no-setext` (also on
-`mcp --reindex-on-start`; `setext: false` in the library API): `---` then is a thematic break and `===` plain text.
-The setting is stored in the index: later runs without the flag (`index`, `mcp --reindex-on-start`,
+`mcp --reindex-on-start` and `mcp --memory`; `setext: false` in the library API): `---` then is a thematic break and
+`===` plain text.
+The setting is stored in the index: later runs without the flag (`index`, `mcp --reindex-on-start`, `mcp --memory`,
 `Library.index()`) keep it; pass `--setext` (`setext: true`) to turn it back on. Changing it rebuilds the index.
 
 ## Library usage
@@ -224,9 +264,11 @@ Lower-level building blocks are exported too: `parseMarkdown`, `buildTree`, `opt
 
 ## MCP setup
 
-Build the index first (`npx markindex index /path/to/docs`), then register the server. MarkIndex is also listed in the
-[official MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.jackjin1997/markindex`, so registry-aware
-clients can install it from there (they start it as `npx markindex mcp <docs_dir> --reindex-on-start`).
+Build the index first (`npx markindex index /path/to/docs`), then register the server. To write nothing to disk, start
+the server with `--memory` instead: it indexes into RAM at startup and rebuilds on every start. MarkIndex is also
+listed in the [official MCP Registry](https://registry.modelcontextprotocol.io) as
+`io.github.jackjin1997/markindex`, so registry-aware clients can install it from there (they start it as
+`npx markindex mcp <docs_dir> --reindex-on-start`).
 
 **Claude Code**
 
@@ -264,8 +306,10 @@ takes about 3 seconds on a laptop, and a start with nothing changed takes under 
 
 MarkIndex never writes to your notes. The only file it creates is the index, `<vault>/.markindex/index.db` by
 default; pass `--db <file>` to both commands to keep it outside the vault, or add `.markindex/` to `.gitignore` if
-the vault is a git repository. To keep a folder away from the agent (a journal, say), list it in a
-`.markindexignore` file at the vault root, in gitignore syntax.
+the vault is a git repository. To write nothing at all, serve from memory: `npx markindex mcp ~/vault --memory`
+builds the index in RAM at startup and keeps it only for the life of the server, so every start reindexes. The
+in-memory store takes no lock and creates no files. To keep a folder away from the agent (a journal, say), list it
+in a `.markindexignore` file at the vault root, in gitignore syntax.
 
 What happens to Obsidian's own syntax:
 
@@ -370,25 +414,8 @@ cost, steps and evidence size / precision overall and per language, for the BM25
 (`--max-evidence-lines <n>` additionally requires hits to be at most `n` lines long). The question-file format,
 the hit rule, the development corpus (329 public documents, ~38 M tokens, English filings and guidelines plus
 Chinese laws and encyclopedia articles), baseline results and scale benchmarks are in
-[eval/README.md](eval/README.md).
-
-**Headline (n = 30, Claude Code sonnet restricted to the five MarkIndex MCP tools):** the gold passage was found for
-**30/30** questions (93.3% at rank 1), citing 15 lines on average with 88.6% of cited lines inside the gold range — vs
-73.3% hit and 209 lines (12.8% precision) for BM25 top-5 on the same questions, at ~3 agent turns per question
-([details and caveats](eval/README.md#7-results-agent-mode-via-claude-code)).
-
-**FinanceBench (public benchmark):** on its 150 open-source questions about SEC filings, with all 367 filings of the
-benchmark in one library and the same agent setup, **92.0%** of the answers were correct after adjudication (88.7% by
-a three-judge majority). For reference, the FinanceBench paper reports 19% for GPT-4-Turbo with one shared vector
-store, and Mafin2.5 (PageIndex) reports 98.7%. The comparison is not controlled for the model or the grading
-([method, judges and caveats](eval/financebench/README.md)).
-
-**Controlled baselines (same model, same judge):** on the same questions the MarkIndex agent scores 88.0% with one
-judge, against 67.3% for the same model reading the top-20 pages of a dense retriever in one prompt, at 40% of the
-cost. The gain comes from the agent loop over a cheap keyword index, not from the tree: an agent over flat BM25
-chunks scores 89.3%, and MarkIndex without its navigation tools scores the same 88.0%. On
-[QASPER](eval/qasper/README.md), where single-shot retrieval already finds the evidence, all setups perform alike
-(89-93%). [Tables and tests](eval/financebench/README.md#controlled-baselines-same-model-same-judge).
+[eval/README.md](eval/README.md). The results themselves are summarized under [Results](#results), with the method,
+tables and caveats in the linked benchmark documents.
 
 ## Development
 

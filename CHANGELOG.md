@@ -19,6 +19,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- README (English and Chinese) is reorganized like a standard project README: a table of contents, install and CLI
+  subsections, one consolidated results section, and a Development section in the Chinese README. The duplicated
+  evaluation paragraphs now point at that section instead of repeating its numbers.
 - README (English and Chinese) shows the FinanceBench comparison near the top, including the result that an agent
   over flat chunks does as well as one over the section tree.
 - README (English and Chinese) has a section on using MarkIndex on an Obsidian vault: the two commands, where the

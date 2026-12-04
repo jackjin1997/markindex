@@ -15,6 +15,21 @@ MarkIndex 把每篇 Markdown 按其自身章节解析成树，把树、原文行
 
 English: [README.md](README.md)
 
+## 目录
+
+- [评测结果](#评测结果)
+- [为什么](#为什么)
+- [安装](#安装)
+- [CLI](#cli)
+- [库用法](#库用法)
+- [接入 MCP](#接入-mcp)
+- [工具](#工具)
+- [安全与信任](#安全与信任)
+- [设计要点](#设计要点)
+- [评测](#评测)
+- [开发](#开发)
+- [许可](#许可)
+
 ## 评测结果
 
 FinanceBench，150 道关于美国上市公司年报的问题，367 份文件全部放在一个库里，每一行都用同一个评委（[方法、表格与配对检验](eval/financebench/README.md#controlled-baselines-same-model-same-judge)）：
@@ -27,10 +42,14 @@ FinanceBench，150 道关于美国上市公司年报的问题，367 份文件全
 | Agent 在平铺切块上用 BM25（Sonnet 5.5） | 89.3% | $7.07 |
 
 - **Agent 加关键词索引胜过向量检索**：高 20.7 个百分点，花费是后者的 40%；小模型每题约一美分。
-- **起作用的不是章节树**：Agent 在平铺切块上的成绩相同，提升来自让模型自己搜、读、再搜。这个结果我们照实写出来；在 QASPER 上，一次检索就能找到证据，三种方案没有差别。
+- **起作用的不是章节树**：Agent 在平铺切块上的成绩相同，MarkIndex 去掉导航工具后同样是 88.0%，提升来自让模型自己搜、读、再搜。这个结果我们照实写出来；在 [QASPER](eval/qasper/README.md) 上，一次检索就能找到证据，三种方案没有差别（89%–93%）。
 - **循环里换成向量检索也不会更好**：同一个平铺切块 agent，把搜索工具换成向量检索，得 96.7%；同一天 BM25 是 95.3%，MarkIndex 是 94.0%，两两都没有显著差别。换成 GPT-5.6-terra（Codex CLI），平铺切块和 MarkIndex 分别是 88.0% 和 86.7%，同样没有差别。
 - **agent 只在同一天内比较**：上表是 2026-11-12 的结果。2026-11-30 原样重跑（其间 agent 运行环境升级了两次），Sonnet 的 agent 各多答对 9 题（94% 到 97%），而单次检索基线仍是 67%。Sonnet 同一天的几次运行最多相差 2 题，Haiku 最多相差 8 题。
 - **建索引几乎没有成本**：这 367 份文件（180 万行）在笔记本 CPU 上几分钟建完，不调模型，也没有 embedding 步骤。
+
+**开发语料上的 agent 模式（n = 30，Claude Code sonnet，只开放 MarkIndex 的 5 个 MCP 工具）**：30/30 题都找到了标准答案段落（首位命中 93.3%），平均引用 15 行，其中 88.6% 落在标准答案区间内；同一批问题上 BM25 top-5 命中 73.3%、平均 209 行（精度 12.8%）。Agent 平均每题约 3 轮（[详情与局限](eval/README.md#7-results-agent-mode-via-claude-code)）。
+
+**FinanceBench（公开基准）**：在它的 150 道 SEC 财报公开题上，把基准仓库里全部 367 份财报放进同一个库、用同样的 agent 设置，复核后 **92.0%** 的答案正确（三个判分模型多数票为 88.7%）。作为参照，FinanceBench 论文中 GPT-4-Turbo 共用一个向量库时为 19%，Mafin2.5（PageIndex）自报 98.7%。这个对比没有控制模型和判分方式（[方法、判分与局限](eval/financebench/README.md)）。
 
 ## 为什么
 
@@ -60,13 +79,15 @@ npx markindex search obsidian-help/en "embed a heading from another note"       
 
 大纲里每个章节一行，带节点 id、行号范围和 token 数。请用长文档来试：小于 token 预算的章节会和相邻章节合并，只有几行的文件就是一个节点，`tree` 没有大纲可显示。要在同一个文件夹上提问，按[接入 MCP](#接入-mcp)连接 agent；这一步需要支持 MCP 的 agent 和它的模型。
 
-从源码安装：
+### 从源码安装
 
 ```bash
 git clone https://github.com/jackjin1997/markindex.git && cd markindex
 npm install && npm run build
 node dist/cli.js --help          # 或 `npm link` 得到 `markindex` 命令
 ```
+
+### 可选：LLM 功能
 
 只有用到 LLM 功能（摘要、`retrieve()`、agent 模式评测）时才需要安装对应的 AI SDK provider，例如 `npm install @ai-sdk/anthropic`，并设置 `ANTHROPIC_API_KEY`。
 不在本地安装、直接用 `npx` 时，把 provider 放进同一个临时环境：
@@ -86,18 +107,24 @@ markindex index ./docs --ignore 'drafts/' --ignore '*.tmp.md'                # �
 markindex tree ./docs 指南/安装.md --depth 3                                  # 查看一篇文档的章节树
 markindex search ./docs "离职 补偿" --limit 5 --json                          # 关键词检索
 markindex mcp ./docs                                                         # 以 MCP server（stdio，只读）提供给 Agent
+markindex mcp ./docs --reindex-on-start                                      # 启动前增量更新索引
+markindex mcp ./docs --memory                                                # 索引建在内存里，不落盘（每次启动重建）
 markindex eval ./docs --questions questions.jsonl --mode bm25 --out report.json
 markindex eval ./docs --questions questions.jsonl --mode agent --model anthropic:claude-sonnet-5-5 --out report.json
 markindex eval ./docs --questions questions.jsonl --mode agent --model anthropic:claude-sonnet-5-5 --rpm 50 --tpm 40000
 ```
 
-**限速**：调用默认受并发数（eval 的 `--concurrency`；摘要为 8）和 AI SDK 重试约束，后者已经会遵循 429 / 5xx 响应里的
+### 限速
+
+调用默认受并发数（eval 的 `--concurrency`；摘要为 8）和 AI SDK 重试约束，后者已经会遵循 429 / 5xx 响应里的
 `retry-after` / `retry-after-ms`（上限 60 秒）。要压在服务商配额以内，可再加客户端限速：`index` 用 `--summary-rpm` / `--summary-tpm`，
 `eval`（agent 模式）用 `--rpm` / `--tpm`。`rpm` 限制任意滑动 60 秒窗口内的请求数，`tpm` 限制窗口内**估算的输入** token 数；
 同一次运行的所有文档（index）或所有问题（eval）共用一份额度，排队的调用按先后顺序放行。输入 token 按提示词文本估算
 （中日韩字符约 1 个 token 一个字，其余约 4 个字符 1 个 token），请在真实配额下留出余量；输出 token 与工具定义不计入。
 单个请求超过 `tpm` 时仍会放行（独占整个窗口）。库 API 中给 `summarizeDocument` / `indexLibrary({ summary })` 或 `retrieve()`
 传 `rateLimit: { requestsPerMinute, inputTokensPerMinute }`；复用同一个对象即共用额度。
+
+### 索引文件与忽略规则
 
 所有命令都接受 `--db <file>` 指定索引文件。索引请放在本地磁盘：写锁依赖硬链接，SQLite 使用 WAL 模式，二者在 exFAT、
 SMB / NFS 共享或其他网络卷上都不可靠；文档放在这类卷上时，文档原地不动，用 `--db` 指向本地路径
@@ -106,43 +133,76 @@ SMB / NFS 共享或其他网络卷上都不可靠；文档放在这类卷上时�
 索引是增量的：按内容哈希比较，只重建新增或改动的文档，删除的文件会被清理，摘要按节点内容哈希缓存。扫描 `.md` 与
 `.markdown`（不含 `.mdx`）；以下路径会被忽略：文档库自身各级目录下 `.gitignore` 文件匹配的路径（不读取全局 git excludes 与
 `.git/info/exclude`）、库根目录下可选的 `.markindexignore` 文件（语法相同，用于不想写进 `.gitignore` 的规则）匹配的路径，
-以及 `--ignore <pattern>` 选项（gitignore 语法，相对库根，可重复；库 API 为 `ignore: string[]`；`mcp --reindex-on-start` 同样支持）
+以及 `--ignore <pattern>` 选项（gitignore 语法，相对库根，可重复；库 API 为 `ignore: string[]`；`mcp --reindex-on-start` 与 `mcp --memory` 同样支持）
 匹配的路径（开头的 `./` 会被去掉，开头的 `/` 与 gitignore 一样表示锚定到库根，绝对文件系统路径或 `../` 会报错）。
 这几类来源只会增加排除：`.markindexignore` 或 `--ignore` 中的 `!` 规则不能重新包含被 `.gitignore` 排除的路径。
 变为被忽略的文档会在下一次运行时从索引中删除。跳过 `.git`、`.markindex` 等点目录，不跟随符号链接。同一时间只允许一个写进程（第二个 `index`
 立即失败），MCP server 等读取方不受阻塞。索引由旧版本 MarkIndex 或不同的建树参数生成时，下一次 `index` 会重建全部文档
 （输出 `full rebuild: …`，报告中带 `rebuilt`），已缓存的摘要会被复用。
 
-**PDF / HTML 转换产物的分页符**：转换器常在一页最后一段之后紧跟一行 `---` 作为分页，CommonMark 会把它读成 setext 标题，
+### PDF / HTML 转换产物的分页符
+
+转换器常在一页最后一段之后紧跟一行 `---` 作为分页，CommonMark 会把它读成 setext 标题，
 整段文字变成二级标题。`index` 发现文字跨多行或超过 120 个字符的 setext 二级标题时会给出警告（标准输出 `warning <path>: …`，
-JSON 报告中的 `warnings`）。这类文档库请加 `--no-setext`（`mcp --reindex-on-start` 同样支持；库 API 为 `setext: false`）：
-`---` 按分隔线、`===` 按普通文字处理。该设置保存在索引中：之后不带该参数的运行（`index`、`mcp --reindex-on-start`、`Library.index()`）会沿用它；
+JSON 报告中的 `warnings`）。这类文档库请加 `--no-setext`（`mcp --reindex-on-start` 与 `mcp --memory` 同样支持；库 API 为 `setext: false`）：
+`---` 按分隔线、`===` 按普通文字处理。该设置保存在索引中：之后不带该参数的运行（`index`、`mcp --reindex-on-start`、`mcp --memory`、`Library.index()`）会沿用它；
 要重新开启请传 `--setext`（库 API 为 `setext: true`）。改变该设置会重建整个索引。
 
 ## 库用法
 
 ```ts
-import { generateText, stepCountIs } from 'ai'
-import { anthropic } from '@ai-sdk/anthropic'
-import { AGENT_INSTRUCTIONS, createAiSdkTools, openLibrary, retrieve } from 'markindex'
+import { openLibrary } from 'markindex'
 
+// 建索引（或增量更新），然后以只读方式打开给 Agent 使用。
 const writer = openLibrary({ root: './docs', readonly: false })
-await writer.index()
+await writer.index() // { added, updated, removed, unchanged, skipped, summaryErrors, warnings }
 writer.close()
 
 const lib = openLibrary({ root: './docs' })
-await lib.callTool('search_documents', { query: '劳动合同 解除' }) // JSON 信封字符串
-
-// 方式一：你的 Agent 自己调用工具
-await generateText({ model: anthropic('claude-sonnet-5-5'), system: AGENT_INSTRUCTIONS, tools: createAiSdkTools(lib), stopWhen: stepCountIs(15), prompt: '员工辞职需要提前多久通知？' })
-
-// 方式二：内置检索循环，只返回原文证据（按行号从索引回读），不生成答案
-const { evidence } = await retrieve(lib, '员工辞职需要提前多久通知？', { model: anthropic('claude-sonnet-5-5') })
+const envelope = await lib.callTool('search_documents', { query: '劳动合同 解除' })
+console.log(JSON.parse(envelope)) // { success: true, data: { results: [...] }, next_steps: {...} }
 ```
+
+### 用 Vercel AI SDK（你的 Agent 驱动工具）
+
+```ts
+import { generateText, stepCountIs } from 'ai'
+import { anthropic } from '@ai-sdk/anthropic'
+import { AGENT_INSTRUCTIONS, createAiSdkTools, openLibrary } from 'markindex'
+
+const lib = openLibrary({ root: './docs' })
+const { text } = await generateText({
+  model: anthropic('claude-sonnet-5-5'),
+  system: AGENT_INSTRUCTIONS, // 先浏览，再读结构，引用 [doc_path, L起-止]
+  tools: createAiSdkTools(lib),
+  stopWhen: stepCountIs(15),
+  prompt: '员工辞职需要提前多久通知？',
+})
+```
+
+### 内置证据检索
+
+`retrieve()` 用同一批工具跑模型循环，只返回**原文证据**（按行号从索引回读，不是模型生成的文字），并给出用量与停止原因：
+
+```ts
+import { anthropic } from '@ai-sdk/anthropic'
+import { openLibrary, retrieve } from 'markindex'
+
+const lib = openLibrary({ root: './docs' })
+const { evidence, usage, stopReason } = await retrieve(lib, '员工辞职需要提前多久通知？', {
+  model: anthropic('claude-sonnet-5-5'),
+  maxSteps: 12,
+  maxInputTokens: 200_000,
+  rateLimit: { requestsPerMinute: 50, inputTokensPerMinute: 40_000 }, // 可选，客户端限速
+})
+for (const e of evidence) console.log(`${e.docPath} L${e.startLine}-${e.endLine}`, e.titlePath.join(' > '))
+```
+
+底层构件同样导出：`parseMarkdown`、`buildTree`、`optimizeTree`、`openStore`、`indexLibrary`、`searchNodes`、`summarizeDocument`、`estimateSummaryCost`、`TOOL_CONTRACT`、`createMcpServer`。
 
 ## 接入 MCP
 
-先 `npx markindex index /path/to/docs`，然后注册服务。MarkIndex 也已上架[官方 MCP Registry](https://registry.modelcontextprotocol.io)（`io.github.jackjin1997/markindex`），支持 Registry 的客户端可以直接从那里安装（启动命令为 `npx markindex mcp <docs_dir> --reindex-on-start`）。
+先 `npx markindex index /path/to/docs`，然后注册服务。想完全不落盘，直接用 `--memory` 启动：它在启动时把索引建在内存里，每次启动重建。MarkIndex 也已上架[官方 MCP Registry](https://registry.modelcontextprotocol.io)（`io.github.jackjin1997/markindex`），支持 Registry 的客户端可以直接从那里安装（启动命令为 `npx markindex mcp <docs_dir> --reindex-on-start`）。
 
 - Claude Code：`claude mcp add markindex -- npx markindex mcp /path/to/docs`
 - Cursor（`~/.cursor/mcp.json`）：
@@ -150,6 +210,8 @@ const { evidence } = await retrieve(lib, '员工辞职需要提前多久通知�
 ```json
 { "mcpServers": { "markindex": { "command": "npx", "args": ["markindex", "mcp", "/path/to/docs"] } } }
 ```
+
+server 会把 `AGENT_INSTRUCTIONS` 作为 MCP instructions 下发，并把所有工具标记为只读。
 
 ### 用在 Obsidian 笔记库上
 
@@ -162,7 +224,7 @@ claude mcp add vault -- npx markindex mcp ~/vault --reindex-on-start
 
 `--reindex-on-start` 会在每次启动时更新上次之后改过的笔记，没改的跳过。在官方的 [Obsidian Help 库](https://github.com/obsidianmd/obsidian-help)（181 篇英文笔记，1.8 万行）上，笔记本电脑首次建索引约 3 秒，没有改动时启动不到 1 秒。
 
-MarkIndex 不会改动你的笔记。它只生成一个索引文件，默认在 `<vault>/.markindex/index.db`；两条命令都加 `--db <file>` 可以把它放到库外面，库如果用 git 管理，把 `.markindex/` 加进 `.gitignore`。不想让 agent 读到的文件夹（比如日记），写进库根目录的 `.markindexignore`，语法同 gitignore。
+MarkIndex 不会改动你的笔记。它只生成一个索引文件，默认在 `<vault>/.markindex/index.db`；两条命令都加 `--db <file>` 可以把它放到库外面，库如果用 git 管理，把 `.markindex/` 加进 `.gitignore`。想完全不落盘，用内存模式：`npx markindex mcp ~/vault --memory` 在启动时把索引建在内存里，只存活到这个服务进程结束，因此每次启动都会重建；内存库不取锁、不创建文件。不想让 agent 读到的文件夹（比如日记），写进库根目录的 `.markindexignore`，语法同 gitignore。
 
 Obsidian 自己的语法会怎样：
 
@@ -200,9 +262,13 @@ await lib.callTool('search_documents', { query: '离职 通知期', intent: '员
 
 ## 工具
 
-`browse_documents`（按文件夹浏览，默认发现入口）、`get_document`（元数据与是否需要先看结构）、
-`get_document_structure`（不含正文的章节树，默认 2 层，可只展开某节点）、`get_node_content`（带行号原文，长节点分段）、
-`search_documents`（BM25 + trigram 兜底，可限定文件夹或文档）。
+| 工具 | 作用 |
+|---|---|
+| `browse_documents` | 列出一个文件夹：子文件夹与文档（路径、标题、描述、token 数），分页。默认的发现入口。 |
+| `get_document` | 单篇文档的元数据、front matter、大小，以及 `read_structure_first`（超过 15 000 token 时为 true）。 |
+| `get_document_structure` | 章节大纲（节点 id、标题、行号范围、token 数、摘要——不含正文），`depth` 层（默认 2），可只取一个节点的子树；用 `part` 分页。 |
+| `get_node_content` | 1–20 个节点的原始 Markdown，带行号（`123│ …`），长节点分页。 |
+| `search_documents` | 对标题、合并后的子标题、摘要和正文做 BM25 关键词检索，trigram 兜底；可用 `folder` 或 `doc_path` 限定范围。浏览停滞时的升级入口。 |
 
 工具从不抛异常，返回 `{ success, data | error, code, details, next_steps }` JSON 信封。参数不符合 schema（类型错误、未知字段、
 字符串超过 1 024 字符）时，`lib.callTool` 返回 `INVALID_INPUT` 信封；但经 MCP 与 AI SDK 调用时，传输层会先按同一 schema
@@ -216,11 +282,13 @@ await lib.callTool('search_documents', { query: '离职 通知期', intent: '员
 
 ## 设计要点
 
-- 树优化移植 PageIndex `tree_optimize.py` 的成本模型（页 → token）：读整棵子树不比路由更贵就合并（`S(v) <= tree_cost(v)`，路由成本 150 token），被合并的标题保留为 `keyItems`；自身正文超过 8 000 token 的节点按块边界拆成 `chunk`。成本模型归功于 PageIndex。
-- 只索引节点自身正文，父子节点不会因同一段文字重复命中；标题权重 10、合并标题 5、摘要 2、正文 1。
-- 工具契约只有一份（zod），AI SDK 适配、MCP server 与 `retrieve()` 都是它的消费者。
+- **树**：顶层 mdast 标题定义章节；首个标题前的文字是 `preface` 节点；没有标题的文档是一个根节点。节点 id 是「祖先标题链 + 同级序号」的短哈希，所以大纲不变时 id 也保持稳定。
+- **树优化**：移植 PageIndex `tree_optimize.py` 的成本模型（页 → token）：读整棵子树不比路由更贵就合并（`S(v) <= tree_cost(v)`，路由成本 150 token），被合并的标题保留为 `keyItems`；自身正文超过 8 000 token 的节点按块边界拆成 `chunk`。成本模型归功于 PageIndex。
+- **搜索**：只索引节点自身正文，父子节点不会因同一段文字重复命中；标题权重 10、合并标题 5、摘要 2、正文 1。
+- **工具契约**：只有一份（zod），AI SDK 适配、MCP server 与 `retrieve()` 都是它的消费者。
+- **token 计数**：近似估算（中日韩字符 = 1 token，其余字符 / 4），可以注入真实分词器。默认值在 `src/config.ts`。
 
-## 评测（供内部验收）
+## 评测
 
 问题文件为 JSONL，每行一个问题：
 
@@ -231,20 +299,24 @@ await lib.callTool('search_documents', { query: '离职 通知期', intent: '员
 `gold` 中任一位置与返回证据的行区间有交集即算命中；没有行号时按 `title_path`（从顶层章节到答案节点的标题链）前缀匹配；
 只有 `doc_path` 时命中该文档任意位置即可。报告还给出每题的证据规模（行数、近似 token）与精度（证据行落在 gold 行区间内的比例），
 并按语言汇总；`--max-evidence-lines <n>` 要求命中的证据条目不超过 `n` 行。完整格式、命中规则、开发期语料、BM25 基线结果与规模基准见
-[eval/README.md](eval/README.md)。
+[eval/README.md](eval/README.md)。结果本身汇总在[评测结果](#评测结果)，方法与局限见各基准目录的说明。
 
-**核心结果（n = 30，Claude Code sonnet，只开放 MarkIndex 的 5 个 MCP 工具）**：30/30 题都找到了标准答案段落（首位命中 93.3%），
-平均引用 15 行，其中 88.6% 落在标准答案区间内；同一批问题上 BM25 top-5 命中 73.3%、平均 209 行（精度 12.8%）。Agent 平均每题约 3 轮
-（[详情与局限](eval/README.md#7-results-agent-mode-via-claude-code)）。
+## 开发
 
-**FinanceBench（公开基准）**：在它的 150 道 SEC 财报公开题上，把基准仓库里全部 367 份财报放进同一个库、用同样的 agent 设置，
-复核后 **92.0%** 的答案正确（三个判分模型多数票为 88.7%）。作为参照，FinanceBench 论文中 GPT-4-Turbo 共用一个向量库时为 19%，
-Mafin2.5（PageIndex）自报 98.7%。这个对比没有控制模型和判分方式（[方法、判分与局限](eval/financebench/README.md)）。
+```bash
+npm install
+npm test            # vitest
+npm run typecheck
+npm run build
+npx tsx eval/fetch-corpus.ts   # 下载评测语料（eval/corpus，不入库）
+npx tsx eval/bench.ts          # 规模基准
+npx tsx eval/claude-code-eval.ts --root eval/corpus --questions eval/questions.jsonl --per-lang 10 --out cc.json
+                               # 用 Claude Code 经 MCP 跑 agent 评测（消耗 Claude 用量；eval/README.md §7）
+```
 
-**同模型、同判分的对照**：同样的题目上，MarkIndex agent 在单个判分模型下为 88.0%；同一个模型一次性读入向量检索的前 20 页为 67.3%，
-花费是前者的 2.5 倍。提升来自 agent 循环加低成本的关键词索引，而不是章节树：agent 用普通 BM25 分块也能到 89.3%，
-MarkIndex 去掉导航工具后同样是 88.0%。在 [QASPER](eval/qasper/README.md) 上，一次性检索本来就能找到证据，各种设置表现相近（89%–93%）。
-[表格与检验](eval/financebench/README.md#controlled-baselines-same-model-same-judge)。
+### 发布
+
+发布由 [`.github/workflows/publish.yml`](.github/workflows/publish.yml) 通过 npm Trusted Publishing（OIDC，无需 npm token；附带 provenance）完成。在 `package.json` 中递增 `version`，把 `CHANGELOG.md` 中 `[Unreleased]` 的条目移到新版本下，推送到远端，再创建 tag 为 `v<version>` 的 GitHub Release；工作流会校验 tag 与 `package.json` 一致，运行 typecheck 与测试，构建并发布。
 
 ## 许可
 
