@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
@@ -158,6 +158,12 @@ describe('cli', () => {
     expect(r.stderr).toContain('markindex index')
   })
 
+  it('mcp rejects --memory together with --db', async () => {
+    const r = await tsx('mcp', fixture.root, '--memory', '--db', join(empty, 'x.db'))
+    expect(r.code).toBe(1)
+    expect(r.stderr).toContain('--memory and --db cannot be combined')
+  })
+
   it('eval bm25 writes a report and prints the summary', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'markindex-evalq-'))
     try {
@@ -262,6 +268,30 @@ describe('stdio smoke (built dist)', () => {
       expect((res.content as { text: string }[])[0]!.text).toContain('en-guide.md')
     } finally {
       await client.close()
+    }
+  }, 30_000)
+
+  it('mcp --memory serves without writing an index', async () => {
+    for (const memoryArgs of [['--memory'], ['--db', ':memory:']]) {
+      const root = mkdtempSync(join(tmpdir(), 'markindex-mem-'))
+      cpSync(join(repo, 'tests/fixtures/md'), root, { recursive: true })
+      const transport = new StdioClientTransport({
+        command: process.execPath,
+        args: [join(repo, 'dist/cli.js'), 'mcp', root, ...memoryArgs],
+        stderr: 'pipe',
+      })
+      const client = new Client({ name: 'smoke', version: '0' })
+      await client.connect(transport)
+      try {
+        expect((await client.listTools()).tools).toHaveLength(5)
+        const res = await client.callTool({ name: 'browse_documents', arguments: {} })
+        expect(res.isError).toBe(false)
+        expect((res.content as { text: string }[])[0]!.text).toContain('en-guide.md')
+      } finally {
+        await client.close()
+        expect(readdirSync(root)).not.toContain('.markindex')
+        rmSync(root, { recursive: true, force: true })
+      }
     }
   }, 30_000)
 

@@ -7,8 +7,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `markindex mcp <root> --memory` (or `--db :memory:`) indexes the library into an in-memory SQLite database at
+  startup and serves from it: no directory, lock or index file is created under `<root>`, the index lives only as
+  long as the server process, and every start rebuilds it. `openLibrary({ dbFile: ':memory:' })` opens the same
+  database, and `Library.index()` reuses that store instead of opening a writer; `openStore(':memory:')` is always
+  writable, since a read-only in-memory database would be empty.
+- `resolveDbFile(root, dbFile)` resolves `--db` for every command and passes `:memory:` through instead of turning
+  it into a path.
+
 ### Changed
 
+- README (English and Chinese) is reorganized like a standard project README: a table of contents, install and CLI
+  subsections, one consolidated results section, and a Development section in the Chinese README. The duplicated
+  evaluation paragraphs now point at that section instead of repeating its numbers.
 - README (English and Chinese) shows the FinanceBench comparison near the top, including the result that an agent
   over flat chunks does as well as one over the section tree.
 - README (English and Chinese) has a section on using MarkIndex on an Obsidian vault: the two commands, where the
