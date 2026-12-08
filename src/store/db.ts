@@ -221,8 +221,16 @@ function migrate(db: DB): void {
 /**
  * Opens (creating if needed) a store file. Write mode takes an exclusive `${file}.lock` holding the pid, created
  * atomically (temp file + link). A lock whose pid is dead, or an empty / unparsable lock older than 10 s, is taken over. Read-only opens take no lock and never block on a writer (WAL).
+ *
+ * `:memory:` opens SQLite's in-memory database instead of a file: no directory, no lock, and always writable (a
+ * read-only in-memory database would be empty and useless). It lives and dies with the process.
  */
 export function openStore(file: string, opts: { readonly?: boolean } = {}): Store {
+  if (file === ':memory:') {
+    const db = new Database(':memory:')
+    migrate(db)
+    return createStore(db, () => {})
+  }
   if (opts.readonly) {
     const db = new Database(file, { readonly: true, fileMustExist: true })
     return createStore(db, () => {})
