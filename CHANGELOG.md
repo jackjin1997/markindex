@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- An [Agent Skill](https://agentskills.io) in `skills/markindex` for agents that run the CLI instead of the MCP
+  server: where the index goes, locating sections with `search` and `tree`, reading the cited lines from the
+  original file, and common mistakes. Install with `npx skills add jackjin1997/markindex`. Not part of the npm
+  package.
+
 ### Changed
 
 - README (English and Chinese) shows the FinanceBench comparison near the top, including the result that an agent
