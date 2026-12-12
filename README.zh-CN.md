@@ -176,6 +176,14 @@ Obsidian 自己的语法会怎样：
 
 搜索按关键词匹配，不按语义：能找到和查询有相同词的笔记，中文、英文或混排都可以。agent 会通过换词重搜和浏览文件夹来弥补，所以文件夹和笔记的名字起得清楚会有帮助。
 
+### 作为 Agent Skill 使用（走 CLI，不起 MCP 服务）
+
+能执行 shell 命令的 agent 可以直接装仓库里的 [Agent Skill](https://agentskills.io)：[`skills/markindex`](skills/markindex/SKILL.md)。它教 agent 给文件夹建索引，用 `search` 和 `tree` 定位章节，再从原文件读出对应行，并按 `[doc_path, L<start>-<end>]` 引用。
+
+```bash
+npx skills add jackjin1997/markindex
+```
+
 ### 可选：重排搜索结果（实验性）
 
 默认关闭。`search_documents` 是关键词搜索，按 BM25 排序。加上 `--rerank jev` 后，server 取关键词命中的前 50 条，让 [Jev](https://docs.typesafe.ai/api)（TypeSafe 的托管决策模型，只回答是非题并给出概率，不生成文本）逐条判断是否有助于回答问题，再返回最相关的几条。此时工具多一个可选参数 `intent`：Agent 用一句完整的话说明要找什么，重排按这句话判断，而不是按关键词。每条结果带 0 到 1 的 `relevance`，结果里注明打了多少条分。
