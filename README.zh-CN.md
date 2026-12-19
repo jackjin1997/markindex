@@ -1,5 +1,7 @@
 # MarkIndex
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-jackjin1997-markindex-68deaf77/badge.svg)](https://www.tensorblock.co/mcp/servers/github-jackjin1997-markindex-68deaf77)
+
 [![CI](https://github.com/jackjin1997/markindex/actions/workflows/ci.yml/badge.svg)](https://github.com/jackjin1997/markindex/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/markindex)](https://www.npmjs.com/package/markindex)
 
 **面向 Agent 的无向量、结构优先的长篇 Markdown 文档库检索。**
