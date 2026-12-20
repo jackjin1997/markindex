@@ -1,0 +1,614 @@
+{
+ "benchmark": "FinanceBench open-source (150)",
+ "test": "evidence page among the first n BM25 pages, no model",
+ "questions": 150,
+ "evidence_page_in_first": {
+  "50": 24,
+  "100": 30,
+  "200": 40.67,
+  "336": 50,
+  "1000": 70.67
+ },
+ "results": [
+  {
+   "id": "financebench_id_03029",
+   "rank": 180
+  },
+  {
+   "id": "financebench_id_04672",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_00499",
+   "rank": 859
+  },
+  {
+   "id": "financebench_id_01226",
+   "rank": 126
+  },
+  {
+   "id": "financebench_id_01865",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_00807",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_00941",
+   "rank": 1
+  },
+  {
+   "id": "financebench_id_01858",
+   "rank": 70
+  },
+  {
+   "id": "financebench_id_02987",
+   "rank": 941
+  },
+  {
+   "id": "financebench_id_07966",
+   "rank": 672
+  },
+  {
+   "id": "financebench_id_04735",
+   "rank": 448
+  },
+  {
+   "id": "financebench_id_07507",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_03856",
+   "rank": 498
+  },
+  {
+   "id": "financebench_id_00438",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_00591",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_01319",
+   "rank": 8
+  },
+  {
+   "id": "financebench_id_00540",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_10420",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_06655",
+   "rank": 509
+  },
+  {
+   "id": "financebench_id_08135",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_08286",
+   "rank": 828
+  },
+  {
+   "id": "financebench_id_03882",
+   "rank": 881
+  },
+  {
+   "id": "financebench_id_01935",
+   "rank": 15
+  },
+  {
+   "id": "financebench_id_00799",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_01079",
+   "rank": 1
+  },
+  {
+   "id": "financebench_id_01148",
+   "rank": 148
+  },
+  {
+   "id": "financebench_id_00684",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_01936",
+   "rank": 11
+  },
+  {
+   "id": "financebench_id_01928",
+   "rank": 57
+  },
+  {
+   "id": "financebench_id_01930",
+   "rank": 8
+  },
+  {
+   "id": "financebench_id_03069",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_00222",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_00995",
+   "rank": 165
+  },
+  {
+   "id": "financebench_id_01198",
+   "rank": 365
+  },
+  {
+   "id": "financebench_id_00917",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_01279",
+   "rank": 145
+  },
+  {
+   "id": "financebench_id_00563",
+   "rank": 61
+  },
+  {
+   "id": "financebench_id_00757",
+   "rank": 169
+  },
+  {
+   "id": "financebench_id_00476",
+   "rank": 1
+  },
+  {
+   "id": "financebench_id_01028",
+   "rank": 333
+  },
+  {
+   "id": "financebench_id_00723",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_00720",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_01351",
+   "rank": 246
+  },
+  {
+   "id": "financebench_id_01964",
+   "rank": 315
+  },
+  {
+   "id": "financebench_id_01981",
+   "rank": 35
+  },
+  {
+   "id": "financebench_id_05718",
+   "rank": 130
+  },
+  {
+   "id": "financebench_id_04254",
+   "rank": 9
+  },
+  {
+   "id": "financebench_id_00070",
+   "rank": 582
+  },
+  {
+   "id": "financebench_id_02608",
+   "rank": 95
+  },
+  {
+   "id": "financebench_id_04417",
+   "rank": 249
+  },
+  {
+   "id": "financebench_id_00685",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_01077",
+   "rank": 428
+  },
+  {
+   "id": "financebench_id_01275",
+   "rank": 16
+  },
+  {
+   "id": "financebench_id_00288",
+   "rank": 218
+  },
+  {
+   "id": "financebench_id_00460",
+   "rank": 228
+  },
+  {
+   "id": "financebench_id_01902",
+   "rank": 212
+  },
+  {
+   "id": "financebench_id_04660",
+   "rank": 42
+  },
+  {
+   "id": "financebench_id_03838",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_07661",
+   "rank": 310
+  },
+  {
+   "id": "financebench_id_10285",
+   "rank": 715
+  },
+  {
+   "id": "financebench_id_00517",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_01091",
+   "rank": 587
+  },
+  {
+   "id": "financebench_id_00678",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_01290",
+   "rank": 85
+  },
+  {
+   "id": "financebench_id_00464",
+   "rank": 197
+  },
+  {
+   "id": "financebench_id_00494",
+   "rank": 5
+  },
+  {
+   "id": "financebench_id_00585",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_03473",
+   "rank": 540
+  },
+  {
+   "id": "financebench_id_09724",
+   "rank": 477
+  },
+  {
+   "id": "financebench_id_06272",
+   "rank": 643
+  },
+  {
+   "id": "financebench_id_10130",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_02981",
+   "rank": 275
+  },
+  {
+   "id": "financebench_id_01346",
+   "rank": 457
+  },
+  {
+   "id": "financebench_id_00005",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_04209",
+   "rank": 343
+  },
+  {
+   "id": "financebench_id_05915",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_00790",
+   "rank": 403
+  },
+  {
+   "id": "financebench_id_01107",
+   "rank": 53
+  },
+  {
+   "id": "financebench_id_01244",
+   "rank": 3
+  },
+  {
+   "id": "financebench_id_00839",
+   "rank": 181
+  },
+  {
+   "id": "financebench_id_00822",
+   "rank": 3
+  },
+  {
+   "id": "financebench_id_04103",
+   "rank": 942
+  },
+  {
+   "id": "financebench_id_03471",
+   "rank": 127
+  },
+  {
+   "id": "financebench_id_04854",
+   "rank": 251
+  },
+  {
+   "id": "financebench_id_10136",
+   "rank": 345
+  },
+  {
+   "id": "financebench_id_00956",
+   "rank": 670
+  },
+  {
+   "id": "financebench_id_00669",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_00711",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_00651",
+   "rank": 8
+  },
+  {
+   "id": "financebench_id_01484",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_01488",
+   "rank": 4
+  },
+  {
+   "id": "financebench_id_01490",
+   "rank": 1
+  },
+  {
+   "id": "financebench_id_01491",
+   "rank": 1
+  },
+  {
+   "id": "financebench_id_01487",
+   "rank": 68
+  },
+  {
+   "id": "financebench_id_00299",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_02119",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_00206",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_00394",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_02049",
+   "rank": 1
+  },
+  {
+   "id": "financebench_id_10499",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_04412",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_03031",
+   "rank": 33
+  },
+  {
+   "id": "financebench_id_03718",
+   "rank": 904
+  },
+  {
+   "id": "financebench_id_04171",
+   "rank": 186
+  },
+  {
+   "id": "financebench_id_03849",
+   "rank": 60
+  },
+  {
+   "id": "financebench_id_01254",
+   "rank": 10
+  },
+  {
+   "id": "financebench_id_00382",
+   "rank": 29
+  },
+  {
+   "id": "financebench_id_01911",
+   "rank": 434
+  },
+  {
+   "id": "financebench_id_01912",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_00407",
+   "rank": 27
+  },
+  {
+   "id": "financebench_id_04700",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_00552",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_04458",
+   "rank": 708
+  },
+  {
+   "id": "financebench_id_03282",
+   "rank": 189
+  },
+  {
+   "id": "financebench_id_04302",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_03531",
+   "rank": 116
+  },
+  {
+   "id": "financebench_id_04080",
+   "rank": 260
+  },
+  {
+   "id": "financebench_id_01163",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_00080",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_04980",
+   "rank": 683
+  },
+  {
+   "id": "financebench_id_01009",
+   "rank": 407
+  },
+  {
+   "id": "financebench_id_00735",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_01328",
+   "rank": 206
+  },
+  {
+   "id": "financebench_id_03620",
+   "rank": 17
+  },
+  {
+   "id": "financebench_id_04481",
+   "rank": 449
+  },
+  {
+   "id": "financebench_id_01482",
+   "rank": 1
+  },
+  {
+   "id": "financebench_id_00705",
+   "rank": 1
+  },
+  {
+   "id": "financebench_id_00882",
+   "rank": 1
+  },
+  {
+   "id": "financebench_id_01474",
+   "rank": 9
+  },
+  {
+   "id": "financebench_id_01476",
+   "rank": 4
+  },
+  {
+   "id": "financebench_id_00302",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_00702",
+   "rank": 332
+  },
+  {
+   "id": "financebench_id_02416",
+   "rank": 411
+  },
+  {
+   "id": "financebench_id_00283",
+   "rank": 101
+  },
+  {
+   "id": "financebench_id_00724",
+   "rank": 959
+  },
+  {
+   "id": "financebench_id_02419",
+   "rank": 40
+  },
+  {
+   "id": "financebench_id_00746",
+   "rank": 1
+  },
+  {
+   "id": "financebench_id_00521",
+   "rank": 93
+  },
+  {
+   "id": "financebench_id_00601",
+   "rank": 154
+  },
+  {
+   "id": "financebench_id_00603",
+   "rank": 9
+  },
+  {
+   "id": "financebench_id_00605",
+   "rank": 149
+  },
+  {
+   "id": "financebench_id_00606",
+   "rank": 28
+  },
+  {
+   "id": "financebench_id_00859",
+   "rank": 8
+  },
+  {
+   "id": "financebench_id_02024",
+   "rank": 24
+  },
+  {
+   "id": "financebench_id_00216",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_00215",
+   "rank": 24
+  },
+  {
+   "id": "financebench_id_00566",
+   "rank": 755
+  },
+  {
+   "id": "financebench_id_06247",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_04784",
+   "rank": 0
+  },
+  {
+   "id": "financebench_id_06741",
+   "rank": 332
+  }
+ ]
+}
