@@ -280,6 +280,16 @@ What happens to Obsidian's own syntax:
 Search is by keyword, not by meaning: it finds notes that share words with the query, in Chinese, English or a mix.
 An agent makes up for that by rewording its query and by browsing folders, so clear folder and note names help.
 
+### As an agent skill (CLI, no MCP server)
+
+For agents that run shell commands, the repository ships an [Agent Skill](https://agentskills.io) in
+[`skills/markindex`](skills/markindex/SKILL.md). It teaches the agent to index a folder, locate sections with
+`search` and `tree`, read the cited lines from the original file and cite them as `[doc_path, L<start>-<end>]`.
+
+```bash
+npx skills add jackjin1997/markindex
+```
+
 ### Optional: rerank search results (experimental)
 
 Off by default. `search_documents` is a keyword search: it finds sections that share words with the query, in BM25
