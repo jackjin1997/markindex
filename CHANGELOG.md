@@ -21,6 +21,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   within one day; `eval/` gains an agent baseline with dense search, same-day reruns and a Chinese retrieval test.
 - `eval/financebench/run.ts --agent codex` runs the benchmark through OpenAI's Codex CLI; results with
   GPT-5.6-terra, three same-day Sonnet runs per agent and same-day single-shot baselines are in the eval README.
+- `eval/financebench/sag2_expand.ts` ports SAG2's query-time term expansion with a decision model to filing pages
+  (`eval/lib/sag2.ts`). Started from the pages title navigation picks, an evidence page is among the first ten for
+  90.0% of the FinanceBench questions without an embedding index, and one prompt of those pages answers 86.7%; the
+  agent is still ahead. On a BM25 pool the expansion finds no more than a deeper BM25 list. Results in the eval README.
 
 ## [0.2.0] - 2026-11-23
 

@@ -1,0 +1,3663 @@
+{
+ "benchmark": "FinanceBench open-source (150)",
+ "test": "query-time term expansion with a decision model, after SAG2 (arXiv:2610.22588), over filing pages",
+ "model": "jev-1.14.0",
+ "settings": {
+  "hops": 2,
+  "candidates": 100,
+  "seeds": 10,
+  "terms": 20,
+  "keepNumbers": false,
+  "first_pool": "toc-jev-joint"
+ },
+ "questions": 150,
+ "evidence_page_recall_bm25": {
+  "@1": 49.33,
+  "@3": 66,
+  "@5": 69.33,
+  "@10": 71.33,
+  "@20": 75.33
+ },
+ "evidence_page_recall": {
+  "H0": {
+   "@1": 52,
+   "@3": 72.67,
+   "@5": 73.33,
+   "@10": 74.67,
+   "@20": 75.33
+  },
+  "H1": {
+   "@1": 60,
+   "@3": 81.33,
+   "@5": 86,
+   "@10": 88,
+   "@20": 88
+  },
+  "H2": {
+   "@1": 58.67,
+   "@3": 84,
+   "@5": 87.33,
+   "@10": 90,
+   "@20": 90.67
+  }
+ },
+ "evidence_page_judged": {
+  "H0": 75.33,
+  "H1": 90.67,
+  "H2": 92.67
+ },
+ "mean_judgments": 251,
+ "failed_judgments": 0,
+ "mean_ms": 4477,
+ "jev": {
+  "calls": 2286,
+  "cached": 0,
+  "failed": 0,
+  "inputTokens": 78108579,
+  "callMs": 2105684,
+  "model": "jev-1.14.0"
+ },
+ "run_date": "2026-12-17",
+ "results": [
+  {
+   "id": "financebench_id_03029",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 5268
+  },
+  {
+   "id": "financebench_id_04672",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 113
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 123
+    }
+   ],
+   "judged": 256,
+   "failed": 0,
+   "ms": 6355
+  },
+  {
+   "id": "financebench_id_00499",
+   "bm25_rank": 3,
+   "hops": [
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 253,
+   "failed": 0,
+   "ms": 5399
+  },
+  {
+   "id": "financebench_id_01226",
+   "bm25_rank": 2,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 4285
+  },
+  {
+   "id": "financebench_id_01865",
+   "bm25_rank": 4,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 4316
+  },
+  {
+   "id": "financebench_id_00807",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 4236
+  },
+  {
+   "id": "financebench_id_00941",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 113
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 123
+    }
+   ],
+   "judged": 256,
+   "failed": 0,
+   "ms": 3255
+  },
+  {
+   "id": "financebench_id_01858",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 10,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 11,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 4000
+  },
+  {
+   "id": "financebench_id_02987",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 3247
+  },
+  {
+   "id": "financebench_id_07966",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 5004
+  },
+  {
+   "id": "financebench_id_04735",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 5396
+  },
+  {
+   "id": "financebench_id_07507",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 5276
+  },
+  {
+   "id": "financebench_id_03856",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 5380
+  },
+  {
+   "id": "financebench_id_00438",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 5350
+  },
+  {
+   "id": "financebench_id_00591",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 5351
+  },
+  {
+   "id": "financebench_id_01319",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 5262
+  },
+  {
+   "id": "financebench_id_00540",
+   "bm25_rank": 4,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 4716
+  },
+  {
+   "id": "financebench_id_10420",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 4552
+  },
+  {
+   "id": "financebench_id_06655",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 253,
+   "failed": 0,
+   "ms": 4771
+  },
+  {
+   "id": "financebench_id_08135",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 5600
+  },
+  {
+   "id": "financebench_id_08286",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 3958
+  },
+  {
+   "id": "financebench_id_03882",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 3549
+  },
+  {
+   "id": "financebench_id_01935",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 113
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 255,
+   "failed": 0,
+   "ms": 4339
+  },
+  {
+   "id": "financebench_id_00799",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 3678
+  },
+  {
+   "id": "financebench_id_01079",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 3098
+  },
+  {
+   "id": "financebench_id_01148",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 4146
+  },
+  {
+   "id": "financebench_id_00684",
+   "bm25_rank": 4,
+   "hops": [
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 3831
+  },
+  {
+   "id": "financebench_id_01936",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 5,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 5103
+  },
+  {
+   "id": "financebench_id_01928",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 3187
+  },
+  {
+   "id": "financebench_id_01930",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 4143
+  },
+  {
+   "id": "financebench_id_03069",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 253,
+   "failed": 0,
+   "ms": 4063
+  },
+  {
+   "id": "financebench_id_00222",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 253,
+   "failed": 0,
+   "ms": 2964
+  },
+  {
+   "id": "financebench_id_00995",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 3085
+  },
+  {
+   "id": "financebench_id_01198",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 4147
+  },
+  {
+   "id": "financebench_id_00917",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 3518
+  },
+  {
+   "id": "financebench_id_01279",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 3440
+  },
+  {
+   "id": "financebench_id_00563",
+   "bm25_rank": 4,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 3356
+  },
+  {
+   "id": "financebench_id_00757",
+   "bm25_rank": 2,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 3408
+  },
+  {
+   "id": "financebench_id_00476",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 5,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 3389
+  },
+  {
+   "id": "financebench_id_01028",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 3580
+  },
+  {
+   "id": "financebench_id_00723",
+   "bm25_rank": 2,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 3385
+  },
+  {
+   "id": "financebench_id_00720",
+   "bm25_rank": 3,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 5,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 7,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 253,
+   "failed": 0,
+   "ms": 5629
+  },
+  {
+   "id": "financebench_id_01351",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 2882
+  },
+  {
+   "id": "financebench_id_01964",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 253,
+   "failed": 0,
+   "ms": 3467
+  },
+  {
+   "id": "financebench_id_01981",
+   "bm25_rank": 17,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 4482
+  },
+  {
+   "id": "financebench_id_05718",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 4003
+  },
+  {
+   "id": "financebench_id_04254",
+   "bm25_rank": 2,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 4105
+  },
+  {
+   "id": "financebench_id_00070",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 3750
+  },
+  {
+   "id": "financebench_id_02608",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 3749
+  },
+  {
+   "id": "financebench_id_04417",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 4036
+  },
+  {
+   "id": "financebench_id_00685",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 25,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 36,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 3405
+  },
+  {
+   "id": "financebench_id_01077",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 4025
+  },
+  {
+   "id": "financebench_id_01275",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 3291
+  },
+  {
+   "id": "financebench_id_00288",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 110
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 4027
+  },
+  {
+   "id": "financebench_id_00460",
+   "bm25_rank": 2,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 3469
+  },
+  {
+   "id": "financebench_id_01902",
+   "bm25_rank": 2,
+   "hops": [
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 4,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 4284
+  },
+  {
+   "id": "financebench_id_04660",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 3619
+  },
+  {
+   "id": "financebench_id_03838",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 253,
+   "failed": 0,
+   "ms": 4313
+  },
+  {
+   "id": "financebench_id_07661",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 3449
+  },
+  {
+   "id": "financebench_id_10285",
+   "bm25_rank": 3,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 4629
+  },
+  {
+   "id": "financebench_id_00517",
+   "bm25_rank": 6,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 3442
+  },
+  {
+   "id": "financebench_id_01091",
+   "bm25_rank": 2,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 5014
+  },
+  {
+   "id": "financebench_id_00678",
+   "bm25_rank": 2,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 6520
+  },
+  {
+   "id": "financebench_id_01290",
+   "bm25_rank": 2,
+   "hops": [
+    {
+     "rank": 8,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 8,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 7,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 5953
+  },
+  {
+   "id": "financebench_id_00464",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 5362
+  },
+  {
+   "id": "financebench_id_00494",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 2935
+  },
+  {
+   "id": "financebench_id_00585",
+   "bm25_rank": 11,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 4088
+  },
+  {
+   "id": "financebench_id_03473",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 5040
+  },
+  {
+   "id": "financebench_id_09724",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 3346
+  },
+  {
+   "id": "financebench_id_06272",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 5267
+  },
+  {
+   "id": "financebench_id_10130",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 3823
+  },
+  {
+   "id": "financebench_id_02981",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 112
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 5036
+  },
+  {
+   "id": "financebench_id_01346",
+   "bm25_rank": 9,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 4650
+  },
+  {
+   "id": "financebench_id_00005",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 111
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 4518
+  },
+  {
+   "id": "financebench_id_04209",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 113
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 4066
+  },
+  {
+   "id": "financebench_id_05915",
+   "bm25_rank": 2,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 3776
+  },
+  {
+   "id": "financebench_id_00790",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 4,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 4,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 4,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 3711
+  },
+  {
+   "id": "financebench_id_01107",
+   "bm25_rank": 3,
+   "hops": [
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 3583
+  },
+  {
+   "id": "financebench_id_01244",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 253,
+   "failed": 0,
+   "ms": 3297
+  },
+  {
+   "id": "financebench_id_00839",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 4
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 104
+    },
+    {
+     "rank": 5,
+     "reached": true,
+     "judged": 114
+    }
+   ],
+   "judged": 222,
+   "failed": 0,
+   "ms": 2991
+  },
+  {
+   "id": "financebench_id_00822",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 110
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 3305
+  },
+  {
+   "id": "financebench_id_04103",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 4339
+  },
+  {
+   "id": "financebench_id_03471",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 5151
+  },
+  {
+   "id": "financebench_id_04854",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 4362
+  },
+  {
+   "id": "financebench_id_10136",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 114
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 123
+    }
+   ],
+   "judged": 257,
+   "failed": 0,
+   "ms": 4757
+  },
+  {
+   "id": "financebench_id_00956",
+   "bm25_rank": 3,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 4783
+  },
+  {
+   "id": "financebench_id_00669",
+   "bm25_rank": 2,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 3744
+  },
+  {
+   "id": "financebench_id_00711",
+   "bm25_rank": 3,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 2937
+  },
+  {
+   "id": "financebench_id_00651",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 4162
+  },
+  {
+   "id": "financebench_id_01484",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 4,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 4120
+  },
+  {
+   "id": "financebench_id_01488",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 3
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 103
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 113
+    }
+   ],
+   "judged": 219,
+   "failed": 0,
+   "ms": 3186
+  },
+  {
+   "id": "financebench_id_01490",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 3
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 103
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 113
+    }
+   ],
+   "judged": 219,
+   "failed": 0,
+   "ms": 3279
+  },
+  {
+   "id": "financebench_id_01491",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 3
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 103
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 113
+    }
+   ],
+   "judged": 219,
+   "failed": 0,
+   "ms": 4012
+  },
+  {
+   "id": "financebench_id_01487",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 3091
+  },
+  {
+   "id": "financebench_id_00299",
+   "bm25_rank": 17,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 5454
+  },
+  {
+   "id": "financebench_id_02119",
+   "bm25_rank": 12,
+   "hops": [
+    {
+     "rank": 9,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 27,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 24,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 3732
+  },
+  {
+   "id": "financebench_id_00206",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 112
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 5066
+  },
+  {
+   "id": "financebench_id_00394",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 111
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 4216
+  },
+  {
+   "id": "financebench_id_02049",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 6258
+  },
+  {
+   "id": "financebench_id_10499",
+   "bm25_rank": 2,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 9277
+  },
+  {
+   "id": "financebench_id_04412",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 6246
+  },
+  {
+   "id": "financebench_id_03031",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 6530
+  },
+  {
+   "id": "financebench_id_03718",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 3820
+  },
+  {
+   "id": "financebench_id_04171",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 5171
+  },
+  {
+   "id": "financebench_id_03849",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 113
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 123
+    }
+   ],
+   "judged": 256,
+   "failed": 0,
+   "ms": 3443
+  },
+  {
+   "id": "financebench_id_01254",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 4829
+  },
+  {
+   "id": "financebench_id_00382",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 3485
+  },
+  {
+   "id": "financebench_id_01911",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 5,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 3528
+  },
+  {
+   "id": "financebench_id_01912",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 3442
+  },
+  {
+   "id": "financebench_id_00407",
+   "bm25_rank": 6,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 4421
+  },
+  {
+   "id": "financebench_id_04700",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 3937
+  },
+  {
+   "id": "financebench_id_00552",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 5025
+  },
+  {
+   "id": "financebench_id_04458",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 4474
+  },
+  {
+   "id": "financebench_id_03282",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 5496
+  },
+  {
+   "id": "financebench_id_04302",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 4296
+  },
+  {
+   "id": "financebench_id_03531",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 5057
+  },
+  {
+   "id": "financebench_id_04080",
+   "bm25_rank": 3,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 5434
+  },
+  {
+   "id": "financebench_id_01163",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 3243
+  },
+  {
+   "id": "financebench_id_00080",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 113
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 123
+    }
+   ],
+   "judged": 256,
+   "failed": 0,
+   "ms": 4829
+  },
+  {
+   "id": "financebench_id_04980",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 3445
+  },
+  {
+   "id": "financebench_id_01009",
+   "bm25_rank": 2,
+   "hops": [
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 4323
+  },
+  {
+   "id": "financebench_id_00735",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 4486
+  },
+  {
+   "id": "financebench_id_01328",
+   "bm25_rank": 3,
+   "hops": [
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 4462
+  },
+  {
+   "id": "financebench_id_03620",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 253,
+   "failed": 0,
+   "ms": 4253
+  },
+  {
+   "id": "financebench_id_04481",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 4930
+  },
+  {
+   "id": "financebench_id_01482",
+   "bm25_rank": 2,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 5
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 105
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 115
+    }
+   ],
+   "judged": 225,
+   "failed": 0,
+   "ms": 2787
+  },
+  {
+   "id": "financebench_id_00705",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 5
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 105
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 115
+    }
+   ],
+   "judged": 225,
+   "failed": 0,
+   "ms": 3818
+  },
+  {
+   "id": "financebench_id_00882",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 4825
+  },
+  {
+   "id": "financebench_id_01474",
+   "bm25_rank": 2,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 16
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 246,
+   "failed": 0,
+   "ms": 3187
+  },
+  {
+   "id": "financebench_id_01476",
+   "bm25_rank": 4,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 16
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 246,
+   "failed": 0,
+   "ms": 2900
+  },
+  {
+   "id": "financebench_id_00302",
+   "bm25_rank": 12,
+   "hops": [
+    {
+     "rank": 11,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 0,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 5617
+  },
+  {
+   "id": "financebench_id_00702",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 112
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 121
+    }
+   ],
+   "judged": 253,
+   "failed": 0,
+   "ms": 6131
+  },
+  {
+   "id": "financebench_id_02416",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 6,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 7,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 6384
+  },
+  {
+   "id": "financebench_id_00283",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 4,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 6,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 5655
+  },
+  {
+   "id": "financebench_id_00724",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 6497
+  },
+  {
+   "id": "financebench_id_02419",
+   "bm25_rank": 3,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 6204
+  },
+  {
+   "id": "financebench_id_00746",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 112
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 120
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 6047
+  },
+  {
+   "id": "financebench_id_00521",
+   "bm25_rank": 11,
+   "hops": [
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 5151
+  },
+  {
+   "id": "financebench_id_00601",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 54,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 60,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 5471
+  },
+  {
+   "id": "financebench_id_00603",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 4932
+  },
+  {
+   "id": "financebench_id_00605",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 111
+    },
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 4602
+  },
+  {
+   "id": "financebench_id_00606",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 5,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 4679
+  },
+  {
+   "id": "financebench_id_00859",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 6854
+  },
+  {
+   "id": "financebench_id_02024",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 7688
+  },
+  {
+   "id": "financebench_id_00216",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 110
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 250,
+   "failed": 0,
+   "ms": 7387
+  },
+  {
+   "id": "financebench_id_00215",
+   "bm25_rank": 2,
+   "hops": [
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 4,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 6837
+  },
+  {
+   "id": "financebench_id_00566",
+   "bm25_rank": 0,
+   "hops": [
+    {
+     "rank": 0,
+     "reached": false,
+     "judged": 20
+    },
+    {
+     "rank": 3,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 253,
+   "failed": 0,
+   "ms": 5748
+  },
+  {
+   "id": "financebench_id_06247",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 120
+    }
+   ],
+   "judged": 251,
+   "failed": 0,
+   "ms": 6823
+  },
+  {
+   "id": "financebench_id_04784",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 112
+    },
+    {
+     "rank": 2,
+     "reached": true,
+     "judged": 122
+    }
+   ],
+   "judged": 254,
+   "failed": 0,
+   "ms": 3909
+  },
+  {
+   "id": "financebench_id_06741",
+   "bm25_rank": 1,
+   "hops": [
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 20
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 111
+    },
+    {
+     "rank": 1,
+     "reached": true,
+     "judged": 121
+    }
+   ],
+   "judged": 252,
+   "failed": 0,
+   "ms": 4194
+  }
+ ]
+}

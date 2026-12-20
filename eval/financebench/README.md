@@ -310,6 +310,70 @@ Per-question files: [`results/page-rerank-joint-jev.json`](results/page-rerank-j
 [`results/agent-hints-report.json`](results/agent-hints-report.json), `results/agent-hints-{stage1,joint}-haiku-r{1,2,3}.json`
 (`r2` and `r3` hold the 32 questions only) and `results/agent-markindex-haiku-repeat1.json` (the arm without a list).
 
+**Widening the pool at query time** ([`sag2_expand.ts`](sag2_expand.ts), [`../lib/sag2.ts`](../lib/sag2.ts); runs of
+2026-12-17, all 150 questions, `jev-1.14.0`). A reranker cannot return a page its pool lacks. SAG2
+([arXiv 2610.22588](https://arxiv.org/abs/2610.22588)) widens a keyword pool with the same decision model: it judges
+the first 100 passages, takes up to 20 terms from the ten best, runs one keyword search per term, and judges the new
+passages with the earlier ones as context, for at most two rounds. This is a port of its reference code to filing
+pages with its wording and its parameters; none was tuned here, and the differences are listed at the top of
+`lib/sag2.ts`. The four runs differ only in the first pool.
+
+| First pool | Pool holds an evidence page | Evidence page in the first 1 / 3 / 5 / 10 / 20 pages, pool judged once | after two rounds of expansion | Judgments per question | Model cost, 150 questions |
+|---|---:|---:|---:|---:|---:|
+| BM25, 100 pages | 30.0% | 18.7 / 26.7 / 28.0 / 28.7 / 29.3% | 24.0 / 39.3 / 42.0 / 44.7 / 46.0% | 336 | $4.09 |
+| Dense, 100 pages | 78.0% | 39.3 / 64.7 / 71.3 / 74.7 / 77.3% | 50.7 / 71.3 / 76.0 / 80.0 / 81.3% | 336 | $4.15 |
+| **Titles, joint scoring, 20 pages** | 75.3% | 52.0 / 72.7 / 73.3 / 74.7 / 75.3% | **58.7 / 84.0 / 87.3 / 90.0 / 90.7%** | 251 | $3.28 plus the titles |
+| Titles, then BM25 up to 100 pages | 88.7% | 56.0 / 82.7 / 84.7 / 86.0 / 88.0% | 58.0 / 85.3 / 88.7 / 91.3 / 92.0% | 333 | $3.95 plus the titles |
+
+- **On a BM25 pool the expansion finds no more than depth does.** It lifts ten-page recall from 28.7% to 44.7%
+  (24 questions against 0), but after 336 judgments it has judged an evidence page for 47.3% of the questions, and
+  the first 336 BM25 pages hold one for 50.0% (12 questions against 16, p = 0.57; `sag2_expand.ts --ceilings`, no
+  model; reranking at that depth was not run). It stays far below title navigation (27 against 67) and reranked
+  dense retrieval (10 against 53). SAG2 reports its gains on multi-hop questions over Wikipedia passages, where a
+  passage names the entity of the next one; a filing page of figures gives few terms that single out another page.
+- **Judging with the earlier pages in view helps where the pool is good.** On the dense pool one round equals
+  reranking one page per request at ten pages (74.7% against 73.3%; 4 questions against 2), with another criterion
+  and several pages per request. After two rounds it is ahead at ten pages (80.0%; 12 against 2, p = 0.013) and
+  puts the right page first on 50.7% of the questions instead of 32.0% (30 against 2).
+- **Started from the pages that title navigation picks, it reaches 90.0% at ten pages with no embedding index**:
+  29 questions against 1 over title navigation alone (p < 0.0001), 34 against 9 over reranked dense retrieval
+  (p = 0.0002) and 22 against 7 over the dense pool with the same expansion (p = 0.008). The first round gives
+  nearly all of it (88.0%; the second adds 4 against 1). Twenty of the 29 questions are ones where title routing
+  picked the wrong filing, which title navigation never recovers (0 of 27 such questions, against 20 of 27 here):
+  the terms of a statement page in another year's filing retrieve the same page in the right filing. Fifteen
+  questions are still missed at ten pages; for four of them the page was judged and ranked lower.
+- **Most of that needs no expansion.** With BM25 pages added to the titles' pages up to 100, one judgment per page
+  gives 86.0% at ten pages (22 questions against 0 over title navigation; 4 against 10 against the expansion from
+  the titles alone, p = 0.18) for 100 judgments instead of 251. Two rounds on top add 9 questions against 1.
+
+What the pages are worth for answering, with the answer model, prompt and judge of the single-shot rows above
+([`baseline.ts`](baseline.ts), ten pages from the third row, run of 2026-12-17, Claude Code 2.1.337):
+
+| Setup | Model | Accuracy | Cost |
+|---|---|---:|---:|
+| Single shot, dense, top-20 pages (2026-11-30) | Sonnet 5.5 | 66.7% (100) | $21.56 |
+| Single shot, titles + decision model, top-10 pages (2026-11-22) | Sonnet 5.5 | 72.0% (108) | $10.93 |
+| **Single shot, titles + expansion, top-10 pages** | Sonnet 5.5 | **86.7% (130)** | $11.78 + $3.28 |
+| Agent, MarkIndex, five tools (three runs of 2026-11-30) | Sonnet 5.5 | 94.0 to 95.3% (141, 143, 141) | $11.21 |
+
+- **Better pages give better answers**: 23 questions against 1 over the pages title navigation picks (p < 0.0001)
+  and 34 against 4 over twice as many dense pages. When an evidence page is among the ten pages the answer is right
+  for 122 of 135 questions (90.4%), otherwise for 8 of 15. By type: domain-relevant 43, metrics-generated 48,
+  novel-generated 39 of 50.
+- **The agent stays ahead and costs no more**: one question against 12 to 14 in each of its three runs (p = 0.001
+  to 0.003). The single-shot runs above trail the agent by 21 to 27 points; this one trails it by 7 to 9.
+- **These pairs cross dates.** Single-shot runs did not move between 2026-11-12 and 2026-11-30 while agent runs did
+  (see the controls of 2026-11-30); neither the title row nor the agent was rerun on 2026-12-17, so read the agent
+  comparison as indicative.
+
+Limits of these runs: one run each on one dataset; 10-K filings are a best case, since a company's filings of several
+years share one outline and a page found in the wrong year leads to its counterpart; the two title-pool rows were
+designed after the BM25 and dense rows had been read, with no parameter changed; and in three runs the requests of
+one question kept failing (2, 48 and 35 judgments in rows one, two and four), which count as a score of zero.
+Per-question files: `results/sag2-expand-{bm25,dense,toc,tocfill}.json`,
+[`results/bm25-page-ceilings.json`](results/bm25-page-ceilings.json),
+[`results/single-toc-sag2-top10-sonnet.json`](results/single-toc-sag2-top10-sonnet.json).
+
 ### Context: other results on the same 150 questions
 
 | System | Accuracy | Graded by | Source |
@@ -473,4 +537,22 @@ npx tsx eval/financebench/agent_hints.ts make --db eval/financebench/runs/lib.db
 npx tsx eval/financebench/run.ts --root eval/financebench/md --db eval/financebench/runs/lib.db --model haiku --all \
   --hints eval/financebench/runs/hints-joint.json --out eval/financebench/runs/agent-hints-joint-r1.json
 npx tsx eval/financebench/agent_hints.ts report --joint eval/financebench/runs/rerank-joint.json --dir eval/financebench/runs
+```
+
+Widening the pool at query time (the first command needs no key; each run keeps its own cache):
+
+```bash
+npx tsx eval/financebench/sag2_expand.ts --ceilings 50,100,200,336,1000 --out eval/financebench/runs/bm25-page-ceilings.json
+npx tsx eval/financebench/sag2_expand.ts --cache eval/financebench/runs/jev-sag2-cache.jsonl --out eval/financebench/runs/sag2-expand.json
+npx tsx eval/financebench/sag2_expand.ts --pool eval/financebench/runs/baseline/retrieval-dense-top100.json \
+  --cache eval/financebench/runs/jev-sag2-dense-cache.jsonl --out eval/financebench/runs/sag2-expand-dense.json
+npx tsx eval/financebench/toc_eval.ts --db eval/financebench/runs/lib.db --mode flat --sections joint --cache eval/financebench/runs/jev-cache.jsonl \
+  --out eval/financebench/runs/toc-jev-joint.json --retrieval-out eval/financebench/runs/baseline/retrieval-toc-jev-joint.json
+npx tsx eval/financebench/sag2_expand.ts --pool eval/financebench/runs/baseline/retrieval-toc-jev-joint.json \
+  --cache eval/financebench/runs/jev-sag2-toc-cache.jsonl --out eval/financebench/runs/sag2-expand-toc.json \
+  --retrieval-out eval/financebench/runs/baseline/retrieval-toc-jev-joint-sag2.json
+npx tsx eval/financebench/sag2_expand.ts --pool eval/financebench/runs/baseline/retrieval-toc-jev-joint.json --pool-fill \
+  --cache eval/financebench/runs/jev-sag2-tocfill-cache.jsonl --out eval/financebench/runs/sag2-expand-tocfill.json
+npx tsx eval/financebench/baseline.ts --retrieval eval/financebench/runs/baseline/retrieval-toc-jev-joint-sag2.json --top-k 10 --all \
+  --out eval/financebench/runs/single-toc-joint-sag2-top10.json
 ```
