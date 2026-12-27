@@ -374,6 +374,57 @@ Per-question files: `results/sag2-expand-{bm25,dense,toc,tocfill}.json`,
 [`results/bm25-page-ceilings.json`](results/bm25-page-ceilings.json),
 [`results/single-toc-sag2-top10-sonnet.json`](results/single-toc-sag2-top10-sonnet.json).
 
+### PageIndex on the same questions, model and day
+
+The table below this section quotes Mafin2.5's own 98.7%, which was graded another way. For a number that can be
+compared, [`pageindex_run.py`](pageindex_run.py) runs PageIndex itself (0.8.13 from PyPI, local mode, its own chat
+agent) on the 150 questions, over a library of the 84 filings the questions use. Both systems ran on 2026-12-26
+through Claude Code 2.1.358 with `claude-sonnet-5-5`: one fresh session per question, at most 30 turns, no filing
+named, and one judge (Mafin2.5's prompt run by `claude-sonnet-5-5`). Settings, bars and stop rules were written
+down before the run ([`results/pageindex-lib84-prereg.md`](results/pageindex-lib84-prereg.md)). One run per system.
+
+| System, 84 filings, Sonnet 5.5 | Accuracy | Right filing cited | Evidence page cited | Tokens per question | Cost of the 150 answers | Building the index |
+|---|---:|---:|---:|---:|---:|---|
+| PageIndex 0.8.13, its own agent, reads the PDFs | 90.0% (135) | 96.0% | 81.3% | 130k | $19.40 | $5.28 of Haiku 5.5 (37.9M input tokens); 118 min of work, in three processes |
+| MarkIndex, five tools, reads the Markdown | 87.3% (131) | 97.3% | 76.7% | 52k | $7.20 | 74 s on one CPU process, no model |
+
+- **The run shows no difference in accuracy.** PageIndex is right on 6 questions that MarkIndex misses and wrong on
+  2 that it gets (p = 0.29); both miss 13. By question type: domain-relevant 44 and 41 of 50, metrics-generated 49
+  and 49, novel-generated 42 and 41. Eight disagreements in 150 questions cannot show a gap of a few questions, so
+  this is not evidence that the two are equal, and PageIndex has the higher count.
+- **Citations are level too.** An evidence page is cited on 19 questions by PageIndex only and on 12 by MarkIndex
+  only (p = 0.28); the right filing on 1 and 3 (p = 0.63). PageIndex cites pages. MarkIndex cites line ranges, which
+  are mapped to pages.
+- **PageIndex reads 2.5 times the tokens and its answers cost 2.7 times as much** ($0.129 against $0.048 per
+  question). Tokens are all input, cached input included, plus output. Its index is written with a model and
+  MarkIndex's is not.
+- **The two costs are counted differently.** PageIndex's is the token usage it reports, at list prices (Sonnet 5.5
+  $2 and $10 per million tokens, Haiku 5.5 $0.10 and $0.50, cache writes at 1.25 times and cache reads at 0.1 times
+  the input price). MarkIndex's is Claude Code's own estimate for the agent sessions; with the judge its run cost
+  $8.30. The judge calls for PageIndex's answers were not costed.
+
+Limits of this comparison:
+
+- **One run each, one judge.** On 2026-11-30 three runs of the MarkIndex agent with identical settings spanned two
+  questions. The answers were not re-judged or adjudicated, and Mafin2.5's review labels were not applied.
+- **The input differs.** PageIndex reads the PDFs; MarkIndex reads Markdown converted from them.
+- **PageIndex ran at its defaults, not tuned.** Two settings differ from the defaults: 30 turns in place of 10, to
+  match `run.ts`, and citations written as `[file, p. N]`. Its index went through its `claude-code/` route with 16
+  parallel calls. Another reasoning level or chat model may give another result.
+- **The library is the small one.** The headline run of this page has all 367 filings in one library; PageIndex was
+  not run on that.
+- **The date.** MarkIndex's 131 is at its level of 2026-11-09 on this library (132,
+  [`results/lib84-sonnet.json`](results/lib84-sonnet.json)). This library was not run on 2026-11-30, so this run
+  does not say whether the gain the agents showed that day is still there.
+- **The model identifier.** On Claude Code 2.1.358 the alias `sonnet` resolves to `claude-sonnet-5-6`, so both
+  systems were given the full identifier. The session logs of the MarkIndex run name `claude-sonnet-5-5` on every
+  model turn. PageIndex's route keeps no session log; the same identifier was checked on this CLI before the run.
+  The logs kept from the earlier runs of this page name no other Sonnet model.
+
+Per-question files: [`results/pageindex-lib84-sonnet-20261226.json`](results/pageindex-lib84-sonnet-20261226.json),
+[`results/agent-markindex-sonnet-lib84-20261226.json`](results/agent-markindex-sonnet-lib84-20261226.json); index
+cost per filing: [`results/pageindex-lib84-index.json`](results/pageindex-lib84-index.json).
+
 ### Context: other results on the same 150 questions
 
 | System | Accuracy | Graded by | Source |
@@ -394,6 +445,8 @@ Read this table with care:
   they flagged, and only where our answer agrees with theirs.
 - **Input format differs.** PageIndex reads the PDFs. MarkIndex reads Markdown converted from them (below), so
   conversion quality is part of what this measures.
+- **For PageIndex under this page's model and judge, see the section above**: 90.0% on the 84-filing library, where
+  MarkIndex scored 87.3% on the same day.
 
 ### Where it fails
 
@@ -444,6 +497,8 @@ converted file is the gold location used for "evidence page cited".
 ignore local settings. It allows up to 30 turns and 600 s per question and runs 3 questions at a time. The prompt
 describes the library layout (one folder per company, front matter, page markers) and asks for a JSON reply with the
 answer and at most 5 cited line ranges. The report is rewritten after every question, and a re-run resumes it.
+Claude Code also lists a deferred `advisor` tool with an Opus model in each request of these sessions; no session
+log kept from the runs on this page shows a call to it.
 
 **Judging.** `run.ts` judges with Mafin2.5's prompt. [`rejudge.ts`](rejudge.ts) re-judges the same answers with
 another model or the strict prompt. [`adjudicate.ts`](adjudicate.ts) computes the majority and the adjudicated score
@@ -555,4 +610,23 @@ npx tsx eval/financebench/sag2_expand.ts --pool eval/financebench/runs/baseline/
   --cache eval/financebench/runs/jev-sag2-tocfill-cache.jsonl --out eval/financebench/runs/sag2-expand-tocfill.json
 npx tsx eval/financebench/baseline.ts --retrieval eval/financebench/runs/baseline/retrieval-toc-jev-joint-sag2.json --top-k 10 --all \
   --out eval/financebench/runs/single-toc-joint-sag2-top10.json
+```
+
+PageIndex on the 84 filings the questions use, and MarkIndex on the same library on the same day (the PageIndex run
+spends about $25 of Claude usage through its `claude-code/` route, the MarkIndex run about $8):
+
+```bash
+cd eval/financebench
+uv venv -p 3.12 .venv-pageindex && uv pip install -p .venv-pageindex/bin/python "pageindex[claude]==0.8.13" pycryptodome
+P=.venv-pageindex/bin/python; O=runs/pageindex-lib84
+PAGEINDEX_CLAUDE_CODE_WORKFLOW=16 $P -I pageindex_run.py index . $O 0 1          # resumable; "0 3", "1 3", "2 3" run as three shards
+$P -I pageindex_run.py ask . $O 3                                                 # resumable
+$P -I pageindex_run.py export . $O runs/pageindex-lib84.json
+cd ../..
+npx tsx eval/financebench/rejudge.ts --in eval/financebench/runs/pageindex-lib84.json --judge-model claude-sonnet-5-5 --prompt mafin --out eval/financebench/runs/pageindex-lib84.judge.json
+python3 -I eval/financebench/pageindex_run.py score eval/financebench/runs/pageindex-lib84.json eval/financebench/runs/pageindex-lib84.judge.json eval/financebench/runs/pageindex-lib84
+# MarkIndex on the same 84 filings: copy their Markdown to runs/md84/<company>/, then
+node dist/cli.js index eval/financebench/runs/md84 --db eval/financebench/runs/lib84.db
+npx tsx eval/financebench/run.ts --root eval/financebench/runs/md84 --db eval/financebench/runs/lib84.db --model claude-sonnet-5-5 --judge-model claude-sonnet-5-5 --all --out eval/financebench/runs/markindex-lib84.json
+python3 eval/financebench/compare.py eval/financebench/runs/pageindex-lib84.json eval/financebench/runs/markindex-lib84.json
 ```

@@ -25,6 +25,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   (`eval/lib/sag2.ts`). Started from the pages title navigation picks, an evidence page is among the first ten for
   90.0% of the FinanceBench questions without an embedding index, and one prompt of those pages answers 86.7%; the
   agent is still ahead. On a BM25 pool the expansion finds no more than a deeper BM25 list. Results in the eval README.
+- `eval/financebench/pageindex_run.py` runs PageIndex 0.8.13 with its own agent on the FinanceBench questions. On
+  the 84 filings the questions use, with the same model, judge and day, it answers 90.0% and the MarkIndex agent
+  87.3% (6 questions against 2, p = 0.29), reads 2.5 times the tokens per question, and its index is written with a
+  model. One run each; results and limits in the eval README.
 
 ## [0.2.0] - 2026-11-23
 
