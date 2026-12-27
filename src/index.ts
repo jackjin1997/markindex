@@ -37,7 +37,7 @@ export {
 export type { Reranker, RerankCandidate, RerankOptions } from './rerank/types.js'
 export { jevReranker, jevConfigFromEnv, type JevConfig, type JevRerankerOptions } from './rerank/jev.js'
 export { splitByBudget, type Envelope, type ErrorCode, type NextSteps } from './tools/envelope.js'
-export { openLibrary, defaultDbFile, type Library, type OpenLibraryOptions } from './library.js'
+export { openLibrary, defaultDbFile, resolveDbFile, MEMORY_DB, type Library, type OpenLibraryOptions } from './library.js'
 export { createAiSdkTools } from './adapters/ai-sdk.js'
 export { retrieve, RETRIEVE_MAX_STEPS, RETRIEVE_MAX_INPUT_TOKENS, type Evidence, type RetrieveOptions, type RetrieveResult } from './retrieve.js'
 export { createMcpServer } from './adapters/mcp.js'

@@ -9,7 +9,7 @@ import { checkGold, runEval, type EvalMode, type EvalReport } from './eval/run.j
 import type { Aggregate, Summary } from './eval/score.js'
 import { indexLibrary, type IndexReport } from './library/indexer.js'
 import { assertLibraryRoot } from './library/scan.js'
-import { defaultDbFile, openLibrary } from './library.js'
+import { MEMORY_DB, openLibrary, resolveDbFile, type Library } from './library.js'
 import { jevConfigFromEnv, jevReranker } from './rerank/jev.js'
 import { estimateSummaryCost } from './llm/summarize.js'
 import { ProviderError, resolveSummaryModel } from './llm/provider.js'
@@ -54,7 +54,7 @@ async function indexCommand(
     err(`markindex: ${[o.summaryRpm && '--summary-rpm', o.summaryTpm && '--summary-tpm'].filter(Boolean).join(', ')} ignored (needs --summary-model and no --estimate)`)
   }
   const model = o.summaryModel && !o.estimate ? await resolveSummaryModel(o.summaryModel) : undefined
-  const store = openStore(resolve(o.db ?? defaultDbFile(root)))
+  const store = openStore(resolveDbFile(root, o.db))
   try {
     const report = await indexLibrary({
       root,
@@ -127,15 +127,31 @@ function searchCommand(root: string, query: string, o: { db?: string; folder?: s
   }
 }
 
-async function mcpCommand(root: string, o: { db?: string; reindexOnStart?: boolean; setext?: boolean; ignore: string[]; rerank?: string; rerankPool?: string }) {
+async function mcpCommand(
+  root: string,
+  o: { db?: string; memory?: boolean; reindexOnStart?: boolean; setext?: boolean; ignore: string[]; rerank?: string; rerankPool?: string },
+) {
   root = resolve(root)
   assertLibraryRoot(root)
   if (o.rerank !== undefined && o.rerank !== 'jev') throw new Error(`Unknown reranker "${o.rerank}": --rerank takes jev`)
   // Fails here, before anything is served, when no key is set.
   const jev = o.rerank === 'jev' ? jevConfigFromEnv() : undefined
   const rerank = jev ? { reranker: jevReranker({ config: jev }), ...(o.rerankPool ? { pool: int(o.rerankPool, '--rerank-pool') } : {}) } : undefined
-  const dbFile = resolve(o.db ?? defaultDbFile(root))
-  if (o.reindexOnStart) {
+  if (o.memory && o.db !== undefined) throw new Error('--memory and --db cannot be combined')
+  const memory = o.memory === true || o.db === MEMORY_DB
+  const dbFile = memory ? MEMORY_DB : resolveDbFile(root, o.db)
+  let lib: Library
+  if (memory) {
+    // An in-memory database starts empty: open it, index into it, and serve that same store.
+    lib = openLibrary({ root, dbFile, rerank })
+    try {
+      const report = await lib.index({ setext: o.setext, ignore: o.ignore })
+      for (const w of report.warnings) err(`markindex: warning ${w.path}: ${w.message} (--no-setext)`)
+    } catch (e) {
+      lib.close()
+      throw e
+    }
+  } else if (o.reindexOnStart) {
     const store = openStore(dbFile)
     try {
       const report = await indexLibrary({ root, store, setext: o.setext, ignore: o.ignore })
@@ -143,18 +159,19 @@ async function mcpCommand(root: string, o: { db?: string; reindexOnStart?: boole
     } finally {
       store.close()
     }
+    lib = openLibrary({ root, dbFile, rerank })
   } else {
     const unused = [...(o.ignore.length > 0 ? ['--ignore'] : []), ...(o.setext === undefined ? [] : [o.setext ? '--setext' : '--no-setext'])]
     if (unused.length > 0) err(`markindex: ${unused.join(', ')} only apply when indexing; ignored without --reindex-on-start`)
+    if (!existsSync(dbFile)) {
+      throw new Error(`No MarkIndex index at ${dbFile}. Run \`markindex index ${root}\` first (or pass --reindex-on-start).`)
+    }
+    lib = openLibrary({ root, dbFile, rerank })
   }
-  if (!o.reindexOnStart && !existsSync(dbFile)) {
-    throw new Error(`No MarkIndex index at ${dbFile}. Run \`markindex index ${root}\` first (or pass --reindex-on-start).`)
-  }
-  const lib = openLibrary({ root, dbFile, rerank })
   const server = createMcpServer(lib)
   process.on('exit', () => lib.close())
   await server.connect(new StdioServerTransport())
-  err(`markindex MCP server ready (stdio), library: ${root}`)
+  err(`markindex MCP server ready (stdio), library: ${root}${memory ? ' (index in memory)' : ''}`)
   if (jev) err(`markindex: search reranking is on (${jev.model}): every search sends its question and the text of up to 50 matching sections to ${jev.url}`)
 }
 
@@ -288,11 +305,12 @@ export function buildProgram(): Command {
   program
     .command('mcp <root>')
     .description('Serve the library to agents as an MCP server over stdio (read-only)')
-    .option('--db <file>', 'index database file')
+    .option('--db <file>', 'index database file (default <root>/.markindex/index.db; `:memory:` also works)')
+    .option('--memory', 'index into an in-memory database at startup and serve from it: nothing is written under <root>, and every start rebuilds the index (implies --reindex-on-start)')
     .option('--reindex-on-start', 'update the index before serving')
-    .option('--ignore <pattern>', 'with --reindex-on-start: pattern to leave out (repeatable, see `index --ignore`)', collect, [])
-    .option('--setext', 'with --reindex-on-start: turn setext headings back on (see `index --setext`)')
-    .option('--no-setext', 'with --reindex-on-start: index without setext headings (see `index --no-setext`)')
+    .option('--ignore <pattern>', 'with --reindex-on-start or --memory: pattern to leave out (repeatable, see `index --ignore`)', collect, [])
+    .option('--setext', 'with --reindex-on-start or --memory: turn setext headings back on (see `index --setext`)')
+    .option('--no-setext', 'with --reindex-on-start or --memory: index without setext headings (see `index --no-setext`)')
     .option('--rerank <name>', 'rerank search results with a hosted model; `jev` (TypeSafe Jev) is the only one. Off by default: it sends section text to that service and needs TYPESAFE_API_KEY, OPENROUTER_API_KEY, or JEV_BASE_URL + JEV_API_KEY')
     .option('--rerank-pool <n>', 'with --rerank: keyword hits scored per search (1-50, default 50)')
     .action(mcpCommand)

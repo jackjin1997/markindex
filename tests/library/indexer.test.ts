@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, renameSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -108,7 +109,12 @@ describe('indexLibrary', () => {
     put('locked/b.md', '# B\n')
     await indexLibrary({ root, store })
     const locked = join(root, 'locked')
-    chmodSync(locked, 0o000)
+    // chmod does not revoke directory listing on Windows; an ACL deny does, and Node reports it as EPERM.
+    if (process.platform === 'win32') {
+      execFileSync('icacls', [locked, '/deny', `${process.env.USERNAME}:(RD)`], { stdio: 'ignore', windowsHide: true })
+    } else {
+      chmodSync(locked, 0o000)
+    }
     try {
       put('c.md', '# C\n')
       const r = await indexLibrary({ root, store })
@@ -116,10 +122,14 @@ describe('indexLibrary', () => {
       expect(r.removed).toEqual([])
       expect(r.skipped).toHaveLength(1)
       expect(r.skipped[0]!.path).toBe('locked/')
-      expect(r.skipped[0]!.reason).toMatch(/not readable.*EACCES/)
+      expect(r.skipped[0]!.reason).toMatch(/not readable.*(EACCES|EPERM)/)
       expect(store.getDoc('locked/b.md')).toBeDefined()
     } finally {
-      chmodSync(locked, 0o755)
+      if (process.platform === 'win32') {
+        execFileSync('icacls', [locked, '/remove:d', process.env.USERNAME ?? ''], { stdio: 'ignore', windowsHide: true })
+      } else {
+        chmodSync(locked, 0o755)
+      }
     }
   })
 

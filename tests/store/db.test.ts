@@ -245,3 +245,21 @@ describe('store lock', () => {
     expect(existsSync(`${file}.lock`)).toBe(false)
   })
 })
+
+describe('in-memory store', () => {
+  it('works without a file, a directory, or a lock', () => {
+    const s = open(':memory:')
+    s.setMeta('k', 'v')
+    expect(s.getMeta('k')).toBe('v')
+    s.replaceDoc(record('a.md'), [], ['# a'])
+    expect(s.getDoc('a.md')?.path).toBe('a.md')
+    expect(existsSync(':memory:')).toBe(false)
+    expect(existsSync(':memory:.lock')).toBe(false)
+  })
+
+  it('opens writable even when read-only is requested', () => {
+    const s = open(':memory:', { readonly: true })
+    s.setMeta('k', 'v')
+    expect(s.getMeta('k')).toBe('v')
+  })
+})

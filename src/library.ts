@@ -10,9 +10,9 @@ import { runTool, runToolReranked } from './tools/impl.js'
 export interface OpenLibraryOptions {
   /** Library root directory (the folder of Markdown files). */
   root: string
-  /** Index database; defaults to `${root}/.markindex/index.db`. */
+  /** Index database; defaults to `${root}/.markindex/index.db`. `:memory:` opens an in-memory database. */
   dbFile?: string
-  /** Defaults to true: agents only read, and a read-only store never waits on (or blocks) an indexer. */
+  /** Defaults to true: agents only read, and a read-only store never waits on (or blocks) an indexer. Ignored for `:memory:`, which is always writable. */
   readonly?: boolean
   /**
    * Off by default. With a reranker, `search_documents` has it score the keyword hits and returns the best, and
@@ -40,15 +40,25 @@ export interface Library {
 
 export const defaultDbFile = (root: string) => join(root, '.markindex', 'index.db')
 
+/** SQLite's in-memory database name, passed through instead of being resolved to a file path. */
+export const MEMORY_DB = ':memory:'
+
+/** Resolves `--db` for every command: `:memory:` stays a database name, anything else becomes a file path. */
+export function resolveDbFile(root: string, dbFile?: string): string {
+  return dbFile === MEMORY_DB ? MEMORY_DB : resolve(dbFile ?? defaultDbFile(root))
+}
+
 /**
  * Opens an existing library index for agent use. Does not index: run `markindex index` (or `indexLibrary`)
- * first. Throws if a read-only open finds no index.
+ * first. Throws if a read-only open finds no index. `dbFile: ':memory:'` skips that check and is always writable:
+ * the database starts empty, so the caller indexes into it with `Library.index()`, which reuses this store.
  */
 export function openLibrary(opts: OpenLibraryOptions): Library {
   const root = resolve(opts.root)
   assertLibraryRoot(root)
-  const dbFile = resolve(opts.dbFile ?? defaultDbFile(root))
-  const readonly = opts.readonly ?? true
+  const dbFile = resolveDbFile(root, opts.dbFile)
+  const memory = dbFile === MEMORY_DB
+  const readonly = !memory && (opts.readonly ?? true)
   if (readonly && !existsSync(dbFile)) {
     throw new Error(`No MarkIndex index at ${dbFile}. Build it first with \`markindex index ${root}\`.`)
   }

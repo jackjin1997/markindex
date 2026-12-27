@@ -15,7 +15,7 @@ const STORE_DIR = '.markindex'
 export const IGNORE_FILE = '.markindexignore'
 
 export interface ScanOptions {
-  /** Called for a subdirectory that cannot be read (e.g. EACCES); it is skipped and the scan continues. */
+  /** Called for a subdirectory that cannot be read (EACCES, or EPERM on Windows); it is skipped and the scan continues. */
   onError?: (path: string, error: Error) => void
   /** Extra gitignore-syntax patterns, relative to `root`, applied on top of `.gitignore` and `.markindexignore`. */
   ignore?: string[]
@@ -32,14 +32,21 @@ interface Rules {
  * stripped, since gitignore would never match it. A leading `/` stays a gitignore anchor (`/drafts/` = only the
  * top-level folder). Throws for filesystem paths — a pattern starting with the library root's absolute path, a
  * drive letter or `~` — and for `../` patterns, which can never match inside the library.
+ * Separators are folded (and case, on Windows) only to recognize that absolute path and to name the
+ * library-relative pattern in the error. A relative pattern is not rewritten: its backslashes stay gitignore escapes.
  */
 export function normalizeIgnorePatterns(root: string, patterns: string[]): string[] {
   const absRoot = resolve(root).split(sep).join('/')
+  const fold = (s: string) => (process.platform === 'win32' ? s.toLowerCase() : s)
+  const rootKey = fold(absRoot)
   return patterns.map((raw) => {
     const neg = raw.startsWith('!') ? '!' : ''
     let p = raw.slice(neg.length) // backslashes are gitignore escapes, so they are left alone
-    if (p.startsWith(`${absRoot}/`) || p === absRoot || /^[A-Za-z]:[\\/]/.test(p) || p.startsWith('~')) {
-      const rel = p.startsWith(`${absRoot}/`) ? p.slice(absRoot.length + 1) : '<path relative to the library root>'
+    const comparable = p.split('\\').join('/')
+    const pathKey = fold(comparable)
+    const inside = pathKey.startsWith(`${rootKey}/`) ? comparable.slice(absRoot.length + 1) : ''
+    if (pathKey === rootKey || inside !== '' || /^[A-Za-z]:[\\/]/.test(p) || p.startsWith('~')) {
+      const rel = inside !== '' ? inside : '<path relative to the library root>'
       throw new Error(`ignore pattern "${raw}" is an absolute path; patterns are gitignore syntax relative to the library root, e.g. "${neg}${rel}"`)
     }
     while (p.startsWith('./')) p = p.slice(2)

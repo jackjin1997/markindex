@@ -1,4 +1,4 @@
-import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -27,5 +27,19 @@ describe('library root validation', () => {
     expect(() => openLibrary({ root: missing })).toThrow(/does not exist/)
     expect(() => openLibrary({ root: missing, readonly: false })).toThrow(/does not exist/)
     expect(readdirSync(dir)).toEqual([])
+  })
+})
+
+describe('in-memory library', () => {
+  it('indexes into :memory: and serves it without writing .markindex', async () => {
+    writeFileSync(join(dir, 'a.md'), '# A\n\nhello\n')
+    const lib = openLibrary({ root: dir, dbFile: ':memory:' })
+    try {
+      await lib.index()
+      expect(lib.store.getDoc('a.md')?.path).toBe('a.md')
+    } finally {
+      lib.close()
+    }
+    expect(existsSync(join(dir, '.markindex'))).toBe(false)
   })
 })
