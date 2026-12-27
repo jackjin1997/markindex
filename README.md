@@ -381,7 +381,10 @@ Chinese laws and encyclopedia articles), baseline results and scale benchmarks a
 benchmark in one library and the same agent setup, **92.0%** of the answers were correct after adjudication (88.7% by
 a three-judge majority). For reference, the FinanceBench paper reports 19% for GPT-4-Turbo with one shared vector
 store, and Mafin2.5 (PageIndex) reports 98.7%. The comparison is not controlled for the model or the grading
-([method, judges and caveats](eval/financebench/README.md)).
+([method, judges and caveats](eval/financebench/README.md)). Run here with the same model, judge and day on the 84 filings the
+questions use, PageIndex 0.8.13 answers 90.0% and MarkIndex 87.3% (one run each, 6 questions against 2, p = 0.29),
+and PageIndex reads 2.5 times the tokens per question
+([details and limits](eval/financebench/README.md#pageindex-on-the-same-questions-model-and-day)).
 
 **Controlled baselines (same model, same judge):** on the same questions the MarkIndex agent scores 88.0% with one
 judge, against 67.3% for the same model reading the top-20 pages of a dense retriever in one prompt, at 40% of the

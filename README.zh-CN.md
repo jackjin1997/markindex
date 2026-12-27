@@ -240,6 +240,9 @@ await lib.callTool('search_documents', { query: '离职 通知期', intent: '员
 **FinanceBench（公开基准）**：在它的 150 道 SEC 财报公开题上，把基准仓库里全部 367 份财报放进同一个库、用同样的 agent 设置，
 复核后 **92.0%** 的答案正确（三个判分模型多数票为 88.7%）。作为参照，FinanceBench 论文中 GPT-4-Turbo 共用一个向量库时为 19%，
 Mafin2.5（PageIndex）自报 98.7%。这个对比没有控制模型和判分方式（[方法、判分与局限](eval/financebench/README.md)）。
+在题目用到的 84 份财报上，用同一个模型、同一个判分、同一天各跑一次，PageIndex 0.8.13 为 90.0%，MarkIndex 为 87.3%
+（6 题对 2 题，p = 0.29），PageIndex 每题读入的 token 是 2.5 倍
+（[细节与局限](eval/financebench/README.md#pageindex-on-the-same-questions-model-and-day)）。
 
 **同模型、同判分的对照**：同样的题目上，MarkIndex agent 在单个判分模型下为 88.0%；同一个模型一次性读入向量检索的前 20 页为 67.3%，
 花费是前者的 2.5 倍。提升来自 agent 循环加低成本的关键词索引，而不是章节树：agent 用普通 BM25 分块也能到 89.3%，
